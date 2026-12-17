@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>وردي من القرآن - تقويمي</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css"><script src="app.js"></script></head><body><header class="ab"><a class="back" href="index.html" aria-label="رجوع">›</a><b>وردي من القرآن</b><a href="notif.html" aria-label="التنبيهات" style="font-size:18px">🔔</a><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header>
-<style>
+<style>[hidden]{display:none!important}
 .w{font-family:Tajawal,system-ui,sans-serif;direction:rtl;max-width:640px;margin:0 auto;padding:0 14px 40px}
 .wh{background:radial-gradient(ellipse at 50% 0%,#1d6650 0%,#0f3b2e 50%,#0a2a21 100%);color:#fff;text-align:center;padding:22px 16px 26px;border-radius:0 0 30px 30px;margin:0 -14px 16px}
 .wh h1{margin:0 0 4px;font-size:24px;font-weight:800}.wh h1 span{color:#f1dc9f}.wh p{margin:0;opacity:.85;font-size:14px}
@@ -27,7 +27,7 @@
 .days button{aspect-ratio:1;border-radius:50%;border:1.5px solid #e0d8c4;background:#fff;font:800 14px Tajawal;color:#6b746f}
 .days button.ok{background:linear-gradient(160deg,#165442,#0a2a21);color:#f1dc9f;border-color:#0a2a21}
 .days button.td{border:2px solid #c9a24a;color:#0f3b2e;box-shadow:0 0 0 4px rgba(201,162,74,.18)}
-.days button.ms{background:#fbeeee;border-color:#e9c3c3;color:#b55}
+.days button.lk{opacity:.5;font-size:11px;line-height:1.1}.days button.lk small{display:block;font-size:10px}.days button.ms{background:#fbeeee;border-color:#e9c3c3;color:#b55}
 .lv{display:flex;align-items:center;gap:12px}.lv i{font-style:normal;font-size:38px}.lv b{display:block;font-size:19px;color:#0f3b2e}.lv span{font-size:13px;color:#6b746f;font-weight:700}
 .lb{height:10px;border-radius:9px;background:#efe9da;margin-top:12px;overflow:hidden}.lb i{display:block;height:100%;background:linear-gradient(90deg,#1d6650,#c9a24a);border-radius:9px;transition:width .8s}
 .bd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -58,8 +58,8 @@ html.tqw-dark .card:not(.tw){background:#14231e;border-color:#263b32}html.tqw-da
  </div>
 
  <div class="card" id="plan" hidden><h2 id="plh">أيام الختمة</h2><div class="days" id="dg"></div>
-  <p style="font-size:12.5px;color:#6b746f;margin:12px 0 0">اضغط على أي يوم عشان تعلّم عليه أو تلغي العلامة.</p>
-  <button class="lnk" id="reset" type="button">ابدأ ختمة جديدة</button></div>
+  <p style="font-size:12.5px;color:#6b746f;margin:12px 0 0">الأيام الجاية مقفلة 🔒 وتنفتح في يومها، والعلامة ✓ ما تنحط إلا بعد ما تقرأ الورد من المصحف.</p>
+  <a class="lnk" href="quran.html" style="font-weight:800;color:#0f3b2e;text-decoration:none;font-size:15px;margin:8px 0">📖 افتح المصحف كامل</a><button class="lnk" id="reset" type="button">ابدأ ختمة جديدة</button></div>
 
  <div class="card"><h2>مستواك</h2><div class="lv"><i id="lvi">🌱</i><div><b id="lvn">مبتدئ</b><span id="lvs"></span></div></div><div class="lb"><i id="lvb" style="width:0"></i></div></div>
 
@@ -80,13 +80,16 @@ $('reset').onclick=function(){if(confirmBox())return};
 function confirmBox(){var c=document.createElement('div');c.className='cele';c.innerHTML='<div><i>📖</i><b>تبدأ ختمة جديدة؟</b><span>بيتصفّر تقدّم الختمة الحالية، وتبقى نقاطك وأوسمتك.</span><button type="button" id="y">إيه، ختمة جديدة</button><br><button type="button" id="n" style="background:none;color:#f1dc9f;margin-top:6px">لا</button></div>';document.body.appendChild(c);c.querySelector('#y').onclick=function(){localStorage.removeItem(K);sv(null);localStorage.removeItem(K);c.remove();draw()};c.querySelector('#n').onclick=function(){c.remove()}}
 function rng(i,D){return [Math.floor(i*P/D)+1,Math.floor((i+1)*P/D)]}
 function cele(ic,t,l){var c=document.createElement('div');c.className='cele';c.innerHTML='<div><i>'+ic+'</i><b>'+t+'</b>'+l.map(function(x){return '<span>'+x+'</span>'}).join('')+'<button type="button">الحمد لله</button></div>';document.body.appendChild(c);c.querySelector('button').onclick=function(){c.remove()};if(navigator.vibrate)navigator.vibrate([40,60,40])}
-function toggle(i){var o=ld();var at=o.done.indexOf(i);if(at>=0){o.done.splice(at,1);sv(o);draw();return}
+function openR(i){var o=ld(),r=rng(i,o.D);location.href='quran.html?from='+r[0]+'&to='+r[1]+'&d='+i}
+function toast(t){var x=document.createElement('div');x.textContent=t;x.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0a2a21;color:#f1dc9f;padding:12px 18px;border-radius:14px;font:800 14px Tajawal;z-index:99;box-shadow:0 10px 30px -10px #000;max-width:90%;text-align:center';document.body.appendChild(x);setTimeout(function(){x.remove()},2600)}
+function tap(i){var o=ld(),ti=dnum(tday)-dnum(o.s);if(o.done.indexOf(i)>=0){toast('✓ هذا الورد مقروء، تقبّل الله');return}if(i>ti){toast('🔒 هذا الورد ينفتح يومه بإذن الله');return}openR(i)}
+function toggle(i){var o=ld();if(o.done.indexOf(i)>=0)return;
  o.done.push(i);sv(o);var ti=dnum(tday)-dnum(o.s);var fresh=false;if(i===ti||i<=ti)fresh=TQWP.log('wird');
  if(o.done.length>=o.D){TQWP.log('khatma');var kn=TQWP.count('khatma');cele('🎉','ختمت القرآن الكريم!',['اللهم اجعل القرآن ربيع قلوبنا','ختمتك رقم '+ar(kn)+' · +١٠٠ نقطة','مستواك: '+TQWP.level().ic+' '+TQWP.level().name]);o.fin=tday;sv(o)}
  else if(fresh){var st=TQWP.streak(function(x){return x==='wird'});cele('🌟','أحسنت! ورد اليوم تم',['🔥 '+(st===1?'أول يوم في سلسلتك':ar(st)+' '+(st>10?'يوم':'أيام')+' متتالية'),'باقي '+ar(o.D-o.done.length)+' '+(o.D-o.done.length===1?'يوم':'أيام')+' على الختمة · +١٠ نقاط'])}
  draw()}
-$('mark').onclick=function(){var o=ld();var ti=Math.min(dnum(tday)-dnum(o.s),o.D-1);var nx=-1;for(var i=0;i<o.D;i++)if(o.done.indexOf(i)<0){nx=i;break}if(nx<0)return;toggle(o.done.indexOf(ti)<0&&ti>=0?ti:nx)};
-$('dg').onclick=function(e){var b=e.target.closest('button');if(b)toggle(+b.dataset.i)};
+$('mark').onclick=function(){if(CUR>=0)openR(CUR)};var CUR=-1;
+$('dg').onclick=function(e){var b=e.target.closest('button');if(b)tap(+b.dataset.i)};
 function draw(){var o=ld();$('setup').hidden=!!o;$('today').hidden=!o;$('plan').hidden=!o;
  var pct=o?Math.round(o.done.length/o.D*100):0;$('rp').textContent=ar(pct)+'٪';$('rf').style.strokeDashoffset=276.46*(1-pct/100);
  $('s1').textContent=ar(TQWP.streak(function(x){return x==='wird'}));$('s2').textContent=ar(TQWP.count('khatma'));var L=TQWP.level();$('s3').textContent=ar(L.p);
@@ -96,13 +99,16 @@ function draw(){var o=ld();$('setup').hidden=!!o;$('today').hidden=!o;$('plan').
  if(!o){$('rs').textContent='من الختمة';$('sub').textContent='اختر في كم يوم تبغى تختم، ونرتب لك وردك كل يوم';return}
  var ti=dnum(tday)-dnum(o.s);$('rs').textContent=ar(o.done.length)+' من '+ar(o.D)+' '+(o.D>10?'يوم':'أيام');
  $('sub').textContent=o.fin?'تقبّل الله، ختمت القرآن 🎉':('ختمة في '+ar(o.D)+' '+(o.D>10?'يوم':'أيام')+' · اليوم '+ar(Math.min(ti+1,o.D)));
- var cur=-1;if(ti>=0&&ti<o.D&&o.done.indexOf(ti)<0)cur=ti;else for(var i=0;i<o.D;i++)if(o.done.indexOf(i)<0){cur=i;break}
- if(cur<0){$('tdh').textContent='تقبّل الله ختمتك 🤍';$('tdp').innerHTML='الختمة مكتملة';$('tdj').textContent='تقدر تبدأ ختمة جديدة من تحت';$('tds').innerHTML='';$('mark').hidden=true}
- else{$('mark').hidden=false;var r=rng(cur,o.D),n=r[1]-r[0]+1;$('tdh').textContent=cur===ti?'ورد اليوم':(cur<ti?'ورد متأخر (اليوم '+ar(cur+1)+')':'الورد الجاي (اليوم '+ar(cur+1)+')');
+ var cur=-1,lim=Math.min(ti,o.D-1);if(lim>=0&&o.done.indexOf(lim)<0)cur=lim;else for(var i=0;i<=lim;i++)if(o.done.indexOf(i)<0){cur=i;break}CUR=cur;var allDone=o.done.length>=o.D;
+ if(cur<0&&allDone){$('tdh').textContent='تقبّل الله ختمتك 🤍';$('tdp').innerHTML='الختمة مكتملة';$('tdj').textContent='تقدر تبدأ ختمة جديدة من تحت';$('tds').innerHTML='';$('mark').hidden=true}
+ else if(cur<0){$('mark').hidden=false;var nr=rng(Math.min(ti+1,o.D-1),o.D);$('tdh').textContent='ورد اليوم تم ✓';$('tdp').innerHTML='تقبّل الله منك 🤍';$('tdj').textContent='ورد بكرة: من صفحة '+ar(nr[0])+' إلى '+ar(nr[1]);$('tds').innerHTML='';$('mark').className='go dn';$('mark').textContent='نلقاك بكرة بإذن الله 🌙'}
+ else{$('mark').hidden=false;var r=rng(cur,o.D),n=r[1]-r[0]+1;$('tdh').textContent=cur===ti?'ورد اليوم':'فاتك ورد اليوم '+ar(cur+1)+' — عوّضه';
   $('tdp').innerHTML='من صفحة <em>'+ar(r[0])+'</em> إلى <em>'+ar(r[1])+'</em>';var j1=juz(r[0]),j2=juz(r[1]);$('tdj').textContent=ar(n)+' صفحة · '+(j1===j2?'الجزء '+ar(j1):'من الجزء '+ar(j1)+' إلى '+ar(j2))+' · تقريبًا '+ar(Math.round(n*2))+' دقيقة';
   var NM=['الفجر','الظهر','العصر','المغرب','العشاء'],q=Math.floor(n/5),rm=n%5;$('tds').innerHTML=NM.map(function(x,k){var c=q+(k<rm?1:0);return '<div><b>'+x+'</b><span>'+ar(c)+' ص</span></div>'}).join('');
-  var ok=o.done.indexOf(ti)>=0;$('mark').className='go'+(ok?' dn':'');$('mark').textContent=ok?'ورد اليوم تم ✓ — اقرأ الورد الجاي':'قرأت ورد اليوم ✓'}
+  $('mark').className='go';$('mark').textContent='📖 اقرأ '+(cur===ti?'ورد اليوم':'الورد الفائت')+' من المصحف'}
  $('plh').textContent='أيام الختمة ('+ar(o.done.length)+' من '+ar(o.D)+')';
- var h='';for(var i=0;i<o.D;i++){var c=o.done.indexOf(i)>=0?'ok':(i===ti?'td':(i<ti?'ms':''));h+='<button type="button" data-i="'+i+'" class="'+c+'">'+(c==='ok'?'✓':ar(i+1))+'</button>'}$('dg').innerHTML=h}
+ var h='';for(var i=0;i<o.D;i++){var c=o.done.indexOf(i)>=0?'ok':(i===ti?'td':(i<ti?'ms':'lk'));h+='<button type="button" data-i="'+i+'" class="'+c+'">'+(c==='ok'?'✓':(c==='lk'?'<small>🔒</small>'+ar(i+1):ar(i+1)))+'</button>'}$('dg').innerHTML=h}
+(function(){var o=ld();if(o){var ti=dnum(tday)-dnum(o.s);var b=o.done.length;o.done=o.done.filter(function(i){return i<=ti});if(o.done.length!==b)sv(o)}
+ try{var f=JSON.parse(localStorage.getItem('tqw_wird_fin')||'null');localStorage.removeItem('tqw_wird_fin');if(f&&o&&Date.now()-f.t<6*3600e3&&f.d>=0&&f.d<=dnum(tday)-dnum(o.s))toggle(f.d)}catch(e){}})();
 draw()})();
 </script></body></html>
