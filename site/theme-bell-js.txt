@@ -1,0 +1,29 @@
+try{(function(){var nv=document.querySelector('.tqw-nav .in')||document.querySelector('.tqw-nav');if(!nv||document.querySelector('.tqw-bell'))return;
+var b=document.createElement('button');b.type='button';b.className='tqw-bell';b.setAttribute('aria-label','التنبيهات');
+b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>'+(function(){try{return localStorage.getItem('tqw_bell')?'':'<i></i>'}catch(e){return ''}})();
+nv.appendChild(b);
+var P=function(n){return n<10?'0'+n:''+n};
+var D=function(t){var d=new Date(t);return d.getUTCFullYear()+P(d.getUTCMonth()+1)+P(d.getUTCDate())};
+var ev=function(uid,dt,sum,desc,rr){return 'BEGIN:VEVENT\r\nUID:'+uid+'@taqweemi\r\nDTSTAMP:20261217T000000Z\r\nDTSTART:'+dt+'\r\nDURATION:PT15M\r\n'+(rr?'RRULE:'+rr+'\r\n':'')+'SUMMARY:'+sum+'\r\nDESCRIPTION:'+desc+' taqweemi.blogspot.com\r\nBEGIN:VALARM\r\nTRIGGER:PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:'+sum+'\r\nEND:VALARM\r\nEND:VEVENT\r\n'};
+var cal=function(x){return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//taqweemi//AR\r\nCALSCALE:GREGORIAN\r\n'+x+'END:VCALENDAR'};
+var k=new Date(Date.now()+3*3600e3),T=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate(),12),y=k.getUTCFullYear(),mo=k.getUTCMonth();
+var first=function(day){var t=Date.UTC(y,mo,day,12);if(t<T)t=Date.UTC(y,mo+1,day,12);return D(t)};
+var nextW=function(w){var t=T;while(new Date(t).getUTCDay()!==w)t+=864e5;return D(t)};
+var beed='';try{var F=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',timeZone:'UTC'}),c=0;for(var t=T;t<T+400*864e5&&c<12;t+=864e5){var o={};F.formatToParts(new Date(t)).forEach(function(p){if(p.type!=='literal')o[p.type]=+p.value});if(o.day===12&&o.month!==8&&o.month!==9){beed+=ev('beed'+D(t),D(t)+'T200000','بكرة أول الأيام البيض','صيام ١٣ و١٤ و١٥ من الشهر الهجري');c++}}}catch(e){}
+var R=[
+['salary','موعد الراتب','تنبيه يوم ٢٧ كل شهر (يتقدم يوم إذا جا جمعة ويتأخر إذا جا سبت)',ev('salary',first(27)+'T080000','اليوم موعد الراتب 💰','راتب موظفي الدولة','FREQ=MONTHLY;BYMONTHDAY=27')],
+['citizen','حساب المواطن','تنبيه يوم ١٠ كل شهر',ev('citizen',first(10)+'T080000','اليوم موعد حساب المواطن','دعم حساب المواطن','FREQ=MONTHLY;BYMONTHDAY=10')],
+['kahf','سورة الكهف','تنبيه كل جمعة الساعة ٨ الصبح',ev('kahf',nextW(5)+'T080000','سورة الكهف ويوم الجمعة','اقرأ سورة الكهف وأكثر من الصلاة على النبي ﷺ','FREQ=WEEKLY;BYDAY=FR')],
+['adhkar','أذكار الصباح والمساء','تنبيه يومي ٦ الصبح و٤ العصر',ev('adhkar-am',D(T+864e5)+'T060000','أذكار الصباح','وقت أذكار الصباح','FREQ=DAILY')+ev('adhkar-pm',D(T+864e5)+'T160000','أذكار المساء','وقت أذكار المساء','FREQ=DAILY')],
+['beed','الأيام البيض','تنبيه ليلة ١٢ من كل شهر هجري (١٢ شهر جاية)',beed],
+['ramadan','رمضان والعيد ١٤٤٨','تنبيه ليلة رمضان وليلة العيد',ev('ram1448','20270207T200000','بكرة أول أيام رمضان (حسب أم القرى)','تابع إعلان المحكمة العليا')+ev('eid1448','20270308T200000','بكرة عيد الفطر (حسب أم القرى)','تابع إعلان المحكمة العليا')],
+['holidays','إجازات المدارس','تنبيه قبل كل إجازة بيوم',ev('h1','20270107T180000','بكرة تبدأ إجازة منتصف العام','العودة الأحد ١٧ يناير')+ev('h2','20270218T180000','بكرة تبدأ إجازة يوم التأسيس','')+ev('h3','20270225T180000','بكرة تبدأ إجازة عيد الفطر','')+ev('h4','20270506T180000','بكرة تبدأ إجازة عيد الأضحى','')+ev('h5','20270624T180000','بكرة تبدأ الإجازة الصيفية','')]
+];
+var m=document.createElement('div');m.className='tqw-bm';
+m.innerHTML='<div class="p"><h3>فعّل التنبيهات <button type="button" aria-label="إغلاق">×</button></h3><p class="s">اختر التنبيه اللي تبيه، وينضاف لتقويم جوالك ويجيك إشعار في وقته حتى لو الموقع مقفل.</p>'+R.map(function(r){if(!r[3])return '';return '<a href="data:text/calendar;charset=utf-8,'+encodeURIComponent(cal(r[3]))+'" download="taqweemi-'+r[0]+'.ics" data-k="'+r[0]+'"><div><b>'+r[1]+'</b><span>'+r[2]+'</span></div><em>فعّل</em></a>'}).join('')+'</div>';
+document.body.appendChild(m);
+var close=function(){m.classList.remove('on')};
+m.onclick=function(e){if(e.target===m)close()};m.querySelector('h3 button').onclick=close;
+[].forEach.call(m.querySelectorAll('a'),function(a){a.addEventListener('click',function(){a.classList.add('ok');a.querySelector('em').textContent='تم ✓';try{localStorage.setItem('tqw_bell','1')}catch(e){}var d=b.querySelector('i');if(d)d.remove()})});
+b.onclick=function(){m.classList.add('on')};
+})()}catch(e){}

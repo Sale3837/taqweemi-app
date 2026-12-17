@@ -1,0 +1,18 @@
+.tqw-bell{flex:none;position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(241,220,159,.35);color:#f1dc9f;width:38px;height:38px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin-inline-start:8px;padding:0}
+.tqw-bell svg{width:19px;height:19px}
+.tqw-bell i{position:absolute;top:6px;left:7px;width:8px;height:8px;border-radius:50%;background:#e3533b;box-shadow:0 0 0 2px #0a2a21}
+.tqw-bm{position:fixed;inset:0;z-index:999;background:rgba(5,15,12,.6);display:none;align-items:flex-end;justify-content:center;font-family:Tajawal,system-ui,sans-serif;direction:rtl}
+.tqw-bm.on{display:flex}
+.tqw-bm .p{width:100%;max-width:520px;max-height:86vh;overflow:auto;background:#faf8f2;color:#1d2621;border-radius:26px 26px 0 0;padding:20px 18px 26px;animation:tqwUp .25s ease}
+@keyframes tqwUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.tqw-bm h3{margin:0 0 4px;font-size:21px;font-weight:800;color:#0f3b2e;display:flex;justify-content:space-between;align-items:center}
+.tqw-bm h3 button{border:0;background:#ece7d9;color:#0f3b2e;width:34px;height:34px;border-radius:10px;font-size:18px;cursor:pointer}
+.tqw-bm .s{font-size:13.5px;color:#6b746f;margin:0 0 14px;line-height:1.7}
+.tqw-bm a{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e8e3d6;border-radius:16px;padding:13px 14px;margin-top:8px;text-decoration:none;color:#1d2621}
+.tqw-bm a b{display:block;font-size:15.5px;color:#0f3b2e}
+.tqw-bm a span{display:block;font-size:12.5px;color:#6b746f}
+.tqw-bm a em{margin-inline-start:auto;flex:none;font-style:normal;font-size:13px;font-weight:800;color:#2b1f05;background:linear-gradient(120deg,#c9a24a,#f1dc9f 50%,#c9a24a);padding:6px 12px;border-radius:99px}
+.tqw-bm a.ok em{background:#0f3b2e;color:#f1dc9f}
+html.tqw-dark .tqw-bm .p{background:#0f1c18;color:#e3ebe6}
+html.tqw-dark .tqw-bm h3{color:#bfe3d1}html.tqw-dark .tqw-bm h3 button{background:#1d3029;color:#bfe3d1}
+html.tqw-dark .tqw-bm a{background:#14231e;border-color:#263b32;color:#e3ebe6}html.tqw-dark .tqw-bm a b{color:#bfe3d1}
