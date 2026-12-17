@@ -49,6 +49,17 @@
 .fr .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}
 .fr .bar i{display:block;height:100%;background:linear-gradient(90deg,#fff3c9,#c9a24a);border-radius:9px}
 .lvc{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 14px;border-radius:99px;background:rgba(241,220,159,.14);border:1px solid rgba(241,220,159,.4);color:#f1dc9f;font-weight:800;font-size:13.5px;text-decoration:none}
+.nudge{position:fixed;inset:0;z-index:90;background:rgba(5,20,15,.55);display:flex;align-items:flex-end;justify-content:center;animation:nf .3s;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.nudge .sh2{position:relative;width:100%;max-width:520px;margin:0 10px 14px;background:linear-gradient(160deg,#0a2a21,#0f3b2e 55%,#1d6650);border:1px solid rgba(241,220,159,.5);border-radius:28px;padding:26px 20px 18px;text-align:center;color:#fff;font-family:Tajawal,sans-serif;box-shadow:0 30px 60px -20px #000;animation:nu .45s cubic-bezier(.2,1.3,.4,1);overflow:hidden}
+.nudge .sh2:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% -10%,rgba(241,220,159,.25),transparent 60%);pointer-events:none}
+.nudge .ic2{width:74px;height:74px;margin:0 auto 10px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:38px;background:rgba(241,220,159,.12);border:1px solid rgba(241,220,159,.45);box-shadow:0 0 30px rgba(241,220,159,.25)}
+.nudge h3{margin:0;font-size:22px;font-weight:800;color:#f1dc9f}
+.nudge p{margin:8px 0 0;font-size:15px;font-weight:600;line-height:1.7;opacity:.95}
+.nudge .qv{margin:12px auto 0;max-width:420px;font-family:Amiri,serif;font-size:17px;color:#f6ead0;border-top:1px solid rgba(241,220,159,.25);padding-top:10px;opacity:.9}
+.nudge .pb2{height:8px;border-radius:9px;background:rgba(255,255,255,.15);margin:12px auto 0;max-width:300px;overflow:hidden}.nudge .pb2 i{display:block;height:100%;background:linear-gradient(90deg,#fff3c9,#c9a24a)}
+.nudge .bt{display:block;margin-top:16px;border:0;border-radius:18px;padding:15px;font:800 17px Tajawal;background:linear-gradient(90deg,#fff3c9,#c9a24a);color:#0a2a21;text-decoration:none;box-shadow:0 12px 24px -12px #a17b2a}
+.nudge .lt{display:block;width:100%;margin-top:8px;background:none;border:0;color:#f1dc9f;font:700 14px Tajawal;padding:8px;opacity:.85}
+@keyframes nf{from{opacity:0}}@keyframes nu{from{transform:translateY(60px);opacity:0}}
 .nx{margin-top:10px;font-size:14px;color:#f1dc9f}
 .sec{max-width:860px;margin:0 auto;padding:0 14px;font-family:Tajawal,system-ui,sans-serif;direction:rtl}
 .sec h2{font-size:19px;font-weight:800;color:#0f3b2e;margin:20px 4px 10px}
@@ -146,4 +157,23 @@ function tick(){var now=Date.now(),k=new Date(now+3*3600e3),hr=k.getUTCHours(),w
  var mor=hr>=4&&hr<12;$('fzt').textContent=mor?'أذكار الصباح':(hr>=15||hr<3?'أذكار المساء':'أذكار اليوم');$('fzn').textContent=mor?'☀':'☾';$('fz').textContent=mor?'ابدأ يومك بذكر الله وحصّن نفسك':'اختم يومك بالذكر والطمأنينة'}
 try{var LV=TQWP.level(),sa=TQWP.streak(function(x){return true});$('lvc').innerHTML=LV.ic+' '+LV.name+' · '+A(LV.p)+' نقطة'+(sa?' · 🔥 '+A(sa):'')}catch(e){}
 tick();setInterval(tick,15000)})();
+</script><script>
+(function(){try{
+var now=Date.now(),last=+localStorage.getItem('tqw_nudge_t')||0;if(sessionStorage.getItem('tqw_nudge')||now-last<3*3600e3)return;
+var A=TQW.ar,k=new Date(now+3*3600e3),hr=k.getUTCHours(),wd=k.getUTCDay(),T=TQWP.today(),N=null;
+var w=JSON.parse(localStorage.getItem('tqw_wird')||'null');
+if(w&&w.done.length<w.D){var ti=Math.round((Date.parse(TQWP.day())-Date.parse(w.s))/864e5),lim=Math.min(ti,w.D-1),cur=-1;
+ if(lim>=0&&w.done.indexOf(lim)<0)cur=lim;else for(var i=0;i<=lim;i++)if(w.done.indexOf(i)<0){cur=i;break}
+ if(cur>=0){var f=Math.floor(cur*604/w.D)+1,t=Math.floor((cur+1)*604/w.D),n=t-f+1,wp=JSON.parse(localStorage.getItem('tqw_wpos')||'null'),rd=(wp&&wp.from===f&&wp.to===t)?(wp.n||0):0;
+  N={ic:'📖',h:rd?'كمّل وردك':'وردك اليوم بانتظارك',p:rd?('قرأت '+A(rd)+' من '+A(n)+' صفحة، باقي لك '+A(n-rd)+' وتختم وردك. اكسب الأجر 🤍'):('من صفحة '+A(f)+' إلى '+A(t)+' · تقريبًا '+A(Math.round(n*2))+' دقيقة. كل حرف بحسنة، والحسنة بعشر أمثالها 🤍'),pr:rd/n,q:'﴿إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ﴾',b:rd?'🔖 كمّل من حيث وقفت':'📖 اقرأ وردك الآن',u:'quran.html?from='+f+'&to='+t+'&d='+cur}}}
+if(!N&&hr>=4&&hr<12&&T.indexOf('dkm')<0)N={ic:'☀️',h:'حصّن نفسك بأذكار الصباح',p:'دقائق قليلة تحفظك طول يومك بإذن الله، ابدأ يومك بذكر الله 🌿',q:'﴿فَٱذْكُرُونِىٓ أَذْكُرْكُمْ﴾',b:'اقرأ أذكار الصباح',u:'adhkar.html?s=m'};
+if(!N&&(hr>=15||hr<3)&&T.indexOf('dke')<0)N={ic:'🌙',h:'حصّن نفسك بأذكار المساء',p:'اختم يومك بالذكر والطمأنينة، وخلّ قلبك مرتاح 🤍',q:'﴿أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ﴾',b:'اقرأ أذكار المساء',u:'adhkar.html?s=e'};
+if(!N&&(wd===5||(wd===4&&hr>=17)))N={ic:'🕌',h:'لا تنسَ سورة الكهف',p:'من قرأها يوم الجمعة أضاء له من النور ما بين الجمعتين، وأكثر من الصلاة على النبي ﷺ',q:'',b:'افتح سورة الكهف',u:'quran.html?p=293'};
+if(!N&&!w)N={ic:'✨',h:'ابدأ ختمتك اليوم',p:'اختر في كم يوم تبغى تختم، ونرتب لك وردك كل يوم، وتابع إنجازك ومستواك 🌱',q:'﴿وَرَتِّلِ ٱلْقُرْءَانَ تَرْتِيلًا﴾',b:'ابدأ ختمة جديدة',u:'wird.html'};
+if(!N)return;
+sessionStorage.setItem('tqw_nudge','1');localStorage.setItem('tqw_nudge_t',now);
+var d=document.createElement('div');d.className='nudge';d.innerHTML='<div class="sh2"><div class="ic2">'+N.ic+'</div><h3>'+N.h+'</h3><p>'+N.p+'</p>'+(N.pr!=null?'<div class="pb2"><i style="width:'+Math.round(N.pr*100)+'%"></i></div>':'')+(N.q?'<div class="qv">'+N.q+'</div>':'')+'<a class="bt" href="'+N.u+'">'+N.b+'</a><button class="lt" type="button">لاحقًا</button></div>';
+setTimeout(function(){document.body.appendChild(d)},900);
+d.addEventListener('click',function(e){if(e.target===d||e.target.classList.contains('lt'))d.remove()});
+}catch(e){}})();
 </script></body></html>
