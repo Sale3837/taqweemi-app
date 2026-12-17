@@ -46,6 +46,20 @@ function build(){
 function sync(){if(!window.Android)return;try{var G=build();for(var k in G)Android.scheduleGroup(k,JSON.stringify(G[k]));var L=city(),T=TD(),p=[];for(var d=0;d<3;d++){var tt=PT(T+d*864e5,L);[0,2,3,4,5].forEach(function(i){p.push([NAMES[i],tt[i]])})}Android.setWidget(JSON.stringify({city:L[0],prayers:p}))}catch(e){}}
 return {sync:sync,get:get,C:C,city:city,ar:ar,PT:PT,TD:TD,toH:toH,N:N};
 })();
+
+var TQWP=(function(){
+var K='tqw_prog',day=function(){var k=new Date(Date.now()+3*3600e3);return k.toISOString().slice(0,10)};
+var ld=function(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}},sv=function(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+var PTS={dkm:5,dke:5,wird:10,khatma:100};
+var LV=[[0,'مبتدئ','🌱'],[50,'مثابر','✨'],[150,'محافظ','🌙'],[350,'مداوم','⭐'],[700,'قدوة','💎'],[1200,'من أهل القرآن','👑']];
+function log(t){var o=ld(),d=day();o.l=o.l||{};o.l[d]=o.l[d]||[];if(o.l[d].indexOf(t)>=0)return false;o.l[d].push(t);o.p=(o.p||0)+(PTS[t]||0);o.n=o.n||{};o.n[t]=(o.n[t]||0)+1;sv(o);return true}
+function streak(f){var o=ld(),l=o.l||{},n=0,t=Date.now()+3*3600e3;var has=function(d){var a=l[d]||[];return a.some(f)};
+ if(!has(new Date(t).toISOString().slice(0,10)))t-=864e5;
+ while(has(new Date(t).toISOString().slice(0,10))){n++;t-=864e5}return n}
+function level(){var p=ld().p||0,i=0;for(var j=0;j<LV.length;j++)if(p>=LV[j][0])i=j;var nx=LV[i+1];return {p:p,i:i,name:LV[i][1],ic:LV[i][2],next:nx?nx[0]:null,nextName:nx?nx[1]:null,from:LV[i][0],all:LV}}
+function count(t){return (ld().n||{})[t]||0}
+function today(){return (ld().l||{})[day()]||[]}
+return {log:log,streak:streak,level:level,count:count,today:today,day:day}})();
 document.addEventListener('DOMContentLoaded',function(){
  var m=document.querySelector('.ab .mode');if(m){var s=function(){m.textContent=document.documentElement.classList.contains('tqw-dark')?'☀':'☾'};s();m.onclick=function(){var d=document.documentElement.classList.toggle('tqw-dark');try{localStorage.setItem('tqw_theme',d?'dark':'light')}catch(e){}s()}}
  var b=document.querySelector('.ab .back');if(b)b.onclick=function(e){e.preventDefault();if(history.length>1)history.back();else location.href='index.html'};

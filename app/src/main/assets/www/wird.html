@@ -1,0 +1,108 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>وردي من القرآن - تقويمي</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script src="app.js"></script></head><body><header class="ab"><a class="back" href="index.html" aria-label="رجوع">›</a><b>وردي من القرآن</b><a href="notif.html" aria-label="التنبيهات" style="font-size:18px">🔔</a><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header>
+<style>
+.w{font-family:Tajawal,system-ui,sans-serif;direction:rtl;max-width:640px;margin:0 auto;padding:0 14px 40px}
+.wh{background:radial-gradient(ellipse at 50% 0%,#1d6650 0%,#0f3b2e 50%,#0a2a21 100%);color:#fff;text-align:center;padding:22px 16px 26px;border-radius:0 0 30px 30px;margin:0 -14px 16px}
+.wh h1{margin:0 0 4px;font-size:24px;font-weight:800}.wh h1 span{color:#f1dc9f}.wh p{margin:0;opacity:.85;font-size:14px}
+.ring{position:relative;width:180px;height:180px;margin:16px auto 6px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{stroke:rgba(241,220,159,.18)}.ring .fg{stroke:url(#wg);stroke-linecap:round;transition:stroke-dashoffset .8s;filter:drop-shadow(0 0 6px rgba(241,220,159,.5))}
+.ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .in b{font-size:40px;font-weight:800;color:#f1dc9f;line-height:1}.ring .in span{font-size:13px;font-weight:700;margin-top:6px;opacity:.9}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.st div{background:rgba(255,255,255,.08);border:1px solid rgba(241,220,159,.28);border-radius:18px;padding:10px 4px}.st b{display:block;font-size:20px;font-weight:800;color:#f1dc9f}.st span{font-size:12px;font-weight:700;opacity:.85}
+.card{background:#fff;border:1px solid #e8e3d6;border-radius:24px;padding:18px 16px;margin-bottom:14px;box-shadow:0 16px 30px -26px rgba(10,42,33,.6)}
+.card h2{margin:0 0 12px;font-size:18px;font-weight:800;color:#0f3b2e}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chips button{border:1px solid #e0d8c4;background:#fffaf0;border-radius:16px;padding:12px 2px;font:800 14px Tajawal;color:#0f3b2e}
+.chips button small{display:block;font-size:11px;font-weight:700;opacity:.7;margin-top:2px}
+.chips button.on{background:linear-gradient(160deg,#165442,#0a2a21);color:#f1dc9f;border-color:#0a2a21}
+.go{display:block;width:100%;margin-top:14px;border:0;border-radius:18px;padding:15px;font:800 17px Tajawal;background:linear-gradient(90deg,#fff3c9,#c9a24a);color:#0a2a21;box-shadow:0 12px 24px -14px #a17b2a}
+.tw{background:linear-gradient(135deg,#0f3b2e,#1d6650);color:#fff;border:1px solid rgba(241,220,159,.35)}
+.tw h2{color:#f1dc9f}.tw .pg{font-size:26px;font-weight:800;margin:2px 0}.tw .pg em{font-style:normal;color:#f1dc9f}
+.tw .jz{font-size:14px;opacity:.85;font-weight:700}
+.sp{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.sp div{background:rgba(255,255,255,.09);border-radius:14px;padding:8px 2px;text-align:center}.sp b{display:block;font-size:12px;color:#f1dc9f}.sp span{font-size:12.5px;font-weight:700}
+.tw .go.dn{background:rgba(255,255,255,.12);color:#f1dc9f;box-shadow:none;border:1px solid rgba(241,220,159,.4)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:8px}
+.days button{aspect-ratio:1;border-radius:50%;border:1.5px solid #e0d8c4;background:#fff;font:800 14px Tajawal;color:#6b746f}
+.days button.ok{background:linear-gradient(160deg,#165442,#0a2a21);color:#f1dc9f;border-color:#0a2a21}
+.days button.td{border:2px solid #c9a24a;color:#0f3b2e;box-shadow:0 0 0 4px rgba(201,162,74,.18)}
+.days button.ms{background:#fbeeee;border-color:#e9c3c3;color:#b55}
+.lv{display:flex;align-items:center;gap:12px}.lv i{font-style:normal;font-size:38px}.lv b{display:block;font-size:19px;color:#0f3b2e}.lv span{font-size:13px;color:#6b746f;font-weight:700}
+.lb{height:10px;border-radius:9px;background:#efe9da;margin-top:12px;overflow:hidden}.lb i{display:block;height:100%;background:linear-gradient(90deg,#1d6650,#c9a24a);border-radius:9px;transition:width .8s}
+.bd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bd div{text-align:center;border-radius:18px;padding:12px 4px;background:#f7f4ec;border:1px dashed #d9d0bb;filter:grayscale(1);opacity:.55}
+.bd div.on{filter:none;opacity:1;background:linear-gradient(160deg,#fffaf0,#f6ead0);border:1px solid #e2c98c}
+.bd i{font-style:normal;font-size:28px;display:block}.bd b{font-size:12.5px;color:#0f3b2e;display:block;margin-top:4px;line-height:1.3}
+.lnk{display:block;text-align:center;color:#6b746f;font-size:13.5px;margin-top:6px;background:none;border:0;font-family:Tajawal;text-decoration:underline;width:100%}
+.cele{position:fixed;inset:0;z-index:99;background:rgba(5,20,15,.6);display:flex;align-items:center;justify-content:center;padding:20px}.cele>div{background:linear-gradient(160deg,#0f3b2e,#1d6650);border:1px solid rgba(241,220,159,.5);border-radius:26px;padding:24px 20px;text-align:center;color:#fff;max-width:340px;width:100%;font-family:Tajawal;animation:cp .45s cubic-bezier(.2,1.4,.4,1)}.cele i{font-style:normal;font-size:50px;display:block}.cele b{display:block;font-size:20px;margin:8px 0;color:#f1dc9f}.cele span{display:block;font-size:15px;font-weight:700;margin-top:6px}.cele button{margin-top:16px;border:0;border-radius:99px;padding:11px 30px;font:800 16px Tajawal;background:linear-gradient(90deg,#fff3c9,#c9a24a);color:#0a2a21}@keyframes cp{from{transform:scale(.7);opacity:0}}
+html.tqw-dark .card:not(.tw){background:#14231e;border-color:#263b32}html.tqw-dark .card h2,html.tqw-dark .lv b,html.tqw-dark .bd b{color:#bfe3d1}html.tqw-dark .chips button,html.tqw-dark .days button{background:#1a2c26;border-color:#2c4339;color:#bfe3d1}html.tqw-dark .bd div{background:#1a2c26;border-color:#2c4339}html.tqw-dark .bd div.on{background:#2a2a18;border-color:#6b5a2a}html.tqw-dark .lb{background:#22352e}
+</style>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c9"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs></svg>
+<div class="w">
+ <div class="wh">
+  <h1>وردي من <span>القرآن</span></h1><p id="sub">اختر في كم يوم تبغى تختم، ونرتب لك وردك كل يوم</p>
+  <div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44" fill="none" stroke-width="7"/><circle class="fg" id="rf" cx="50" cy="50" r="44" fill="none" stroke-width="7" stroke-dasharray="276.46" stroke-dashoffset="276.46"/></svg><div class="in"><b id="rp">٠٪</b><span id="rs">من الختمة</span></div></div>
+  <div class="st"><div><b id="s1">٠</b><span>🔥 أيام متتالية</span></div><div><b id="s2">٠</b><span>📖 ختمات</span></div><div><b id="s3">٠</b><span>✨ نقاطك</span></div></div>
+ </div>
+
+ <div class="card" id="setup"><h2>في كم يوم تبغى تختم؟</h2>
+  <div class="chips" id="ch"></div>
+  <button class="go" id="start" type="button">ابدأ الختمة بإذن الله</button>
+ </div>
+
+ <div class="card tw" id="today" hidden><h2 id="tdh">ورد اليوم</h2>
+  <div class="pg" id="tdp"></div><div class="jz" id="tdj"></div>
+  <div class="sp" id="tds"></div>
+  <button class="go" id="mark" type="button">قرأت ورد اليوم ✓</button>
+ </div>
+
+ <div class="card" id="plan" hidden><h2 id="plh">أيام الختمة</h2><div class="days" id="dg"></div>
+  <p style="font-size:12.5px;color:#6b746f;margin:12px 0 0">اضغط على أي يوم عشان تعلّم عليه أو تلغي العلامة.</p>
+  <button class="lnk" id="reset" type="button">ابدأ ختمة جديدة</button></div>
+
+ <div class="card"><h2>مستواك</h2><div class="lv"><i id="lvi">🌱</i><div><b id="lvn">مبتدئ</b><span id="lvs"></span></div></div><div class="lb"><i id="lvb" style="width:0"></i></div></div>
+
+ <div class="card"><h2>أوسمتك</h2><div class="bd" id="bd"></div></div>
+</div>
+<script>
+(function(){
+var ar=function(n){return String(n).replace(/\d/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]})},$=function(i){return document.getElementById(i)};
+var P=604,K='tqw_wird',OPT=[[2,'يومين','٣٠٢ ص/يوم'],[3,'٣ أيام','١٠ أجزاء'],[7,'أسبوع','٤ أجزاء'],[10,'١٠ أيام','٣ أجزاء'],[15,'١٥ يوم','جزئين'],[30,'شهر','جزء/يوم'],[60,'شهرين','نصف جزء'],[120,'٤ شهور','ربع جزء']];
+var juz=function(p){return p<22?1:Math.min(30,Math.floor((p-2)/20)+1)};
+var ld=function(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}},sv=function(o){try{localStorage.setItem(K,JSON.stringify(o));localStorage.setItem('tqw_khatma',JSON.stringify({done:o?Math.round(o.done.length/o.D*30):0}))}catch(e){}};
+var dnum=function(s){return Math.round(Date.parse(s)/864e5)},tday=TQWP.day();
+var sel=30;
+$('ch').innerHTML=OPT.map(function(o){return '<button type="button" data-d="'+o[0]+'"'+(o[0]===30?' class="on"':'')+'>'+o[1]+'<small>'+o[2]+'</small></button>'}).join('');
+$('ch').onclick=function(e){var b=e.target.closest('button');if(!b)return;sel=+b.dataset.d;[].forEach.call($('ch').children,function(x){x.classList.toggle('on',x===b)})};
+$('start').onclick=function(){sv({D:sel,s:tday,done:[]});draw()};
+$('reset').onclick=function(){if(confirmBox())return};
+function confirmBox(){var c=document.createElement('div');c.className='cele';c.innerHTML='<div><i>📖</i><b>تبدأ ختمة جديدة؟</b><span>بيتصفّر تقدّم الختمة الحالية، وتبقى نقاطك وأوسمتك.</span><button type="button" id="y">إيه، ختمة جديدة</button><br><button type="button" id="n" style="background:none;color:#f1dc9f;margin-top:6px">لا</button></div>';document.body.appendChild(c);c.querySelector('#y').onclick=function(){localStorage.removeItem(K);sv(null);localStorage.removeItem(K);c.remove();draw()};c.querySelector('#n').onclick=function(){c.remove()}}
+function rng(i,D){return [Math.floor(i*P/D)+1,Math.floor((i+1)*P/D)]}
+function cele(ic,t,l){var c=document.createElement('div');c.className='cele';c.innerHTML='<div><i>'+ic+'</i><b>'+t+'</b>'+l.map(function(x){return '<span>'+x+'</span>'}).join('')+'<button type="button">الحمد لله</button></div>';document.body.appendChild(c);c.querySelector('button').onclick=function(){c.remove()};if(navigator.vibrate)navigator.vibrate([40,60,40])}
+function toggle(i){var o=ld();var at=o.done.indexOf(i);if(at>=0){o.done.splice(at,1);sv(o);draw();return}
+ o.done.push(i);sv(o);var ti=dnum(tday)-dnum(o.s);var fresh=false;if(i===ti||i<=ti)fresh=TQWP.log('wird');
+ if(o.done.length>=o.D){TQWP.log('khatma');var kn=TQWP.count('khatma');cele('🎉','ختمت القرآن الكريم!',['اللهم اجعل القرآن ربيع قلوبنا','ختمتك رقم '+ar(kn)+' · +١٠٠ نقطة','مستواك: '+TQWP.level().ic+' '+TQWP.level().name]);o.fin=tday;sv(o)}
+ else if(fresh){var st=TQWP.streak(function(x){return x==='wird'});cele('🌟','أحسنت! ورد اليوم تم',['🔥 '+(st===1?'أول يوم في سلسلتك':ar(st)+' '+(st>10?'يوم':'أيام')+' متتالية'),'باقي '+ar(o.D-o.done.length)+' '+(o.D-o.done.length===1?'يوم':'أيام')+' على الختمة · +١٠ نقاط'])}
+ draw()}
+$('mark').onclick=function(){var o=ld();var ti=Math.min(dnum(tday)-dnum(o.s),o.D-1);var nx=-1;for(var i=0;i<o.D;i++)if(o.done.indexOf(i)<0){nx=i;break}if(nx<0)return;toggle(o.done.indexOf(ti)<0&&ti>=0?ti:nx)};
+$('dg').onclick=function(e){var b=e.target.closest('button');if(b)toggle(+b.dataset.i)};
+function draw(){var o=ld();$('setup').hidden=!!o;$('today').hidden=!o;$('plan').hidden=!o;
+ var pct=o?Math.round(o.done.length/o.D*100):0;$('rp').textContent=ar(pct)+'٪';$('rf').style.strokeDashoffset=276.46*(1-pct/100);
+ $('s1').textContent=ar(TQWP.streak(function(x){return x==='wird'}));$('s2').textContent=ar(TQWP.count('khatma'));var L=TQWP.level();$('s3').textContent=ar(L.p);
+ $('lvi').textContent=L.ic;$('lvn').textContent=L.name;$('lvs').textContent=L.next?('باقي '+ar(L.next-L.p)+' نقطة على مستوى «'+L.nextName+'»'):'وصلت أعلى مستوى، الله يثبتك';$('lvb').style.width=(L.next?(L.p-L.from)/(L.next-L.from)*100:100)+'%';
+ var B=[['🌱','أول ورد',TQWP.count('wird')>=1],['🔥','٣ أيام متتالية',TQWP.streak(function(x){return x==='wird'})>=3],['⭐','أسبوع متواصل',TQWP.streak(function(x){return x==='wird'})>=7],['📖','أول ختمة',TQWP.count('khatma')>=1],['☀','٧ أيام أذكار صباح',TQWP.count('dkm')>=7],['🌙','٧ أيام أذكار مساء',TQWP.count('dke')>=7],['💎','٣٠ يوم ورد',TQWP.count('wird')>=30],['🏆','٣ ختمات',TQWP.count('khatma')>=3],['👑','مستوى «من أهل القرآن»',L.i>=5]];
+ $('bd').innerHTML=B.map(function(b){return '<div'+(b[2]?' class="on"':'')+'><i>'+b[0]+'</i><b>'+b[1]+'</b></div>'}).join('');
+ if(!o){$('rs').textContent='من الختمة';$('sub').textContent='اختر في كم يوم تبغى تختم، ونرتب لك وردك كل يوم';return}
+ var ti=dnum(tday)-dnum(o.s);$('rs').textContent=ar(o.done.length)+' من '+ar(o.D)+' '+(o.D>10?'يوم':'أيام');
+ $('sub').textContent=o.fin?'تقبّل الله، ختمت القرآن 🎉':('ختمة في '+ar(o.D)+' '+(o.D>10?'يوم':'أيام')+' · اليوم '+ar(Math.min(ti+1,o.D)));
+ var cur=-1;if(ti>=0&&ti<o.D&&o.done.indexOf(ti)<0)cur=ti;else for(var i=0;i<o.D;i++)if(o.done.indexOf(i)<0){cur=i;break}
+ if(cur<0){$('tdh').textContent='تقبّل الله ختمتك 🤍';$('tdp').innerHTML='الختمة مكتملة';$('tdj').textContent='تقدر تبدأ ختمة جديدة من تحت';$('tds').innerHTML='';$('mark').hidden=true}
+ else{$('mark').hidden=false;var r=rng(cur,o.D),n=r[1]-r[0]+1;$('tdh').textContent=cur===ti?'ورد اليوم':(cur<ti?'ورد متأخر (اليوم '+ar(cur+1)+')':'الورد الجاي (اليوم '+ar(cur+1)+')');
+  $('tdp').innerHTML='من صفحة <em>'+ar(r[0])+'</em> إلى <em>'+ar(r[1])+'</em>';var j1=juz(r[0]),j2=juz(r[1]);$('tdj').textContent=ar(n)+' صفحة · '+(j1===j2?'الجزء '+ar(j1):'من الجزء '+ar(j1)+' إلى '+ar(j2))+' · تقريبًا '+ar(Math.round(n*2))+' دقيقة';
+  var NM=['الفجر','الظهر','العصر','المغرب','العشاء'],q=Math.floor(n/5),rm=n%5;$('tds').innerHTML=NM.map(function(x,k){var c=q+(k<rm?1:0);return '<div><b>'+x+'</b><span>'+ar(c)+' ص</span></div>'}).join('');
+  var ok=o.done.indexOf(ti)>=0;$('mark').className='go'+(ok?' dn':'');$('mark').textContent=ok?'ورد اليوم تم ✓ — اقرأ الورد الجاي':'قرأت ورد اليوم ✓'}
+ $('plh').textContent='أيام الختمة ('+ar(o.done.length)+' من '+ar(o.D)+')';
+ var h='';for(var i=0;i<o.D;i++){var c=o.done.indexOf(i)>=0?'ok':(i===ti?'td':(i<ti?'ms':''));h+='<button type="button" data-i="'+i+'" class="'+c+'">'+(c==='ok'?'✓':ar(i+1))+'</button>'}$('dg').innerHTML=h}
+draw()})();
+</script></body></html>
