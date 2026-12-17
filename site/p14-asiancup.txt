@@ -59,12 +59,12 @@ const pad=n=>ar(String(n).padStart(2,'0'));
 const dw=n=>ar(n)+(n>=3&&n<=10?' أيام':' يوم');
 const K=(y,m,d,h)=>Date.UTC(y,m-1,d,(h||0)-3);
 const OPEN=K(2027,1,7,20),FINAL=K(2027,2,5,20);
-const ST=[['مباراة الافتتاح','الخميس ٧ يناير ٢٠٢٧',K(2027,1,7),K(2027,1,8)],['دور المجموعات','من ٧ إلى ٢٠ يناير',K(2027,1,7),K(2027,1,21)],['دور الـ١٦','من ٢٢ إلى ٢٥ يناير',K(2027,1,22),K(2027,1,26)],['ربع النهائي','٢٨ و٢٩ يناير',K(2027,1,28),K(2027,1,30)],['نصف النهائي','١ و٢ فبراير',K(2027,2,1),K(2027,2,3)],['المباراة النهائية','الجمعة ٥ فبراير ٢٠٢٧ \u00b7 ٨ مساءً',K(2027,2,5),K(2027,2,6)]];
+const ST=[['مباراة الافتتاح','الخميس ٧ يناير ٢٠٢٧',K(2027,1,7),K(2027,1,8)],['دور المجموعات','من ٧ إلى ٢٠ يناير',K(2027,1,7),K(2027,1,21)],['دور الـ١٦','من ٢٢ إلى ٢٥ يناير',K(2027,1,22),K(2027,1,26)],['ربع النهائي','٢٨ و٢٩ يناير',K(2027,1,28),K(2027,1,30)],['نصف النهائي','١ و٢ فبراير',K(2027,2,1),K(2027,2,3)],['المباراة النهائية','الجمعة ٥ فبراير ٢٠٢٧ \u00b7 ٨ مساء\u064b',K(2027,2,5),K(2027,2,6)]];
 function list(){const n=Date.now();$('aL').innerHTML=ST.map((s,i)=>{let p;if(n>=s[3])p='<span class="pill">انتهت</span>';else if(n>=s[2])p='<span class="pill g">الحين</span>';else p='<span class="pill'+(i===0?' g':'')+'">باقي '+dw(Math.ceil((s[2]-n)/864e5))+'</span>';return '<div class="row'+(n>=s[3]?' past':'')+'"><div><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'+p+'</div>'}).join('')}
 let T=OPEN;
 function tick(){const n=Date.now();
  if(n>=FINAL+3*3600e3){$('ak').textContent='انتهت البطولة';$('an').textContent='كأس آسيا ٢٠٢٧';T=n}
- else if(n>=OPEN){T=FINAL;$('ak').textContent='باقي على النهائي';$('an').textContent='نهائي كأس آسيا';$('ad').textContent='الجمعة ٥ فبراير ٢٠٢٧ \u00b7 ٨ مساءً \u00b7 ملعب مدينة الملك فهد الرياضية بالرياض'}
+ else if(n>=OPEN){T=FINAL;$('ak').textContent='باقي على النهائي';$('an').textContent='نهائي كأس آسيا';$('ad').textContent='الجمعة ٥ فبراير ٢٠٢٧ \u00b7 ٨ مساء\u064b \u00b7 ملعب مدينة الملك فهد الرياضية بالرياض'}
  let s=Math.max(0,Math.floor((T-n)/1000));
  $('aD').textContent=ar(Math.floor(s/86400));$('aH').textContent=pad(Math.floor(s%86400/3600));$('aM').textContent=pad(Math.floor(s%3600/60));$('aS').textContent=pad(s%60)}
 list();tick();setInterval(tick,1000);

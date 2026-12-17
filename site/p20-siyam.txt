@@ -98,7 +98,7 @@ $('yN').textContent=HM[tg[1].m-1]+' '+ar(tg[1].y);
 $('yX').innerHTML='من '+gs(tg[0])+' إلى '+gs(tg[0]+2*864e5);
 function tick(){const n=Date.now();if(n>=st(tg[0])){$('yK').textContent='الحين الأيام البيض';show(st(tg[0])+3*864e5-n)}else show(st(tg[0])-n)}
 tick();setInterval(tick,1000);
-$('yL').innerHTML=B.map((b,i)=>{const n=Math.round((b[0]-T)/864e5);return '<div class="row'+(i===0?' on':'')+'"><div><b>'+HM[b[1].m-1]+' '+ar(b[1].y)+'</b>'+(b[1].m===12?'<span>١٤ و١٥ فقط: '+gs(b[0]+864e5)+' و'+gs(b[0]+2*864e5)+'</span><span>يوم ١٣ ذو الحجة من أيام التشريق ولا يُصام</span>':'<span>من '+gs(b[0])+' إلى '+gs(b[0]+2*864e5)+'</span>')+'</div><span class="pill'+(i===0?' g':'')+'">'+(n<=0?'الحين':'باقي '+dw(n))+'</span></div>'}).join('');
+$('yL').innerHTML=B.map((b,i)=>{const n=Math.round((b[0]-T)/864e5);return '<div class="row'+(i===0?' on':'')+'"><div><b>'+HM[b[1].m-1]+' '+ar(b[1].y)+'</b>'+(b[1].m===12?'<span>١٤ و١٥ فقط: '+gs(b[0]+864e5)+' و'+gs(b[0]+2*864e5)+'</span><span>يوم ١٣ ذو الحجة من أيام التشريق ولا ي\u064fصام</span>':'<span>من '+gs(b[0])+' إلى '+gs(b[0]+2*864e5)+'</span>')+'</div><span class="pill'+(i===0?' g':'')+'">'+(n<=0?'الحين':'باقي '+dw(n))+'</span></div>'}).join('');
 const nx=w=>{let t=T+864e5;while(new Date(t).getUTCDay()!==w)t+=864e5;return t};
 const mo=nx(1),th=nx(4);$('y1').textContent=ar(new Date(mo).getUTCDate())+' '+GM[new Date(mo).getUTCMonth()];$('y1s').textContent=HM[toH(mo).m-1];$('y2').textContent=ar(new Date(th).getUTCDate())+' '+GM[new Date(th).getUTCMonth()];$('y2s').textContent=HM[toH(th).m-1];
 const fh=(m,d)=>{for(let t=T;t<T+400*864e5;t+=864e5){const h=toH(t);if(h.m===m&&h.d===d)return t}return 0};

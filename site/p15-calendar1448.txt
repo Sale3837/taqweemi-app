@@ -71,7 +71,7 @@ let cur=Math.max(0,MS.findIndex(x=>TD>=x[0]&&TD<x[0]+x[1]*864e5));
 const th=toH(TD);if(th.y!==Y)cur=th.y<Y?0:11;
 function draw(){const s=MS[cur][0],n=MS[cur][1],e=new Date(s+(n-1)*864e5),b=new Date(s);
  $('cT').firstChild.nodeValue=HM[cur]+' '+ar(Y);
- $('cS').textContent=ar(b.getUTCDate())+' '+GM[b.getUTCMonth()]+(b.getUTCMonth()!==e.getUTCMonth()?' – '+ar(e.getUTCDate())+' '+GM[e.getUTCMonth()]:'')+' '+ar(e.getUTCFullYear());
+ $('cS').textContent=ar(b.getUTCDate())+' '+GM[b.getUTCMonth()]+(b.getUTCMonth()!==e.getUTCMonth()?' \u2013 '+ar(e.getUTCDate())+' '+GM[e.getUTCMonth()]:'')+' '+ar(e.getUTCFullYear());
  let g=WD.map(w=>'<div class="wd">'+w+'</div>').join('');for(let i=0;i<b.getUTCDay();i++)g+='<div class="c e"></div>';
  for(let d=0;d<n;d++){const x=new Date(s+d*864e5),key=(cur+1)+'-'+(d+1);g+='<div class="c'+(x.getUTCDay()===5?' fr':'')+(s+d*864e5===TD?' t':'')+(EV[key]?' ev':'')+'"'+(EV[key]?' title="'+EV[key]+'"':'')+'><b>'+ar(d+1)+'</b><span>'+ar(x.getUTCDate())+' '+GM[x.getUTCMonth()].slice(0,3)+'</span></div>'}
  $('cG').innerHTML=g;$('cP').disabled=cur===0;$('cN').disabled=cur===11}

@@ -63,9 +63,9 @@ let rDay=0;if(RF){const o={};RF.formatToParts(new Date(TD)).forEach(x=>{if(x.typ
 function fillStart(){const D=+$('kD').value,s=$('kS');const cur=+s.value||(rDay&&rDay<=D?rDay:1);s.innerHTML='';for(let i=1;i<=D;i++)s.innerHTML+='<option value="'+i+'">'+ar(i)+(D>=29?' رمضان':'')+'</option>';s.value=Math.min(cur,D)}
 function calc(){
  const D=+$('kD').value,S=+$('kS').value,days=D-S+1,total=P*N,per=total/days;
- $('kP').innerHTML=ar(Math.ceil(per))+' <i>صفحة يوميًا</i>';
+ $('kP').innerHTML=ar(Math.ceil(per))+' <i>صفحة يومي\u064bا</i>';
  const j=per/20.13;
- $('kJ').innerHTML='يعني تقريبًا <b>'+ar(Math.round(j*10)/10)+'</b> جزء يوميًا، وحوالي <b>'+ar(Math.round(per*2))+'</b> دقيقة قراءة';
+ $('kJ').innerHTML='يعني تقريب\u064bا <b>'+ar(Math.round(j*10)/10)+'</b> جزء يومي\u064bا، وحوالي <b>'+ar(Math.round(per*2))+'</b> دقيقة قراءة';
  const pp=Math.floor(per/5),rem=Math.ceil(per)-pp*5;
  $('kPr').innerHTML=['الفجر','الظهر','العصر','المغرب','العشاء'].map((n,i)=>'<div><small>'+n+'</small><b>'+ar(pp+(i<rem?1:0))+'</b></div>').join('');
  let h='<tr><th>اليوم</th><th>من صفحة</th><th>إلى صفحة</th><th>تبدأ من الجزء</th></tr>';let done=0;
