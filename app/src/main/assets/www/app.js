@@ -33,7 +33,7 @@ var at=function(t,h,m){return t-12*3600e3+(h-3)*3600e3+m*60e3};
 var NAMES=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
 function build(){
  var T=TD(),L=city(),G={};
- var pr=[];if(get('adhan',false)){for(var d=0;d<30;d++){var tt=PT(T+d*864e5,L);[0,2,3,4,5].forEach(function(i){if(get('p'+i,true))pr.push({id:1000+d*10+i,t:tt[i],title:'حان وقت صلاة '+NAMES[i],body:'حسب توقيت '+L[0],ch:'adhan'})})}}G.adhan=pr;
+ var pr=[];if(get('adhan',false)){for(var d=0;d<30;d++){var tt=PT(T+d*864e5,L);[0,2,3,4,5].forEach(function(i){if(get('p'+i,true))pr.push({id:1000+d*10+i,t:tt[i],title:'🕌 حان الآن وقت أذان '+NAMES[i],body:(i===0?'الصلاة خير من النوم · ':'حيّ على الصلاة · ')+'حسب توقيت '+L[0],ch:'adhan'})})}}G.adhan=pr;
  var sal=[],cit=[];var k=new Date(T);for(var mo=0;mo<12;mo++){var y=k.getUTCFullYear(),m=k.getUTCMonth()+mo;
   var s=Date.UTC(y,m,27,12),w=new Date(s).getUTCDay();if(w===5)s-=864e5;if(w===6)s+=864e5;if(get('salary',false))sal.push({id:3000+mo,t:at(s,8,0),title:'اليوم موعد الراتب 💰',body:'راتب موظفي الدولة',ch:'rem'});
   var c=Date.UTC(y,m,10,12),w2=new Date(c).getUTCDay();if(w2===5)c-=864e5;if(w2===6)c+=864e5;if(get('citizen',false))cit.push({id:3100+mo,t:at(c,8,0),title:'اليوم موعد حساب المواطن',body:'دعم حساب المواطن',ch:'rem'})}

@@ -20,7 +20,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#1d6650 0%,#0f3b2e 50%,#0a2a21
 <div class="wl">
 <div class="sl on"><div class="lg">🌙</div><h1>أهلًا بك في تقويمي</h1><p>رفيقك اليومي للقرآن والأذكار والصلاة والتاريخ الهجري</p>
 <div class="ft"><div><i>📖</i>ورد يومي ومصحف كامل، وتابع ختمتك</div><div><i>🤲</i>أذكار وسبحة ودعاء كل يوم</div><div><i>🕌</i>مواقيت الصلاة والأذان والقبلة</div><div><i>🏆</i>نقاط ومستويات وأوسمة تحفّزك</div></div></div>
-<div class="sl"><div class="lg">📍</div><h1>وين مدينتك؟</h1><p>عشان نحسب لك مواقيت الصلاة واتجاه القبلة بدقة</p><select id="ct"></select></div>
+<div class="sl"><div class="lg">📍</div><h1>وين مدينتك؟</h1><p>عشان نحسب لك مواقيت الصلاة واتجاه القبلة بدقة</p><select id="ct"></select><label style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;background:rgba(255,255,255,.08);border:1px solid rgba(241,220,159,.35);border-radius:16px;padding:14px;font-weight:800;text-align:right"><span>🕌 نبهني عند كل أذان</span><input type="checkbox" id="adh" checked style="width:24px;height:24px;accent-color:#c9a24a;margin:0"></label></div>
 <div class="sl"><div class="lg">📖</div><h1>ابدأ ختمتك</h1><p>في كم يوم تبغى تختم القرآن؟ نرتب لك وردك كل يوم</p>
 <div class="ch2" id="dd"><button type="button" data-d="7">أسبوع</button><button type="button" data-d="15">١٥ يوم</button><button type="button" data-d="30" class="on">شهر</button><button type="button" data-d="60">شهرين</button></div>
 <div class="lb2">وقت تذكيرك بالورد</div><input type="time" id="tm" value="21:00"></div>
@@ -32,7 +32,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#1d6650 0%,#0f3b2e 50%,#0a2a21
 $('ct').innerHTML=C.map(function(c,k){return '<option value="'+k+'">'+c[0]+'</option>'}).join('');var L=TQW.city();C.forEach(function(c,k){if(c[0]===L[0])$('ct').value=k});
 $('dd').onclick=function(e){var b=e.target.closest('button');if(!b)return;D=+b.dataset.d;[].forEach.call($('dd').children,function(x){x.classList.toggle('on',x===b)});if(navigator.vibrate)navigator.vibrate(12)};
 function show(){[].forEach.call(S,function(s,k){s.classList.toggle('on',k===i)});[].forEach.call($('dots').children,function(d,k){d.classList.toggle('on',k===i)});$('nx').textContent=i===2?'ابدأ بإذن الله ✨':'التالي';$('sk').textContent=i===2?'أبدأ بدون ختمة':'تخطي'}
-function fin(withW){try{var k=+$('ct').value;localStorage.setItem('tqw_city',JSON.stringify({0:C[k][0],1:C[k][1],2:C[k][2],i:k}));localStorage.setItem('tqw_welcomed','1');if(withW&&!localStorage.getItem('tqw_wird')){localStorage.setItem('tqw_wird',JSON.stringify({D:D,s:TQWP.day(),done:[]}));localStorage.setItem('tqw_wird_time',$('tm').value);localStorage.setItem('tqw_n_wirdrem','1')}}catch(e){}TQW.sync();location.replace('index.html')}
+function fin(withW){try{var k=+$('ct').value;localStorage.setItem('tqw_city',JSON.stringify({0:C[k][0],1:C[k][1],2:C[k][2],i:k}));localStorage.setItem('tqw_welcomed','1');localStorage.setItem('tqw_n_adhan',$('adh').checked?'1':'0');if(withW&&!localStorage.getItem('tqw_wird')){localStorage.setItem('tqw_wird',JSON.stringify({D:D,s:TQWP.day(),done:[]}));localStorage.setItem('tqw_wird_time',$('tm').value);localStorage.setItem('tqw_n_wirdrem','1')}}catch(e){}TQW.sync();location.replace('index.html')}
 $('nx').onclick=function(){if(i<2){i++;show()}else fin(true)};$('sk').onclick=function(){if(i<2){i=2;show()}else fin(false)};show()})();
 </script>
 </body></html>
