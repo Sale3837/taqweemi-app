@@ -1,0 +1,67 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>إنجازاتي - تقويمي</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script src="app.js"></script></head><body><header class="ab"><a class="back" href="wird.html" aria-label="رجوع">›</a><b>إنجازاتي</b><a href="notif.html" aria-label="التنبيهات" style="font-size:18px">🔔</a><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header>
+<style>
+.lvh{display:flex;align-items:center;gap:14px}.lvh i{font-style:normal;font-size:52px}.lvh b{display:block;font-size:22px;color:#f1dc9f}.lvh span{font-size:13.5px;opacity:.9;font-weight:700}
+.lbar{height:10px;border-radius:9px;background:rgba(255,255,255,.18);margin-top:12px;overflow:hidden}.lbar i{display:block;height:100%;background:linear-gradient(90deg,#fff3c9,#c9a24a);border-radius:9px}
+.lvl{display:flex;justify-content:space-between;margin-top:12px}.lvl div{text-align:center;font:700 11px Tajawal;opacity:.45}.lvl div.on{opacity:1}.lvl div em{display:block;font-style:normal;font-size:22px}
+.ws{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ws div{background:#fffaf0;border:1px solid #e8dcc0;border-radius:16px;padding:12px}.ws b{display:block;font-size:22px;color:#0f3b2e}.ws span{font:700 12.5px Tajawal;color:#6b746f}.ws em{font-style:normal;font:800 12px Tajawal;margin-inline-start:4px}.ws em.u{color:#1d8a5a}.ws em.d{color:#b55}
+.ch{display:flex;align-items:center;gap:12px}.ch i{font-style:normal;font-size:40px}.ch b{display:block;font-size:17px}.ch span{font-size:13px;opacity:.85;font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal div{aspect-ratio:1;border-radius:9px;background:#f1ece0;display:flex;align-items:center;justify-content:center;font:700 11px Tajawal;color:#8b938e}
+.cal div.l1{background:#cfe3d8;color:#0f3b2e}.cal div.l2{background:#7fb69b;color:#fff}.cal div.l3{background:#1d6650;color:#f1dc9f}.cal div.td{box-shadow:0 0 0 2px #c9a24a}
+.cal .h{background:none!important;font-size:11px;color:#8a6d2a;aspect-ratio:auto;padding-bottom:2px}
+.bd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bd div{text-align:center;border-radius:18px;padding:12px 4px;background:#f7f4ec;border:1px dashed #d9d0bb;filter:grayscale(1);opacity:.5}
+.bd div.on{filter:none;opacity:1;background:linear-gradient(160deg,#fffaf0,#f6ead0);border:1px solid #e2c98c}
+.bd i{font-style:normal;font-size:28px;display:block}.bd b{font-size:12px;color:#0f3b2e;display:block;margin-top:4px;line-height:1.3}
+#cv{width:100%;border-radius:18px;display:block;margin-bottom:10px}
+html.tqw-dark .ws div{background:#1a2c26;border-color:#2c4339}html.tqw-dark .ws b,html.tqw-dark .bd b{color:#bfe3d1}html.tqw-dark .cal div{background:#1a2c26}html.tqw-dark .bd div{background:#1a2c26;border-color:#2c4339}html.tqw-dark .bd div.on{background:#2a2a18;border-color:#6b5a2a}
+</style>
+<div class="xw">
+<div class="xh"><div class="xi">🏆</div><h1>إنجازاتي</h1><p>كل خطوة تقرّبك، استمر وخلّ سلسلتك ما تنقطع</p></div>
+<div class="xc dk"><div class="lvh"><i id="li"></i><div><b id="ln"></b><span id="ls"></span></div></div><div class="lbar"><i id="lb"></i></div><div class="lvl" id="lv"></div></div>
+<div class="xc dk"><h2>تحدّي الأسبوع</h2><div class="ch"><i id="ci"></i><div style="flex:1"><b id="ct"></b><span id="cs"></span><div class="lbar"><i id="cb"></i></div></div></div></div>
+<div class="xc"><h2>ملخص هذا الأسبوع</h2><div class="ws" id="ws"></div><p class="xm">المقارنة مع الأسبوع اللي قبله</p></div>
+<div class="xc"><h2>آخر ٥ أسابيع</h2><div class="cal" id="cal"></div><p class="xm">كل ما كان اللون أغمق، كان يومك أكثر عبادة</p></div>
+<div class="xc"><h2>أوسمتك</h2><div class="bd" id="bd"></div></div>
+<div class="xc"><h2>شارك إنجازك</h2><canvas id="cv" width="1080" height="1350"></canvas><button class="xb" id="sh" type="button">📤 شارك البطاقة</button><p class="xm">انشرها في الواتساب أو السناب، وشجّع غيرك يبدأ 🤍</p></div>
+</div>
+<script>
+(function(){var ar=TQW.ar,$=function(i){return document.getElementById(i)};var L=TQWP.level(),D=TQWP.days(),C=TQWP.count;
+var dn=function(s){return Math.round(Date.parse(s)/864e5)},ds=function(n){return new Date(n*864e5).toISOString().slice(0,10)},td=dn(TQWP.day());
+var ws=td-(((td-3)%7)+7)%7;
+$('li').textContent=L.ic;$('ln').textContent=L.name+' · '+ar(L.p)+' نقطة';$('ls').textContent=L.next?('باقي '+ar(L.next-L.p)+' نقطة على «'+L.nextName+'»'):'وصلت أعلى مستوى، الله يثبتك';$('lb').style.width=(L.next?(L.p-L.from)/(L.next-L.from)*100:100)+'%';
+$('lv').innerHTML=L.all.map(function(x,i){return '<div'+(i<=L.i?' class="on"':'')+'><em>'+x[2]+'</em>'+x[1]+'</div>'}).join('');
+function cnt(a,b,f){var n=0;for(var d=a;d<=b;d++){var l=D[ds(d)]||[];n+=l.filter(f).length}return n}
+var W=[['wird','📖','أيام قرأت فيها وردك'],['dk','☀️','مرات أذكار الصباح والمساء'],['dkp','🕌','أذكار بعد الصلاة والنوم'],['tsb','📿','أيام سبّحت فيها ١٠٠']];
+var F={wird:function(x){return x==='wird'},dk:function(x){return x==='dkm'||x==='dke'},dkp:function(x){return x==='dkp'||x==='dks'},tsb:function(x){return x==='tsb'}};
+$('ws').innerHTML=W.map(function(w){var a=cnt(ws,td,F[w[0]]),b=cnt(ws-7,ws-1,F[w[0]]),df=a-b;return '<div><b>'+w[1]+' '+ar(a)+(df?'<em class="'+(df>0?'u':'d')+'">'+(df>0?'▲ ':'▼ ')+ar(Math.abs(df))+'</em>':'')+'</b><span>'+w[2]+'</span></div>'}).join('');
+/* challenge */
+var CH=[['wird',5,'📖','اقرأ وردك ٥ أيام هذا الأسبوع'],['dk',10,'🌿','اقرأ أذكار الصباح والمساء ١٠ مرات'],['dkp',7,'🕌','أذكار بعد الصلاة أو النوم ٧ مرات'],['tsb',4,'📿','سبّح ١٠٠ مرة في ٤ أيام']],c=CH[Math.floor(ws/7)%CH.length],cv=Math.min(cnt(ws,td,F[c[0]]),c[1]);
+$('ci').textContent=c[2];$('ct').textContent=c[3];$('cb').style.width=(cv/c[1]*100)+'%';
+var ck='tqw_chal_'+ws,done=localStorage.getItem(ck);$('cs').textContent=cv>=c[1]?'✓ أنجزت التحدّي! +٥٠ نقطة':('أنجزت '+ar(cv)+' من '+ar(c[1])+' · الجائزة ٥٠ نقطة ووسام 🏅');
+if(cv>=c[1]&&!done){try{localStorage.setItem(ck,'1')}catch(e){}TQWP.add('chal',50);var x=document.createElement('div');x.className='cele';x.innerHTML='<div><i>🏅</i><b>أنجزت تحدّي الأسبوع!</b><span>+٥٠ نقطة ووسام جديد</span><button type="button">الحمد لله</button></div>';document.body.appendChild(x);x.querySelector('button').onclick=function(){x.remove();location.reload()}}
+/* calendar */
+var start=ws-28,h=['ح','ن','ث','ر','خ','ج','س'].map(function(x){return '<div class="h">'+x+'</div>'}).join('');
+for(var d=start;d<start+35;d++){var n=(D[ds(d)]||[]).length,lv=n>=4?3:n>=2?2:n?1:0;h+='<div class="'+(lv?'l'+lv:'')+(d===td?' td':'')+'">'+(d<=td?ar(new Date(d*864e5).getUTCDate()):'')+'</div>'}$('cal').innerHTML=h;
+/* badges */
+var sw=TQWP.streak(function(x){return x==='wird'}),sa=TQWP.streak(function(){return true}),chals=Object.keys(localStorage).filter(function(k){return k.indexOf('tqw_chal_')===0}).length,hf=0;try{hf=Object.keys((JSON.parse(localStorage.getItem('tqw_hifz'))||{}).f||{}).length}catch(e){}
+var B=[['🌱','أول ورد',C('wird')>=1],['🔥','٣ أيام متتالية',sw>=3],['⭐','أسبوع متواصل',sw>=7],['🌟','٣٠ يوم متواصل',sw>=30],['📖','أول ختمة',C('khatma')>=1],['🏆','٣ ختمات',C('khatma')>=3],['☀️','٧ أيام أذكار صباح',C('dkm')>=7],['🌙','٧ أيام أذكار مساء',C('dke')>=7],['🕌','٧ مرات أذكار الصلاة',C('dkp')>=7],['😴','٧ ليالي أذكار النوم',C('dks')>=7],['📿','١٠ أيام تسبيح',C('tsb')>=10],['🧠','حفظت سورة',hf>=1],['🎓','حفظت ١٠ سور',hf>=10],['🏅','أول تحدٍّ',chals>=1],['💎','٤ تحديات',chals>=4],['👑','من أهل القرآن',L.i>=5]];
+$('bd').innerHTML=B.map(function(b){return '<div'+(b[2]?' class="on"':'')+'><i>'+b[0]+'</i><b>'+b[1]+'</b></div>'}).join('');
+/* share card */
+var got=B.filter(function(b){return b[2]}).length;
+function card(){var c=$('cv'),x=c.getContext('2d'),W2=1080,H2=1350;var g=x.createRadialGradient(540,120,50,540,500,1100);g.addColorStop(0,'#1d6650');g.addColorStop(.5,'#0f3b2e');g.addColorStop(1,'#0a2a21');x.fillStyle=g;x.fillRect(0,0,W2,H2);
+ x.strokeStyle='rgba(241,220,159,.6)';x.lineWidth=4;x.strokeRect(40,40,W2-80,H2-80);x.strokeStyle='rgba(241,220,159,.25)';x.lineWidth=2;x.strokeRect(60,60,W2-120,H2-120);
+ x.textAlign='center';x.direction='rtl';x.fillStyle='#f1dc9f';x.font='800 54px Tajawal, sans-serif';x.fillText('تقويمي',540,160);
+ x.font='180px sans-serif';x.fillText(L.ic,540,400);
+ x.fillStyle='#fff';x.font='800 78px Tajawal, sans-serif';x.fillText(L.name,540,530);
+ x.fillStyle='#f1dc9f';x.font='800 52px Tajawal, sans-serif';x.fillText(ar(L.p)+' نقطة',540,610);
+ var it=[['🔥',ar(sa),'يوم متتالي'],['📖',ar(C('wird')),'يوم ورد'],['🏅',ar(got),'وسام']];it.forEach(function(s,i){var cx=[810,540,270][i];x.fillStyle='rgba(255,255,255,.08)';x.strokeStyle='rgba(241,220,159,.35)';x.lineWidth=2;x.beginPath();if(x.roundRect)x.roundRect(cx-120,700,240,250,36);else x.rect(cx-120,700,240,250);x.fill();x.stroke();x.font='64px sans-serif';x.fillStyle='#fff';x.fillText(s[0],cx,790);x.fillStyle='#f1dc9f';x.font='800 64px Tajawal, sans-serif';x.fillText(s[1],cx,870);x.fillStyle='#fff';x.font='700 32px Tajawal, sans-serif';x.fillText(s[2],cx,920)});
+ if(C('khatma')){x.fillStyle='#fff';x.font='800 50px Tajawal, sans-serif';x.fillText('ختمت القرآن '+(C('khatma')>1?ar(C('khatma'))+' مرات ':'')+'🎉',540,1060)}
+ x.fillStyle='#f6ead0';x.font='46px Amiri, serif';x.fillText('﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾',540,1160);
+ x.fillStyle='rgba(241,220,159,.8)';x.font='700 32px Tajawal, sans-serif';x.fillText('حمّل تطبيق تقويمي وابدأ ختمتك',540,1240)}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(card);card();
+$('sh').onclick=function(){TQW.share('الحمد لله، وصلت مستوى «'+L.name+'» في تطبيق تقويمي 🤍\n🔥 '+ar(sa)+' يوم متتالي · 📖 '+ar(C('wird'))+' يوم ورد\nابدأ ختمتك معي 📖',$('cv'))};
+})();
+</script>
+</body></html>

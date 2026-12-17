@@ -1,0 +1,45 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ختمة جماعية - تقويمي</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script src="app.js"></script></head><body><header class="ab"><a class="back" href="wird.html" aria-label="رجوع">›</a><b>ختمة جماعية</b><a href="notif.html" aria-label="التنبيهات" style="font-size:18px">🔔</a><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header>
+<style>
+.gm{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.gm div{aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 13px Tajawal;background:#fffaf0;border:1px solid #e8dcc0;color:#0f3b2e;cursor:pointer;line-height:1.1;text-align:center;padding:2px}
+.gm div small{font-size:9.5px;font-weight:700;opacity:.75;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gm div.ok{background:linear-gradient(160deg,#165442,#0a2a21);color:#f1dc9f;border-color:#0a2a21}
+.gr2{display:flex;gap:8px;margin-top:8px}.gr2 input{flex:1}
+.nm{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.nm span{background:#f6ead0;border-radius:99px;padding:5px 12px;font:800 13px Tajawal;color:#0f3b2e}.nm span b{cursor:pointer;color:#9b2c2c;margin-inline-start:6px}
+html.tqw-dark .gm div:not(.ok){background:#1a2c26;border-color:#2c4339;color:#bfe3d1}html.tqw-dark .nm span{background:#2a2a18;color:#f1dc9f}
+</style>
+<div class="xw">
+<div class="xh"><div class="xi">👨‍👩‍👧‍👦</div><h1>ختمة <span>جماعية</span></h1><p>اختموا القرآن مع أهلك أو أصحابك: نوزّع الأجزاء على الأسماء، وتشاركون التوزيع في الواتساب</p></div>
+<div class="xc" id="setup"><h2>مين معك في الختمة؟</h2>
+<input class="xs" id="gn" placeholder="اسم الختمة، مثلًا: ختمة العائلة" value="ختمة العائلة">
+<div class="gr2"><input class="xs" id="pn" placeholder="اكتب اسم وأضفه"><button class="xb g" id="add" type="button" style="width:auto;padding:12px 18px">إضافة</button></div>
+<div class="nm" id="nm"></div>
+<button class="xb" id="mk" type="button" style="margin-top:14px">وزّع الأجزاء</button>
+<p class="xm">كل واحد ياخذ أجزاء بالتساوي. التطبيق يحفظ الختمة في جوالك، ويرسل لكم ملخصها في الواتساب.</p></div>
+<div id="plan" hidden>
+<div class="xc dk"><h2 id="pt"></h2><div class="hp" style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:9px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden"><i id="pb" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#fff3c9,#c9a24a)"></i></div><b id="pp" style="font:800 14px Tajawal;color:#f1dc9f"></b></div></div>
+<div class="xc"><h2>الأجزاء (اضغط على الجزء إذا انقرأ)</h2><div class="gm" id="gm"></div></div>
+<div class="xc"><h2>التوزيع</h2><div id="as"></div>
+<div style="display:grid;gap:8px;margin-top:12px"><button class="xb" id="sh" type="button">📤 شارك التوزيع في الواتساب</button><a class="xb o" href="quran.html">📖 افتح المصحف</a><button class="xb o" id="rs" type="button">ختمة جماعية جديدة</button></div></div>
+</div>
+</div>
+<script>
+(function(){var ar=TQW.ar,$=function(i){return document.getElementById(i)};var K='tqw_group',G;try{G=JSON.parse(localStorage.getItem(K))}catch(e){}var P=[];
+var sv=function(){try{localStorage.setItem(K,JSON.stringify(G))}catch(e){}};
+function nm(){$('nm').innerHTML=P.map(function(p,i){return '<span>'+p+'<b data-i="'+i+'">✕</b></span>'}).join('')}
+$('add').onclick=function(){var v=$('pn').value.trim();if(!v)return;P.push(v);$('pn').value='';nm();$('pn').focus()};$('pn').onkeydown=function(e){if(e.key==='Enter')$('add').click()};
+$('nm').onclick=function(e){var b=e.target.closest('b');if(b){P.splice(+b.dataset.i,1);nm()}};
+$('mk').onclick=function(){if(P.length<2){var x=document.createElement('div');x.className='xtoast';x.textContent='أضف اسمين على الأقل';document.body.appendChild(x);setTimeout(function(){x.remove()},1800);return}
+ var a=[];for(var j=0;j<30;j++)a.push(Math.floor(j*P.length/30));G={n:$('gn').value.trim()||'ختمة جماعية',p:P,a:a,d:[]};sv();draw()};
+$('gm').onclick=function(e){var c=e.target.closest('div[data-j]');if(!c)return;var j=+c.dataset.j,i=G.d.indexOf(j);if(i>=0)G.d.splice(i,1);else G.d.push(j);sv();draw();
+ if(G.d.length===30){var x=document.createElement('div');x.className='cele';x.innerHTML='<div><i>🎉</i><b>ختمتم القرآن جميعًا!</b><span>تقبّل الله منكم، وجعله في موازين حسناتكم</span><button type="button">الحمد لله</button></div>';document.body.appendChild(x);x.querySelector('button').onclick=function(){x.remove()}}};
+function txt(){var s='📖 '+G.n+'\n\n';G.p.forEach(function(p,i){var js=[];G.a.forEach(function(x,j){if(x===i)js.push(j+1)});s+=(js.every(function(j){return G.d.indexOf(j-1)>=0})?'✅ ':'▫️ ')+p+': '+(js.length>1?'الأجزاء من '+ar(js[0])+' إلى '+ar(js[js.length-1]):'الجزء '+ar(js[0]))+'\n'});s+='\nالمنجز: '+ar(G.d.length)+' من ٣٠ جزء\n\n🤍 من تطبيق تقويمي';return s}
+$('sh').onclick=function(){TQW.share(txt())};
+$('rs').onclick=function(){G=null;try{localStorage.removeItem(K)}catch(e){}P=[];nm();draw()};
+function draw(){$('setup').hidden=!!G;$('plan').hidden=!G;if(!G)return;$('pt').textContent=G.n;$('pp').textContent=ar(G.d.length)+'/٣٠';$('pb').style.width=(G.d.length/30*100)+'%';
+ $('gm').innerHTML=G.a.map(function(x,j){return '<div data-j="'+j+'"'+(G.d.indexOf(j)>=0?' class="ok"':'')+'>'+ar(j+1)+'<small>'+G.p[x]+'</small></div>'}).join('');
+ $('as').innerHTML=G.p.map(function(p,i){var js=[];G.a.forEach(function(x,j){if(x===i)js.push(j)});var dn=js.filter(function(j){return G.d.indexOf(j)>=0}).length;return '<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee5cf;font:700 14.5px Tajawal"><b>'+(dn===js.length?'✅ ':'')+p+'</b><span style="color:#8a6d2a">'+(js.length>1?'من الجزء '+ar(js[0]+1)+' إلى '+ar(js[js.length-1]+1):'الجزء '+ar(js[0]+1))+' · قرأ '+ar(dn)+' من '+ar(js.length)+'</span></div>'}).join('')}
+nm();draw()})();
+</script>
+</body></html>

@@ -9,6 +9,10 @@ import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
 import android.webkit.JavascriptInterface;
+import android.util.Base64;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import java.io.FileOutputStream;
 
 public class Bridge {
     private final Context ctx;
@@ -53,5 +57,41 @@ public class Bridge {
     @JavascriptInterface
     public void testNotification() {
         Reminders.show(ctx, 99999, "تقويمي", "التنبيهات شغالة ✓", "rem");
+    }
+
+    @JavascriptInterface
+    public void shareText(String text) {
+        Intent i = new Intent(Intent.ACTION_SEND);
+        i.setType("text/plain");
+        i.putExtra(Intent.EXTRA_TEXT, text);
+        Intent c = Intent.createChooser(i, "مشاركة");
+        c.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try { ctx.startActivity(c); } catch (Exception ignored) {}
+    }
+
+    /** dataUrl: "data:image/png;base64,..." */
+    @JavascriptInterface
+    public void shareImage(String dataUrl, String text) {
+        try {
+            String b64 = dataUrl.substring(dataUrl.indexOf(',') + 1);
+            byte[] bytes = Base64.decode(b64, Base64.DEFAULT);
+            File dir = new File(ctx.getCacheDir(), "share");
+            dir.mkdirs();
+            File f = new File(dir, "taqweemi.png");
+            FileOutputStream o = new FileOutputStream(f);
+            o.write(bytes);
+            o.close();
+            Uri u = FileProvider.getUriForFile(ctx, ctx.getPackageName() + ".files", f);
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType("image/png");
+            i.putExtra(Intent.EXTRA_STREAM, u);
+            i.putExtra(Intent.EXTRA_TEXT, text);
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            Intent c = Intent.createChooser(i, "مشاركة");
+            c.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            ctx.startActivity(c);
+        } catch (Exception e) {
+            shareText(text);
+        }
     }
 }

@@ -29,6 +29,7 @@ html.tqw-dark .pr label{background:#1d3029;border-color:#263b32}
  <div class="pr" id="prs"></div>
  <h2>التذكيرات</h2>
  <div id="list"></div>
+ <div class="it"><div><b>وقت تذكير الورد</b><span>يجيك فيه "وردك اليوم بانتظارك"</span></div><input type="time" id="wt" style="font:700 15px Tajawal;padding:6px 8px;border-radius:10px;border:1px solid #e0d8c4"></div>
  <button class="tst" type="button" id="test">جرّب تنبيه الحين</button>
  <p class="note">التنبيهات تتجدد تلقائيًا كل ما تفتح التطبيق. إذا ما فتحته شهر كامل، افتحه مرة عشان تتجدد تنبيهات الأذان.</p>
 </div>
@@ -36,13 +37,14 @@ html.tqw-dark .pr label{background:#1d3029;border-color:#263b32}
 (function(){var C=TQW.C,s=document.getElementById('city');s.innerHTML=C.map(function(c,i){return '<option value="'+i+'">'+c[0]+'</option>'}).join('');
 var L=TQW.city();C.forEach(function(c,i){if(c[0]===L[0])s.value=i});
 s.onchange=function(){var i=+s.value;try{localStorage.setItem('tqw_city',JSON.stringify({0:C[i][0],1:C[i][1],2:C[i][2],i:i}))}catch(e){}TQW.sync()};
-var R=[['salary','موعد الراتب','يوم ٢٧ كل شهر الساعة ٨ الصبح',false],['citizen','حساب المواطن','يوم ١٠ كل شهر',false],['kahf','سورة الكهف','كل جمعة الساعة ٨ الصبح',false],['adhkar','أذكار الصباح والمساء','بعد الفجر والعصر بثلث ساعة',false],['beed','الأيام البيض','ليلة ١٢ من كل شهر هجري',false],['ramadan','رمضان والعيد','ليلة رمضان وليلة العيد',true],['holidays','إجازات المدارس','قبل كل إجازة بيوم',false]];
+var R=[['wirdrem','تذكير الورد 📖','كل يوم في الوقت اللي تختاره تحت',true],['fast','صيام الاثنين والخميس 🌙','ليلة الاثنين والخميس الساعة ٨',false],['salary','موعد الراتب','يوم ٢٧ كل شهر الساعة ٨ الصبح',false],['citizen','حساب المواطن','يوم ١٠ كل شهر',false],['kahf','سورة الكهف','كل جمعة الساعة ٨ الصبح',false],['adhkar','أذكار الصباح والمساء','بعد الفجر والعصر بثلث ساعة',false],['beed','الأيام البيض','ليلة ١٢ من كل شهر هجري',false],['ramadan','رمضان والعيد','ليلة رمضان وليلة العيد',true],['holidays','إجازات المدارس','قبل كل إجازة بيوم',false]];
 document.getElementById('list').innerHTML=R.map(function(r){return '<div class="it"><div><b>'+r[1]+'</b><span>'+r[2]+'</span></div><label class="sw"><input type="checkbox" data-k="'+r[0]+'" data-d="'+(r[3]?1:0)+'"><i></i></label></div>'}).join('');
 var N=['الفجر','','الظهر','العصر','المغرب','العشاء'];document.getElementById('prs').innerHTML=[0,2,3,4,5].map(function(i){return '<label><input type="checkbox" data-k="p'+i+'" data-d="1"> '+N[i]+'</label>'}).join('');
 [].forEach.call(document.querySelectorAll('input[data-k]'),function(c){c.checked=TQW.get(c.dataset.k,c.dataset.d==='1');c.onchange=function(){try{localStorage.setItem('tqw_n_'+c.dataset.k,c.checked?'1':'0')}catch(e){}TQW.sync();chk()}});
 function chk(){if(window.Android&&!Android.canExact()&&TQW.get('adhan',false))document.getElementById('warn').style.display='block';else document.getElementById('warn').style.display='none'}
 document.getElementById('ex').onclick=function(){if(window.Android)Android.openExactSettings()};
-document.getElementById('test').onclick=function(){if(window.Android)Android.testNotification();else alert('التنبيهات تشتغل داخل التطبيق')};
+document.getElementById('test').onclick=function(){if(window.Android)Android.testNotification();else{var x=document.createElement('div');x.textContent='التنبيهات تشتغل داخل تطبيق الأندرويد';x.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0a2a21;color:#f1dc9f;padding:12px 18px;border-radius:14px;font:800 14px Tajawal;z-index:99';document.body.appendChild(x);setTimeout(function(){x.remove()},2200)}};
+var wt=document.getElementById('wt');wt.value=localStorage.getItem('tqw_wird_time')||'21:00';wt.onchange=function(){try{localStorage.setItem('tqw_wird_time',wt.value)}catch(e){}TQW.sync()};
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden){chk();TQW.sync()}});
 })();
 </script>

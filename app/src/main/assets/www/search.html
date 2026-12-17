@@ -1,0 +1,26 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>البحث في القرآن - تقويمي</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script src="app.js"></script><script src="quran-data.js"></script></head><body><header class="ab"><a class="back" href="index.html" aria-label="رجوع">›</a><b>البحث في القرآن</b><a href="notif.html" aria-label="التنبيهات" style="font-size:18px">🔔</a><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header>
+<style>
+.sr .r{padding:14px 0;border-bottom:1px solid #eee5cf;cursor:pointer;display:block;text-decoration:none}.sr .r:last-child{border:0}
+.sr .r b{display:block;font-family:Hafs,Amiri,serif;font-weight:400;font-size:21px;line-height:2;color:#1c1c1c}
+.sr .r span{font:800 12.5px Tajawal;color:#8a6d2a}
+.sr mark{background:rgba(201,162,74,.35);color:inherit;border-radius:4px}
+@font-face{font-family:Hafs;src:url(hafs.woff2) format("woff2")}
+html.tqw-dark .sr .r b{color:#ece6d6}html.tqw-dark .sr .r{border-color:#263b32}
+</style>
+<div class="xw">
+<div class="xh"><div class="xi">🔎</div><h1>البحث في <span>القرآن</span></h1><p>اكتب أي كلمة، ويطلع لك وين جات في المصحف</p></div>
+<div class="xc"><input class="xs" id="q" type="search" placeholder="مثلًا: الصبر، الجنة، رحمة" autocomplete="off"><p class="xm" id="cnt">اكتب حرفين أو أكثر</p></div>
+<div class="xc sr" id="sr" hidden></div>
+</div>
+<script>
+(function(){var ar=TQW.ar,$=function(i){return document.getElementById(i)};
+function nz(t){return t.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08F0-\u08FF]/g,'').replace(/[\u0671\u0622\u0623\u0625]/g,'ا').replace(/\u0649/g,'ي').replace(/\u0629/g,'ه').replace(/\u0640/g,'').replace(/[\u0660-\u0669\u00a0]/g,' ')}
+var IDX=[];QP.forEach(function(pg,i){pg.forEach(function(a){IDX.push([nz(a[2]),a,i+1])})});
+var tm;$('q').oninput=function(){clearTimeout(tm);tm=setTimeout(run,250)};
+function run(){var v=nz($('q').value.trim());if(v.length<2){$('sr').hidden=true;$('cnt').textContent='اكتب حرفين أو أكثر';return}
+ var R=IDX.filter(function(x){return x[0].indexOf(v)>=0});$('cnt').textContent=R.length?('لقيناها في '+ar(R.length)+' آية'+(R.length>100?' (أول ١٠٠)':'')):'ما لقينا نتائج، جرّب كلمة ثانية';
+ $('sr').hidden=!R.length;$('sr').innerHTML=R.slice(0,100).map(function(x){var a=x[1];return '<a class="r" href="quran.html?p='+x[2]+'"><b>'+a[2]+'</b><span>سورة '+QS[a[0]-1]+' · آية '+ar(a[1])+' · صفحة '+ar(x[2])+'</span></a>'}).join('')}
+})();
+</script>
+</body></html>

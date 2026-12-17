@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>اتجاه القبلة - تقويمي</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script src="app.js"></script></head><body><header class="ab"><a class="back" href="index.html" aria-label="رجوع">›</a><b>اتجاه القبلة</b><a href="notif.html" aria-label="التنبيهات" style="font-size:18px">🔔</a><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header>
+<style>
+.qc{position:relative;width:min(290px,80vw);aspect-ratio:1;margin:10px auto}
+.qc .dial{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1d6650,#0a2a21);border:2px solid rgba(241,220,159,.5);box-shadow:0 30px 50px -20px #0a2a21,inset 0 0 40px rgba(0,0,0,.4);transition:transform .2s linear}
+.qc .dial span{position:absolute;font:800 16px Tajawal;color:#f1dc9f}
+.qc .n{top:10px;left:50%;transform:translateX(-50%)}.qc .s{bottom:10px;left:50%;transform:translateX(-50%)}.qc .e{right:12px;top:50%;transform:translateY(-50%)}.qc .w{left:12px;top:50%;transform:translateY(-50%)}
+.qc .tick{position:absolute;inset:14%;border-radius:50%;border:1px dashed rgba(241,220,159,.3)}
+.qc .kb{position:absolute;left:50%;top:50%;width:0;height:0}
+.qc .kb i{position:absolute;left:-18px;top:calc(-1 * min(290px,80vw) / 2 + 14px);font-style:normal;font-size:30px;width:36px;text-align:center}
+.qc .kb b{position:absolute;left:-3px;top:calc(-1 * min(290px,80vw) / 2 + 52px);width:6px;height:calc(min(290px,80vw) / 2 - 60px);border-radius:6px;background:linear-gradient(#f1dc9f,#c9a24a)}
+.qc .ct{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#f1dc9f;box-shadow:0 0 0 5px rgba(241,220,159,.25)}
+.qc .me{position:absolute;left:50%;top:-14px;margin-left:-10px;border:10px solid transparent;border-top:16px solid #c9a24a}
+.qd{text-align:center;font:800 18px Tajawal;color:#0f3b2e;margin-top:8px}.qd.ok{color:#1d8a5a}
+html.tqw-dark .qd{color:#bfe3d1}
+</style>
+<div class="xw">
+<div class="xh"><div class="xi">🕋</div><h1>اتجاه <span>القبلة</span></h1><p id="ql">حسب موقعك</p></div>
+<div class="xc" style="text-align:center"><div class="qc"><div class="me"></div><div class="dial" id="dial"><span class="n">ش</span><span class="s">ج</span><span class="e">شر</span><span class="w">غ</span><div class="tick"></div><div class="kb" id="kb"><b></b><i>🕋</i></div></div><div class="ct"></div></div>
+<div class="qd" id="qd">اضغط "شغّل البوصلة" ووجّه جوالك</div>
+<p class="xm" id="qa"></p>
+<div style="display:grid;gap:8px;margin-top:12px"><button class="xb" id="go" type="button">🧭 شغّل البوصلة</button><button class="xb o" id="loc" type="button">📍 استخدم موقعي الحالي</button></div>
+<p class="xm">حط الجوال مستوي على يدك وبعيد عن المعادن والمغناطيس. إذا كانت البوصلة مو دقيقة، حرّك الجوال بشكل رقم ٨ كم مرة.</p></div>
+</div>
+<script>
+(function(){var ar=TQW.ar,$=function(i){return document.getElementById(i)};var L=TQW.city(),lat=L[1],lng=L[2],nm=L[0],Q=0,H=null;
+function brg(a,b){var r=Math.PI/180,f1=a*r,f2=21.4225*r,dl=(39.8262-b)*r;var y=Math.sin(dl)*Math.cos(f2),x=Math.cos(f1)*Math.sin(f2)-Math.sin(f1)*Math.cos(f2)*Math.cos(dl);return (Math.atan2(y,x)/r+360)%360}
+function dist(a,b){var r=Math.PI/180,dA=(21.4225-a)*r,dB=(39.8262-b)*r,h=Math.sin(dA/2)*Math.sin(dA/2)+Math.cos(a*r)*Math.cos(21.4225*r)*Math.sin(dB/2)*Math.sin(dB/2);return 6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
+function setL(){Q=brg(lat,lng);$('kb').style.transform='rotate('+Q+'deg)';$('ql').textContent='من '+nm;$('qa').textContent='القبلة على زاوية '+ar(Math.round(Q))+'° من الشمال · المسافة إلى مكة '+ar(Math.round(dist(lat,lng)))+' كم'}
+function on(e){var h=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute||e.type==='deviceorientationabsolute')&&e.alpha!=null?360-e.alpha:null;if(h==null)return;H=h;$('dial').style.transform='rotate('+(-h)+'deg)';var d=((Q-h)%360+540)%360-180;if(Math.abs(d)<5){$('qd').textContent='✓ أنت متجه للقبلة';$('qd').className='qd ok';if(navigator.vibrate&&!on.v){navigator.vibrate(60);on.v=1}}else{on.v=0;$('qd').className='qd';$('qd').textContent=(d>0?'لف يمين ':'لف يسار ')+ar(Math.abs(Math.round(d)))+'°'}}
+$('go').onclick=function(){function st(){window.addEventListener('deviceorientationabsolute',on,true);window.addEventListener('deviceorientation',on,true);setTimeout(function(){if(H==null)$('qd').textContent='البوصلة غير متاحة في هذا الجهاز، استخدم الزاوية المكتوبة تحت'},2500)}
+ if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(function(p){if(p==='granted')st();else $('qd').textContent='لازم تسمح بالوصول للبوصلة'}).catch(st)}else st();$('go').textContent='البوصلة شغّالة'};
+$('loc').onclick=function(){if(!navigator.geolocation)return;$('loc').textContent='جاري تحديد موقعك…';navigator.geolocation.getCurrentPosition(function(p){lat=p.coords.latitude;lng=p.coords.longitude;nm='موقعك الحالي';setL();$('loc').textContent='📍 تم تحديد موقعك'},function(){$('loc').textContent='ما قدرنا نحدد موقعك'},{timeout:10000})};
+setL()})();
+</script>
+</body></html>

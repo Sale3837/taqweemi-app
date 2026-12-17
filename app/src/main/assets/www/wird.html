@@ -63,8 +63,9 @@ html.tqw-dark .card:not(.tw){background:#14231e;border-color:#263b32}html.tqw-da
 
  <div class="card" id="plan" hidden><h2 id="plh">أيام الختمة</h2><div class="days" id="dg"></div>
   <p style="font-size:12.5px;color:#6b746f;margin:12px 0 0">الأيام الجاية مقفلة 🔒 وتنفتح في يومها، والعلامة ✓ ما تنحط إلا بعد ما تقرأ الورد من المصحف.</p>
-  <a class="lnk" href="quran.html" style="font-weight:800;color:#0f3b2e;text-decoration:none;font-size:15px;margin:8px 0">📖 افتح المصحف كامل</a><button class="lnk" id="reset" type="button">ابدأ ختمة جديدة</button></div>
+  <a class="lnk" href="quran.html" style="font-weight:800;color:#0f3b2e;text-decoration:none;font-size:15px;margin:8px 0">📖 افتح المصحف كامل</a><button class="lnk" id="chg" type="button" style="font-weight:800;color:#8a6d2a;text-decoration:none;font-size:15px">⏱ غيّر مدة الختمة</button><button class="lnk" id="reset" type="button">ابدأ ختمة جديدة</button></div>
 
+ <div class="card" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px"><a href="hifz.html" style="text-align:center;text-decoration:none;color:#0f3b2e;font:800 13px Tajawal;padding:10px 4px;border-radius:16px;background:#fffaf0;border:1px solid #e8dcc0"><span style="font-size:26px;display:block">🧠</span>الحفظ</a><a href="group.html" style="text-align:center;text-decoration:none;color:#0f3b2e;font:800 13px Tajawal;padding:10px 4px;border-radius:16px;background:#fffaf0;border:1px solid #e8dcc0"><span style="font-size:26px;display:block">👨‍👩‍👧</span>ختمة جماعية</a><a href="achievements.html" style="text-align:center;text-decoration:none;color:#0f3b2e;font:800 13px Tajawal;padding:10px 4px;border-radius:16px;background:#fffaf0;border:1px solid #e8dcc0"><span style="font-size:26px;display:block">🏆</span>إنجازاتي</a></div>
  <div class="card"><h2>مستواك</h2><div class="lv"><i id="lvi">🌱</i><div><b id="lvn">مبتدئ</b><span id="lvs"></span></div></div><div class="lb"><i id="lvb" style="width:0"></i></div></div>
 
  <div class="card"><h2>أوسمتك</h2><div class="bd" id="bd"></div></div>
@@ -74,16 +75,23 @@ html.tqw-dark .card:not(.tw){background:#14231e;border-color:#263b32}html.tqw-da
 var ar=function(n){return String(n).replace(/\d/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]})},$=function(i){return document.getElementById(i)};
 var P=604,K='tqw_wird',OPT=[[2,'يومين','٣٠٢ ص/يوم'],[3,'٣ أيام','١٠ أجزاء'],[7,'أسبوع','٤ أجزاء'],[10,'١٠ أيام','٣ أجزاء'],[15,'١٥ يوم','جزئين'],[30,'شهر','جزء/يوم'],[60,'شهرين','نصف جزء'],[120,'٤ شهور','ربع جزء']];
 var juz=function(p){return p<22?1:Math.min(30,Math.floor((p-2)/20)+1)};
-var ld=function(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}},sv=function(o){try{localStorage.setItem(K,JSON.stringify(o));localStorage.setItem('tqw_khatma',JSON.stringify({done:o?Math.round(o.done.length/o.D*30):0}))}catch(e){}};
+var ld=function(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}},sv=function(o){try{localStorage.setItem(K,JSON.stringify(o));localStorage.setItem('tqw_khatma',JSON.stringify({done:o?Math.round(pdone(o)/P*30):0,pct:o?Math.round(pdone(o)/P*100):0}))}catch(e){}};
 var dnum=function(s){return Math.round(Date.parse(s)/864e5)},tday=TQWP.day();
 var sel=30;
 $('ch').innerHTML=OPT.map(function(o){return '<button type="button" data-d="'+o[0]+'"'+(o[0]===30?' class="on"':'')+'>'+o[1]+'<small>'+o[2]+'</small></button>'}).join('');
 function pk(){var o=OPT.filter(function(x){return x[0]===sel})[0],pp=Math.ceil(P/sel);$('pick').innerHTML='اخترت: <b style="color:#a07c25">ختمة في '+o[1]+'</b> · تقريبًا '+ar(pp)+' صفحة كل يوم';$('start').textContent='ابدأ ختمة في '+o[1]+' بإذن الله'}
 $('ch').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;sel=+b.dataset.d;[].forEach.call($('ch').children,function(x){x.classList.toggle('on',x===b)});if(navigator.vibrate)navigator.vibrate(15);pk()});pk();
 $('start').onclick=function(){sv({D:sel,s:tday,done:[]});draw()};
+$('chg').onclick=function(){var o=ld();if(!o)return;var pd=pdone(o),left=P-pd,c=document.createElement('div');c.className='cele';
+ c.innerHTML='<div><i>⏱</i><b>غيّر مدة الختمة</b><span>قرأت '+ar(pd)+' صفحة، وباقي لك '+ar(left)+' صفحة. تبغى تكمّل الباقي في كم يوم؟</span><div class="chips" id="cc" style="margin-top:12px">'+OPT.map(function(x){return '<button type="button" data-d="'+x[0]+'" style="color:#0f3b2e;margin:0;padding:10px 2px;font-size:13px">'+x[1]+'<small>'+ar(Math.ceil(left/x[0]))+' ص/يوم</small></button>'}).join('')+'</div><button type="button" id="cx" style="background:none;color:#f1dc9f">إلغاء</button></div>';
+ document.body.appendChild(c);c.querySelector('#cx').onclick=function(){c.remove()};
+ c.querySelector('#cc').onclick=function(e){var b=e.target.closest('button');if(!b)return;var nD=Math.min(+b.dataset.d,left),ti=dnum(tday)-dnum(o.s),td=o.done.indexOf(ti)>=0;
+  var st=td?new Date(Date.parse(tday)+864e5).toISOString().slice(0,10):tday;try{localStorage.removeItem('tqw_wpos')}catch(er){}
+  sv({D:nD,s:st,f:pd+1,done:[]});c.remove();draw();toast('✓ صارت ختمتك في '+b.firstChild.textContent+' — تكمّل من صفحة '+ar(pd+1))}};
 $('reset').onclick=function(){if(confirmBox())return};
 function confirmBox(){var c=document.createElement('div');c.className='cele';c.innerHTML='<div><i>📖</i><b>تبدأ ختمة جديدة؟</b><span>بيتصفّر تقدّم الختمة الحالية، وتبقى نقاطك وأوسمتك.</span><button type="button" id="y">إيه، ختمة جديدة</button><br><button type="button" id="n" style="background:none;color:#f1dc9f;margin-top:6px">لا</button></div>';document.body.appendChild(c);c.querySelector('#y').onclick=function(){localStorage.removeItem(K);sv(null);localStorage.removeItem(K);c.remove();draw()};c.querySelector('#n').onclick=function(){c.remove()}}
-function rng(i,D){return [Math.floor(i*P/D)+1,Math.floor((i+1)*P/D)]}
+function rng(i,D){var o=ld()||{},f=o.f||1,R=P-f+1;return [f+Math.floor(i*R/D),f+Math.floor((i+1)*R/D)-1]}
+function pdone(o){var f=o.f||1,n=f-1;o.done.forEach(function(i){var r=rng(i,o.D);n+=r[1]-r[0]+1});return n}
 function cele(ic,t,l){var c=document.createElement('div');c.className='cele';c.innerHTML='<div><i>'+ic+'</i><b>'+t+'</b>'+l.map(function(x){return '<span>'+x+'</span>'}).join('')+'<button type="button">الحمد لله</button></div>';document.body.appendChild(c);c.querySelector('button').onclick=function(){c.remove()};if(navigator.vibrate)navigator.vibrate([40,60,40])}
 function openR(i){var o=ld(),r=rng(i,o.D);location.href='quran.html?from='+r[0]+'&to='+r[1]+'&d='+i}
 function toast(t){var x=document.createElement('div');x.textContent=t;x.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0a2a21;color:#f1dc9f;padding:12px 18px;border-radius:14px;font:800 14px Tajawal;z-index:99;box-shadow:0 10px 30px -10px #000;max-width:90%;text-align:center';document.body.appendChild(x);setTimeout(function(){x.remove()},2600)}
@@ -96,7 +104,7 @@ function toggle(i){var o=ld();if(o.done.indexOf(i)>=0)return;
 $('mark').onclick=function(){if(CUR>=0)openR(CUR)};var CUR=-1;
 $('dg').onclick=function(e){var b=e.target.closest('button');if(b)tap(+b.dataset.i)};
 function draw(){var o=ld();$('setup').hidden=!!o;$('today').hidden=!o;$('plan').hidden=!o;
- var pct=o?Math.round(o.done.length/o.D*100):0;$('rp').textContent=ar(pct)+'٪';$('rf').style.strokeDashoffset=276.46*(1-pct/100);
+ var pct=o?Math.round(pdone(o)/P*100):0;$('rp').textContent=ar(pct)+'٪';$('rf').style.strokeDashoffset=276.46*(1-pct/100);
  $('s1').textContent=ar(TQWP.streak(function(x){return x==='wird'}));$('s2').textContent=ar(TQWP.count('khatma'));var L=TQWP.level();$('s3').textContent=ar(L.p);
  $('lvi').textContent=L.ic;$('lvn').textContent=L.name;$('lvs').textContent=L.next?('باقي '+ar(L.next-L.p)+' نقطة على مستوى «'+L.nextName+'»'):'وصلت أعلى مستوى، الله يثبتك';$('lvb').style.width=(L.next?(L.p-L.from)/(L.next-L.from)*100:100)+'%';
  var B=[['🌱','أول ورد',TQWP.count('wird')>=1],['🔥','٣ أيام متتالية',TQWP.streak(function(x){return x==='wird'})>=3],['⭐','أسبوع متواصل',TQWP.streak(function(x){return x==='wird'})>=7],['📖','أول ختمة',TQWP.count('khatma')>=1],['☀','٧ أيام أذكار صباح',TQWP.count('dkm')>=7],['🌙','٧ أيام أذكار مساء',TQWP.count('dke')>=7],['💎','٣٠ يوم ورد',TQWP.count('wird')>=30],['🏆','٣ ختمات',TQWP.count('khatma')>=3],['👑','مستوى «من أهل القرآن»',L.i>=5]];

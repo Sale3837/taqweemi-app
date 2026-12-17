@@ -1,0 +1,49 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>حفظ القرآن - تقويمي</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script src="app.js"></script><script src="quran-data.js"></script></head><body><header class="ab"><a class="back" href="wird.html" aria-label="رجوع">›</a><b>حفظ القرآن</b><a href="notif.html" aria-label="التنبيهات" style="font-size:18px">🔔</a><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header>
+<style>
+@font-face{font-family:Hafs;src:url(hafs.woff2) format("woff2")}
+.hs{display:flex;gap:8px}.hs select{flex:1}
+.hp{display:flex;align-items:center;gap:10px;margin-top:12px}.hp .bar{flex:1;height:9px;border-radius:9px;background:#efe9da;overflow:hidden}.hp .bar i{display:block;height:100%;background:linear-gradient(90deg,#1d6650,#c9a24a);transition:width .4s}.hp b{font:800 14px Tajawal;color:#0f3b2e;white-space:nowrap}
+.md{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.av{background:#fffdf5;border:1px solid #e8dcc0;border-radius:18px;padding:12px 14px;margin-bottom:10px}
+.av .t{font-family:Hafs,Amiri,serif;font-size:clamp(21px,5.8vw,26px);line-height:2;color:#1c1c1c;transition:filter .3s;cursor:pointer}
+.av.hid .t{filter:blur(7px);user-select:none}
+.av.half .t .w2{filter:blur(6px)}
+.av .rw{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.av .n{font:800 13px Tajawal;color:#8a6d2a}
+.av .ck{border:1.5px solid #c9a24a;background:#fff;color:#8a6d2a;border-radius:99px;padding:6px 14px;font:800 13px Tajawal;cursor:pointer}
+.av.ok{border-color:#c9a24a;background:linear-gradient(160deg,#fffaf0,#f6ead0)}.av.ok .ck{background:linear-gradient(160deg,#165442,#0a2a21);color:#f1dc9f;border-color:#0a2a21}
+html.tqw-dark .av{background:#15201c;border-color:#2c4339}html.tqw-dark .av .t{color:#ece6d6}html.tqw-dark .av.ok{background:#22281a;border-color:#6b5a2a}html.tqw-dark .av .ck{background:#1a2c26}html.tqw-dark .hp .bar{background:#22352e}html.tqw-dark .hp b{color:#bfe3d1}
+</style>
+<div class="xw">
+<div class="xh"><div class="xi">🧠</div><h1>حفظ <span>القرآن</span></h1><p>اختر السورة، وأخفِ الآيات وسمّع لنفسك، وعلّم على اللي حفظته</p></div>
+<div class="xc"><div class="hs"><select class="xs" id="su"></select></div>
+<div class="hp"><div class="bar"><i id="pb" style="width:0"></i></div><b id="pt"></b></div>
+<div class="md"><button class="xb o" data-m="show" type="button">👁 إظهار</button><button class="xb o" data-m="half" type="button">✂️ نصف الآية</button><button class="xb o" data-m="hid" type="button">🙈 إخفاء</button></div>
+<p class="xm">في وضع الإخفاء: سمّع الآية من حفظك، بعدين اضغط عليها عشان تتأكد، وإذا ضبطت علّم عليها ✓</p></div>
+<div id="list"></div>
+<div class="xc"><h2>سورك المحفوظة</h2><div class="xchips" id="done"></div><p class="xm" id="dn0">لسا ما كمّلت سورة، ابدأ بالسور القصيرة 🌱</p></div>
+</div>
+<script>
+(function(){var ar=TQW.ar,$=function(i){return document.getElementById(i)};
+var S={};QP.forEach(function(pg){pg.forEach(function(a){(S[a[0]]=S[a[0]]||[]).push(a)})});
+var K='tqw_hifz',H;try{H=JSON.parse(localStorage.getItem(K))||{}}catch(e){H={}}H.m=H.m||'show';var sv=function(){try{localStorage.setItem(K,JSON.stringify(H))}catch(e){}};
+var cur=H.s||114;
+var cl=function(x){return x.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'')};
+$('su').innerHTML=Object.keys(S).map(function(k){var d=(H[k]||[]).length,n=S[k].length;return '<option value="'+k+'">'+ar(k)+'. '+cl(QS[k-1])+' ('+ar(n)+' آية)'+(d>=n?' ✓':d?' · '+ar(d)+'/'+ar(n):'')+'</option>'}).reverse().join('');
+$('su').value=cur;$('su').onchange=function(){cur=+this.value;H.s=cur;sv();draw()};
+[].forEach.call(document.querySelectorAll('.md button'),function(b){b.onclick=function(){H.m=b.dataset.m;sv();draw()}});
+function draw(){var A=S[cur],D=H[cur]||[];
+ $('list').innerHTML=A.map(function(a){var ok=D.indexOf(a[1])>=0,t=a[2].replace(/\u00a0?[\u0660-\u0669]+$/,'');var w=t.split(' '),h=Math.ceil(w.length/2);var tx=H.m==='half'?w.slice(0,h).join(' ')+' <span class="w2">'+w.slice(h).join(' ')+'</span>':t;
+  return '<div class="av'+(ok?' ok':'')+(H.m==='hid'?' hid':'')+(H.m==='half'?' half':'')+'" data-a="'+a[1]+'"><div class="t">'+tx+'</div><div class="rw"><span class="n">آية '+ar(a[1])+'</span><button class="ck" type="button">'+(ok?'✓ محفوظة':'حفظتها')+'</button></div></div>'}).join('');
+ var p=D.length/A.length;$('pb').style.width=(p*100)+'%';$('pt').textContent=ar(D.length)+' من '+ar(A.length)+' آية';
+ [].forEach.call(document.querySelectorAll('.md button'),function(b){b.className='xb '+(b.dataset.m===H.m?'g':'o')});
+ var ds=Object.keys(S).filter(function(k){return (H[k]||[]).length>=S[k].length});$('done').innerHTML=ds.map(function(k){return '<button type="button" class="on">'+cl(QS[k-1])+'</button>'}).join('');$('dn0').hidden=!!ds.length}
+$('list').onclick=function(e){var v=e.target.closest('.av');if(!v)return;var a=+v.dataset.a;
+ if(e.target.closest('.ck')){var D=H[cur]=H[cur]||[],i=D.indexOf(a);if(i>=0)D.splice(i,1);else{D.push(a);if(navigator.vibrate)navigator.vibrate(15)}sv();
+  if(i<0&&D.length===S[cur].length){H.f=H.f||{};if(!H.f[cur]){H.f[cur]=1;sv();TQWP.add('hifz',20);var c=document.createElement('div');c.className='cele';c.innerHTML='<div><i>🏅</i><b>ما شاء الله! حفظت سورة '+cl(QS[cur-1])+'</b><span>+٢٠ نقطة · الله يثبّتها في صدرك</span><button type="button">الحمد لله</button></div>';document.body.appendChild(c);c.querySelector('button').onclick=function(){c.remove()};if(navigator.vibrate)navigator.vibrate([40,60,40])}}
+  draw();return}
+ if(v.classList.contains('hid')||v.classList.contains('half')){v.classList.remove('hid');v.classList.remove('half')}};
+draw()})();
+</script>
+</body></html>
