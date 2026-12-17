@@ -1,0 +1,49 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>التنبيهات</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script src="app.js"></script></head><body><header class="ab"><a class="back" href="index.html" aria-label="رجوع">›</a><b>التنبيهات</b><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header><style>
+.nf{max-width:640px;margin:0 auto;padding:18px 14px 30px;font-family:Tajawal,system-ui,sans-serif;direction:rtl}
+.nf h2{font-size:19px;font-weight:800;color:#0f3b2e;margin:18px 4px 8px}
+.nf .it{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #e8e3d6;border-radius:18px;padding:14px 16px;margin-top:8px}
+.nf .it b{display:block;font-size:16px;color:#0f3b2e}.nf .it span{display:block;font-size:12.5px;color:#6b746f}
+.sw{position:relative;flex:none;width:52px;height:30px}.sw input{opacity:0;width:0;height:0}
+.sw i{position:absolute;inset:0;border-radius:99px;background:#d9d4c6;transition:.2s}
+.sw i:before{content:"";position:absolute;width:24px;height:24px;top:3px;right:3px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.sw input:checked+i{background:linear-gradient(120deg,#c9a24a,#e3c26f)}
+.sw input:checked+i:before{right:25px}
+.nf select{width:100%;font:inherit;font-size:16px;padding:13px 12px;border-radius:14px;border:1.5px solid #e8e3d6;background:#fff;color:#1d2621}
+.pr{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pr label{display:flex;align-items:center;gap:6px;background:#faf7ee;border:1px solid #e8e3d6;border-radius:99px;padding:7px 12px;font-size:14px;font-weight:700;color:#0f3b2e}
+.warn{display:none;margin-top:12px;background:#fff6dc;border:1px solid #ead9ab;border-radius:14px;padding:12px 14px;font-size:14px;color:#5a4410}
+.warn button,.tst{margin-top:8px;border:0;background:#0f3b2e;color:#f1dc9f;font:inherit;font-weight:800;padding:10px 16px;border-radius:12px}
+.tst{display:block;width:100%;margin-top:20px;padding:14px}
+.note{font-size:13px;color:#6b746f;margin-top:14px;line-height:1.8}
+html.tqw-dark .nf h2,html.tqw-dark .nf .it b,html.tqw-dark .pr label{color:#bfe3d1}
+html.tqw-dark .nf .it,html.tqw-dark .nf select{background:#14231e;border-color:#263b32;color:#e3ebe6}
+html.tqw-dark .pr label{background:#1d3029;border-color:#263b32}
+</style>
+<div class="nf">
+ <h2>مدينتك</h2>
+ <select id="city"></select>
+ <div class="warn" id="warn">عشان يجيك تنبيه الأذان في وقته بالضبط، اسمح للتطبيق بالمنبهات الدقيقة.<br><button type="button" id="ex">السماح الحين</button></div>
+ <h2>الصلاة</h2>
+ <div class="it"><div><b>تنبيه الأذان</b><span>إشعار عند دخول وقت كل صلاة</span></div><label class="sw"><input type="checkbox" data-k="adhan"><i></i></label></div>
+ <div class="pr" id="prs"></div>
+ <h2>التذكيرات</h2>
+ <div id="list"></div>
+ <button class="tst" type="button" id="test">جرّب تنبيه الحين</button>
+ <p class="note">التنبيهات تتجدد تلقائيًا كل ما تفتح التطبيق. إذا ما فتحته شهر كامل، افتحه مرة عشان تتجدد تنبيهات الأذان.</p>
+</div>
+<script>
+(function(){var C=TQW.C,s=document.getElementById('city');s.innerHTML=C.map(function(c,i){return '<option value="'+i+'">'+c[0]+'</option>'}).join('');
+var L=TQW.city();C.forEach(function(c,i){if(c[0]===L[0])s.value=i});
+s.onchange=function(){var i=+s.value;try{localStorage.setItem('tqw_city',JSON.stringify({0:C[i][0],1:C[i][1],2:C[i][2],i:i}))}catch(e){}TQW.sync()};
+var R=[['salary','موعد الراتب','يوم ٢٧ كل شهر الساعة ٨ الصبح',false],['citizen','حساب المواطن','يوم ١٠ كل شهر',false],['kahf','سورة الكهف','كل جمعة الساعة ٨ الصبح',false],['adhkar','أذكار الصباح والمساء','بعد الفجر والعصر بثلث ساعة',false],['beed','الأيام البيض','ليلة ١٢ من كل شهر هجري',false],['ramadan','رمضان والعيد','ليلة رمضان وليلة العيد',true],['holidays','إجازات المدارس','قبل كل إجازة بيوم',false]];
+document.getElementById('list').innerHTML=R.map(function(r){return '<div class="it"><div><b>'+r[1]+'</b><span>'+r[2]+'</span></div><label class="sw"><input type="checkbox" data-k="'+r[0]+'" data-d="'+(r[3]?1:0)+'"><i></i></label></div>'}).join('');
+var N=['الفجر','','الظهر','العصر','المغرب','العشاء'];document.getElementById('prs').innerHTML=[0,2,3,4,5].map(function(i){return '<label><input type="checkbox" data-k="p'+i+'" data-d="1"> '+N[i]+'</label>'}).join('');
+[].forEach.call(document.querySelectorAll('input[data-k]'),function(c){c.checked=TQW.get(c.dataset.k,c.dataset.d==='1');c.onchange=function(){try{localStorage.setItem('tqw_n_'+c.dataset.k,c.checked?'1':'0')}catch(e){}TQW.sync();chk()}});
+function chk(){if(window.Android&&!Android.canExact()&&TQW.get('adhan',false))document.getElementById('warn').style.display='block';else document.getElementById('warn').style.display='none'}
+document.getElementById('ex').onclick=function(){if(window.Android)Android.openExactSettings()};
+document.getElementById('test').onclick=function(){if(window.Android)Android.testNotification();else alert('التنبيهات تشتغل داخل التطبيق')};
+chk();document.addEventListener('visibilitychange',function(){if(!document.hidden){chk();TQW.sync()}});
+})();
+</script>
+</body></html>

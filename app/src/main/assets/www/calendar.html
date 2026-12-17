@@ -1,0 +1,86 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>التقويم الهجري ١٤٤٨</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script src="app.js"></script></head><body><header class="ab"><a class="back" href="index.html" aria-label="رجوع">›</a><b>التقويم الهجري ١٤٤٨</b><a href="notif.html" aria-label="التنبيهات" style="font-size:18px">🔔</a><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header><style>
+.tqw .cal-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.tqw .cal-nav button{border:1.5px solid var(--line);background:#fff;color:var(--green);font:inherit;font-weight:800;font-size:22px;width:46px;height:46px;border-radius:14px;cursor:pointer}
+.tqw .cal-nav h3{flex:1;text-align:center;font-size:21px;font-weight:800;color:var(--green);margin:0}
+.tqw .cal-nav h3 small{display:block;font-size:13.5px;font-weight:600;color:var(--mute)}
+.tqw .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.tqw .cal .wd{text-align:center;font-size:12px;font-weight:800;color:var(--gold);padding:4px 0}
+.tqw .cal .c{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 2px;text-align:center;min-height:52px}
+.tqw .cal .c b{display:block;font-size:18px;font-weight:800;color:var(--green);line-height:1.2}
+.tqw .cal .c span{display:block;font-size:11px;color:var(--mute)}
+.tqw .cal .c.e{background:transparent;border:0}
+.tqw .cal .c.fr{background:#faf7ee}
+.tqw .cal .c.t{background:linear-gradient(160deg,var(--green2),var(--deep));border:0}
+.tqw .cal .c.t b{color:var(--gold2)}.tqw .cal .c.t span{color:#cfe0d8}
+.tqw .cal .c.ev{border:2px solid var(--gold)}
+.tqw .ytbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:14px;font-size:15px}
+.tqw .ytbl th{background:var(--green);color:#fff;padding:10px 4px;font-weight:700}
+.tqw .ytbl td{padding:10px 4px;text-align:center;border-top:1px solid var(--line)}
+.tqw .ytbl tr.on td{background:#fff6dc;font-weight:800;color:var(--green)}
+@media(max-width:640px){.tqw .cal .c{min-height:46px}.tqw .cal .c b{font-size:16px}.tqw .ytbl{font-size:13.5px}}
+</style>
+<div class="tqw">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dc9f"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs></svg>
+<div class="hero"><div class="wrap in">
+ <svg class="hourglass" viewBox="0 0 64 64"><rect x="9" y="13" width="46" height="43" rx="8" fill="none" stroke="url(#gg)" stroke-width="3"/><path d="M9 25h46M21 7v11M43 7v11" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linecap="round"/><path d="M19 33h6M29 33h6M39 33h6M19 42h6M29 42h6M39 42h6" stroke="url(#gg)" stroke-width="3" stroke-linecap="round"/></svg>
+ <span class="badge">حسب تقويم أم القرى</span>
+ <h1>التقويم الهجري <span class="gold">١٤٤٨</span></h1>
+ <p>تقويم ١٤٤٨ هجري وما يقابله بالميلادي ٢٠٢٦ و٢٠٢٧، شهر بشهر وباليوم</p>
+</div></div>
+
+<div class="wrap tool"><div class="box">
+ <div class="cal-nav"><button type="button" id="cP" aria-label="الشهر السابق">›</button><h3 id="cT">—<small id="cS"></small></h3><button type="button" id="cN" aria-label="الشهر التالي">‹</button></div>
+ <div class="cal" id="cG"></div>
+ <p class="sample">كل مربع فيه اليوم الهجري كبير والميلادي صغير تحته. اليوم ملوّن بالأخضر.</p>
+</div></div>
+
+<section><div class="wrap">
+ <h2>شهور سنة ١٤٤٨ وبدايتها بالميلادي</h2>
+ <table class="ytbl" id="yT"><tr><th>الشهر</th><th>يبدأ</th><th>عدد الأيام</th></tr></table>
+</div></section>
+
+<section><div class="wrap">
+ <h2>أهم المناسبات في ١٤٤٨</h2>
+ <div id="eL"></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>أسئلة شائعة</h2>
+ <details><summary>متى بدأت السنة الهجرية ١٤٤٨؟</summary><p>بدأت السنة الهجرية ١٤٤٨ حسب تقويم أم القرى يوم ١ محرم، والجدول فوق يوضح التاريخ الميلادي لبداية كل شهر.</p></details>
+ <details><summary>كم يوم في السنة الهجرية ١٤٤٨؟</summary><p>السنة الهجرية تكون ٣٥٤ أو ٣٥٥ يوم، والصفحة تحسب عدد أيام كل شهر حسب تقويم أم القرى.</p></details>
+ <details><summary>هل التقويم يطابق رؤية الهلال؟</summary><p>التقويم محسوب مسبقًا، أما دخول رمضان وشوال وذو الحجة فيعتمد رسميًا على رؤية الهلال وإعلان المحكمة العليا، فممكن يختلف يوم.</p></details>
+</div></section>
+<div class="wrap"><div class="more"><div><b>تاريخ اليوم</b><span>بالهجري والميلادي بالأرقام</span></div><a href="today.html">افتح الصفحة</a></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const ar=n=>String(n).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x]);
+const HM=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+const GM=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const DAY=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const WD=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
+const F=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
+const toH=t=>{const o={};F.formatToParts(new Date(t)).forEach(x=>{if(x.type==='day')o.d=+x.value;if(x.type==='month')o.m=+x.value;if(x.type==='year')o.y=parseInt(x.value,10)});return o};
+const k=new Date(Date.now()+3*3600e3),TD=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate(),12);
+const Y=1448;
+let t;{const h=toH(TD);t=TD-Math.round((h.y-Y)*354.37+(h.m-1)*29.53+(h.d-1))*864e5;for(let i=0;i<40;i++){const x=toH(t);if(x.y===Y&&x.m===1&&x.d===1)break;if(x.y>Y||(x.y===Y))t-=864e5;else t+=864e5}}
+const MS=[];for(let m=1;m<=12;m++){const s=t;let n=0;while(toH(t).m===m&&toH(t).y===Y){t+=864e5;n++}MS.push([s,n])}
+const EV={'9-1':'بداية رمضان','10-1':'عيد الفطر','12-9':'يوم عرفة','12-10':'عيد الأضحى','1-1':'رأس السنة','1-10':'يوم عاشوراء'};
+let cur=Math.max(0,MS.findIndex(x=>TD>=x[0]&&TD<x[0]+x[1]*864e5));
+const th=toH(TD);if(th.y!==Y)cur=th.y<Y?0:11;
+function draw(){const s=MS[cur][0],n=MS[cur][1],e=new Date(s+(n-1)*864e5),b=new Date(s);
+ $('cT').firstChild.nodeValue=HM[cur]+' '+ar(Y);
+ $('cS').textContent=ar(b.getUTCDate())+' '+GM[b.getUTCMonth()]+(b.getUTCMonth()!==e.getUTCMonth()?' – '+ar(e.getUTCDate())+' '+GM[e.getUTCMonth()]:'')+' '+ar(e.getUTCFullYear());
+ let g=WD.map(w=>'<div class="wd">'+w+'</div>').join('');for(let i=0;i<b.getUTCDay();i++)g+='<div class="c e"></div>';
+ for(let d=0;d<n;d++){const x=new Date(s+d*864e5),key=(cur+1)+'-'+(d+1);g+='<div class="c'+(x.getUTCDay()===5?' fr':'')+(s+d*864e5===TD?' t':'')+(EV[key]?' ev':'')+'"'+(EV[key]?' title="'+EV[key]+'"':'')+'><b>'+ar(d+1)+'</b><span>'+ar(x.getUTCDate())+' '+GM[x.getUTCMonth()].slice(0,3)+'</span></div>'}
+ $('cG').innerHTML=g;$('cP').disabled=cur===0;$('cN').disabled=cur===11}
+$('cP').onclick=()=>{if(cur>0){cur--;draw()}};$('cN').onclick=()=>{if(cur<11){cur++;draw()}};draw();
+$('yT').insertAdjacentHTML('beforeend',MS.map((x,i)=>{const b=new Date(x[0]);const on=TD>=x[0]&&TD<x[0]+x[1]*864e5;return '<tr'+(on?' class="on"':'')+'><td>'+ar(i+1)+' · '+HM[i]+'</td><td>'+DAY[b.getUTCDay()]+' '+ar(b.getUTCDate())+' '+GM[b.getUTCMonth()]+' '+ar(b.getUTCFullYear())+'</td><td>'+ar(x[1])+'</td></tr>'}).join(''));
+const L=[];Object.keys(EV).forEach(kk=>{const a=kk.split('-');const m=+a[0],d=+a[1];L.push([EV[kk],MS[m-1][0]+(d-1)*864e5,d+' '+HM[m-1]])});L.sort((a,b)=>a[1]-b[1]);
+$('eL').innerHTML=L.map(v=>{const n=Math.round((v[1]-TD)/864e5);const x=new Date(v[1]);const a=v[2].split(' ');return '<div class="row'+(n<0?' past':'')+'"><div><b>'+v[0]+'</b><span>'+ar(a[0])+' '+a.slice(1).join(' ')+' ١٤٤٨ هـ</span><span>'+DAY[x.getUTCDay()]+' '+ar(x.getUTCDate())+' '+GM[x.getUTCMonth()]+' '+ar(x.getUTCFullYear())+'</span></div><span class="pill">'+(n<0?'مضت':n===0?'اليوم':'باقي '+ar(n)+(n>=3&&n<=10?' أيام':' يوم'))+'</span></div>'}).join('');
+}
+</script>
+</div>
+</body></html>

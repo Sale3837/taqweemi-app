@@ -1,0 +1,87 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>حاسبة الزكاة</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script src="app.js"></script></head><body><header class="ab"><a class="back" href="index.html" aria-label="رجوع">›</a><b>حاسبة الزكاة</b><a href="notif.html" aria-label="التنبيهات" style="font-size:18px">🔔</a><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header><div class="tqw">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dc9f"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs></svg>
+<div class="hero"><div class="wrap in">
+ <svg class="hourglass" viewBox="0 0 64 64"><ellipse cx="32" cy="14" rx="18" ry="6" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 14v12c0 3 8 6 18 6s18-3 18-6V14M14 26v12c0 3 8 6 18 6s18-3 18-6V26M14 38v12c0 3 8 6 18 6s18-3 18-6V38" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <span class="badge">زكاة المال والذهب</span>
+ <h1>حاسبة <span class="gold">الزكاة</span></h1>
+ <p>اكتب أموالك اللي حال عليها الحول، ونحسب لك النصاب ومقدار الزكاة</p>
+</div></div>
+
+<div class="wrap tool"><div class="box">
+ <div class="f1"><div class="lbl">سعر جرام الذهب عيار ٢٤ اليوم (ريال)</div><input id="zp" type="number" inputmode="decimal" placeholder="اكتب سعر الجرام اليوم"><div class="hint">نحتاجه عشان نحسب النصاب (قيمة ٨٥ جرام ذهب). تلقاه في أي موقع لأسعار الذهب.</div></div>
+ <div class="f2 f1">
+  <div><div class="lbl">النقد والأرصدة</div><input id="z1" type="number" inputmode="decimal" placeholder="٠"></div>
+  <div><div class="lbl">الأسهم والاستثمارات</div><input id="z2" type="number" inputmode="decimal" placeholder="٠"></div>
+  <div><div class="lbl">بضاعة للتجارة</div><input id="z3" type="number" inputmode="decimal" placeholder="٠"></div>
+  <div><div class="lbl">ديون لك مضمونة</div><input id="z4" type="number" inputmode="decimal" placeholder="٠"></div>
+ </div>
+ <div class="f2 f1">
+  <div><div class="lbl">ذهب للادخار (جرام)</div><input id="zg" type="number" inputmode="decimal" placeholder="٠"></div>
+  <div><div class="lbl">العيار</div><select id="zk"><option value="24">٢٤</option><option value="22">٢٢</option><option value="21" selected>٢١</option><option value="18">١٨</option></select></div>
+ </div>
+ <div class="f1"><div class="lbl">ديون عليك حالّة (تنخصم)</div><input id="z5" type="number" inputmode="decimal" placeholder="٠"></div>
+ <button class="go" id="zgo" type="button">احسب الزكاة</button>
+ <div class="err" id="zerr"></div>
+ <div class="res" id="zres" style="display:none">
+  <small>مقدار الزكاة الواجبة</small>
+  <div class="big" id="zA">—</div>
+  <div class="sub" id="zS"></div>
+  <div class="tbl" id="zT"></div>
+ </div>
+</div></div>
+
+<section><div class="wrap">
+ <h2>شروط وجوب الزكاة</h2>
+ <div class="row"><div><b>بلوغ النصاب</b><span>أن يكون مالك يساوي قيمة ٨٥ جرام ذهب عيار ٢٤ أو أكثر.</span></div><span class="pill g">النصاب</span></div>
+ <div class="row"><div><b>حولان الحول</b><span>أن يمر على المال سنة هجرية كاملة وهو عندك.</span></div><span class="pill">سنة هجرية</span></div>
+ <div class="row"><div><b>المقدار</b><span>ربع العشر من المال، يعني ٢.٥٪.</span></div><span class="pill g">٢.٥٪</span></div>
+</div></section>
+<section><div class="wrap">
+ <h2>أسئلة شائعة</h2>
+ <details><summary>كم نصاب الزكاة؟</summary><p>نصاب النقود يساوي قيمة ٨٥ جرام من الذهب الخالص عيار ٢٤، ولأن سعر الذهب يتغير نطلب منك تكتب سعر اليوم.</p></details>
+ <details><summary>هل في ذهب اللبس زكاة؟</summary><p>فيها خلاف بين العلماء، ولهذا الحاسبة تحسب ذهب الادخار فقط. إذا تبي تزكي ذهب لبسك أضف وزنه بنفسك، وللاحتياط اسأل أهل العلم.</p></details>
+ <details><summary>هل الراتب فيه زكاة؟</summary><p>الراتب نفسه ما فيه زكاة، لكن اللي تدخره منه ويحول عليه الحول وهو بالغ النصاب تجب فيه الزكاة.</p></details>
+ <details><summary>ليش تنخصم الديون؟</summary><p>الديون الحالّة اللي عليك وتسددها تنقص من مالك، فتنخصم قبل حساب الزكاة عند كثير من العلماء.</p></details>
+</div></section>
+<div class="wrap"><div class="more"><div><b>كم باقي على رمضان</b><span>عداد رمضان والعيد</span></div><a href="converter.html#ramadan">افتح العداد</a></div></div>
+
+<script>
+{
+
+const $=i=>document.getElementById(i);
+const ar=n=>String(n).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x]);
+const arN=n=>ar(Math.round(n).toLocaleString('en-US'));
+const GM=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const DAY=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+let HF=null;try{HF=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}catch(e){}
+const hij=dt=>HF?HF.format(dt):'';
+const gS=dt=>DAY[dt.getUTCDay()]+' '+ar(dt.getUTCDate())+' '+GM[dt.getUTCMonth()]+' '+ar(dt.getUTCFullYear());
+const gShort=dt=>DAY[dt.getUTCDay()]+' '+ar(dt.getUTCDate())+' '+GM[dt.getUTCMonth()];
+const ksa=()=>new Date(Date.now()+3*3600e3);
+const todayU=()=>{const k=ksa();return Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate(),12)};
+const pad=n=>ar(String(n).padStart(2,'0'));
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const dw=n=>ar(n)+(n>=3&&n<=10?' أيام':' يوم');
+const pd=s=>{const a=String(s).split('-');return a.length===3?Date.UTC(+a[0],a[1]-1,+a[2],12):NaN};
+
+const v=i=>{const x=parseFloat($(i).value);return x>0?x:0};
+const m=n=>ar(Math.round(n).toLocaleString('en-US'));
+try{const s=localStorage.getItem('tqw_gold');if(s)$('zp').value=s}catch(e){}
+$('zgo').onclick=()=>{
+ const er=$('zerr');er.classList.remove('show');
+ const p=v('zp');if(!p){er.textContent='اكتب سعر جرام الذهب عيار ٢٤ اليوم عشان نحسب النصاب.';er.classList.add('show');return}
+ try{localStorage.setItem('tqw_gold',String(p))}catch(e){}
+ const gold=v('zg')*(+$('zk').value)/24*p;
+ const tot=v('z1')+v('z2')+v('z3')+v('z4')+gold,net=tot-v('z5'),nis=85*p;
+ $('zres').style.display='block';
+ if(net<nis){$('zA').innerHTML='٠ <i>ريال</i>';$('zS').innerHTML='مالك ما وصل النصاب، فما عليك زكاة.'}
+ else{$('zA').innerHTML=m(net*0.025)+' <i>ريال</i>';$('zS').innerHTML='مالك بلغ النصاب، والزكاة <b>٢.٥٪</b> من صافي المال.'}
+ $('zT').innerHTML='<div><span>مجموع أموالك</span><b>'+m(tot)+'</b></div>'+(gold?'<div><span>منها قيمة الذهب</span><b>'+m(gold)+'</b></div>':'')+(v('z5')?'<div><span>بعد خصم الديون</span><b>'+m(net)+'</b></div>':'')+'<div><span>النصاب اليوم (٨٥ جرام)</span><b>'+m(nis)+'</b></div>';
+ const R=$('zres');R.classList.remove('pop');void R.offsetWidth;R.classList.add('pop');
+};
+
+}
+</script>
+</div>
+</body></html>

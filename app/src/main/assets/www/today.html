@@ -1,0 +1,131 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>تاريخ اليوم</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script src="app.js"></script></head><body><header class="ab"><a class="back" href="index.html" aria-label="رجوع">›</a><b>تاريخ اليوم</b><a href="notif.html" aria-label="التنبيهات" style="font-size:18px">🔔</a><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header><style>
+.tqw .dt-day{text-align:center;font-size:clamp(26px,6vw,34px);font-weight:800;color:var(--green);margin-bottom:16px}
+.tqw .dt-day small{display:block;font-size:14px;font-weight:700;color:var(--mute)}
+.tqw .dt-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tqw .dt-card{border-radius:24px;padding:20px 16px 18px;text-align:center;position:relative;overflow:hidden}
+.tqw .dt-card.h{background:linear-gradient(160deg,var(--green2),var(--deep));color:#fff}
+.tqw .dt-card.g{background:#fffaf0;border:1.5px solid #ead9ab;color:var(--ink)}
+.tqw .dt-tag{display:inline-block;font-size:13px;font-weight:800;padding:3px 14px;border-radius:99px;margin-bottom:12px}
+.tqw .dt-card.h .dt-tag{background:var(--gold2);color:var(--deep)}
+.tqw .dt-card.g .dt-tag{background:var(--green);color:#fff}
+.tqw .dt-nums{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;direction:rtl}
+.tqw .dt-nums div{border-radius:16px;padding:10px 2px 8px}
+.tqw .dt-card.h .dt-nums div{background:rgba(255,255,255,.08);border:1px solid rgba(241,220,159,.3)}
+.tqw .dt-card.g .dt-nums div{background:#fff;border:1px solid #ead9ab}
+.tqw .dt-nums b{display:block;font-family:Tajawal,system-ui,sans-serif;font-weight:800;font-size:clamp(30px,7.5vw,42px);line-height:1.15;letter-spacing:.5px}
+.tqw .dt-card.h .dt-nums b{color:var(--gold2)}
+.tqw .dt-card.g .dt-nums b{color:var(--green)}
+.tqw .dt-nums span{display:block;font-size:12.5px;font-weight:700;opacity:.75;margin-top:2px}
+.tqw .dt-full{font-size:clamp(20px,4.8vw,25px);font-weight:800;margin-top:14px}
+.tqw .dt-mon{font-size:14.5px;margin-top:4px;opacity:.85}
+.tqw .dt-mon b{font-weight:800}
+.tqw .dt-card.h .dt-mon b{color:var(--gold2)}
+.tqw .dt-card.g .dt-mon b{color:var(--green)}
+.tqw .dt-copy{display:block;width:100%;margin-top:16px;border:1.5px solid var(--line);background:#fff;color:var(--green);font:inherit;font-weight:800;font-size:15px;padding:12px;border-radius:14px;cursor:pointer}
+.tqw .dt-tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:16px;font-size:15.5px}
+.tqw .dt-tbl th{background:var(--green);color:#fff;padding:11px 6px;font-weight:700}
+.tqw .dt-tbl td{padding:10px 6px;text-align:center;border-top:1px solid var(--line)}
+.tqw .dt-tbl td:first-child{font-weight:800;color:var(--gold);width:56px}
+.tqw .dt-tbl tr.on td{background:#fff6dc;font-weight:800;color:var(--green)}
+@media(max-width:640px){.tqw .dt-grid{grid-template-columns:1fr}}
+</style>
+<div class="tqw">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dc9f"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs></svg>
+<div class="hero"><div class="wrap in">
+ <svg class="hourglass" viewBox="0 0 64 64"><rect x="9" y="13" width="46" height="43" rx="8" fill="none" stroke="url(#gg)" stroke-width="3"/><path d="M9 25h46M21 7v11M43 7v11" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linecap="round"/><path d="M38 33a8 8 0 1 0 3 13 7 7 0 0 1-3-13z" fill="url(#gg)"/></svg>
+ <span class="badge">يتحدث تلقائيًا كل يوم</span>
+ <h1>تاريخ <span class="gold">اليوم</span></h1>
+ <p>تاريخ اليوم بالهجري حسب تقويم أم القرى وبالميلادي، بالأرقام واسم الشهر</p>
+</div></div>
+
+<div class="wrap tool"><div class="box">
+ <div class="dt-day" id="dDay">—<small id="dSub"></small></div>
+ <div class="dt-grid">
+  <div class="dt-card h">
+   <span class="dt-tag">هجري</span>
+   <div class="dt-nums"><div><b id="hD">—</b><span>اليوم</span></div><div><b id="hM">—</b><span>الشهر</span></div><div><b id="hY">—</b><span>السنة</span></div></div>
+   <div class="dt-full" id="hF">—</div>
+   <div class="dt-mon" id="hN"></div>
+  </div>
+  <div class="dt-card g">
+   <span class="dt-tag">ميلادي</span>
+   <div class="dt-nums"><div><b id="gD">—</b><span>اليوم</span></div><div><b id="gM">—</b><span>الشهر</span></div><div><b id="gY">—</b><span>السنة</span></div></div>
+   <div class="dt-full" id="gF">—</div>
+   <div class="dt-mon" id="gN"></div>
+  </div>
+ </div>
+ <div class="pt">
+  <div class="on"><small id="sLt">نهاية الشهر</small><b id="sL">—</b><span id="sLn">يوم باقي</span></div>
+  <div><small>يوم رقم</small><b id="sN">—</b><span>من السنة الهجرية</span></div>
+  <div><small>يوم رقم</small><b id="sG">—</b><span>من السنة الميلادية</span></div>
+ </div>
+ <button class="dt-copy" id="dCp" type="button">انسخ تاريخ اليوم</button>
+</div></div>
+
+<section><div class="wrap">
+ <h2>مناسبات قريبة</h2>
+ <p class="muted">كم باقي من اليوم على أهم المناسبات، حسب تقويم أم القرى.</p>
+ <div id="dEv"></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>أرقام الشهور الهجرية والميلادية</h2>
+ <p class="muted">الشهر الحالي ملوّن في الجدول.</p>
+ <table class="dt-tbl" id="dTb"><tr><th>الرقم</th><th>الشهر الهجري</th><th>الشهر الميلادي</th></tr></table>
+</div></section>
+
+<section><div class="wrap">
+ <h2>أسئلة شائعة</h2>
+ <details><summary>على أي تقويم ينحسب التاريخ الهجري؟</summary><p>على تقويم أم القرى المعتمد في المملكة العربية السعودية، والصفحة تتحدث لحالها كل يوم حسب توقيت السعودية.</p></details>
+ <details><summary>هل ممكن يختلف التاريخ الهجري يوم؟</summary><p>في بداية رمضان وشوال وذو الحجة يعتمد دخول الشهر على رؤية الهلال وإعلان المحكمة العليا، فممكن يختلف يوم عن التقويم.</p></details>
+ <details><summary>متى يتغير التاريخ الهجري؟</summary><p>في الصفحة يتغير التاريخ مع منتصف الليل بتوقيت السعودية، مثل التقويم الرسمي، مع إن اليوم الهجري شرعًا يبدأ من غروب الشمس.</p></details>
+ <details><summary>كيف أحوّل تاريخ ثاني؟</summary><p>استخدم أداة تحويل التاريخ، تحوّل أي تاريخ من هجري لميلادي أو العكس حسب تقويم أم القرى.</p></details>
+</div></section>
+<div class="wrap"><div class="more"><div><b>تحويل التاريخ هجري ميلادي</b><span>حوّل أي تاريخ بالضبط</span></div><a href="converter.html">افتح المحوّل</a></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const ar=n=>String(n).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x]);
+const HM=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+const GM=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const DAY=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const ORD=["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر"];
+let F=null;try{F=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'})}catch(e){}
+const toH=t=>{const o={};F.formatToParts(new Date(t)).forEach(x=>{if(x.type==='day')o.d=+x.value;if(x.type==='month')o.m=+x.value;if(x.type==='year')o.y=parseInt(x.value,10)});return o};
+const k=new Date(Date.now()+3*3600e3);
+const T=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate(),12);
+const g=new Date(T),h=toH(T);
+const gs=dt=>DAY[dt.getUTCDay()]+' '+ar(dt.getUTCDate())+' '+GM[dt.getUTCMonth()]+' '+ar(dt.getUTCFullYear());
+const dw=n=>(n>=3&&n<=10?'أيام':'يوم');
+$('dDay').firstChild.nodeValue=DAY[g.getUTCDay()];
+$('dSub').textContent='حسب توقيت السعودية';
+$('hD').textContent=ar(h.d);$('hM').textContent=ar(h.m);$('hY').textContent=ar(h.y);
+$('hF').textContent=ar(h.d)+' '+HM[h.m-1]+' '+ar(h.y)+' هـ';
+$('hN').innerHTML='الشهر '+ORD[h.m-1]+': <b>'+HM[h.m-1]+'</b>';
+$('gD').textContent=ar(g.getUTCDate());$('gM').textContent=ar(g.getUTCMonth()+1);$('gY').textContent=ar(g.getUTCFullYear());
+$('gF').textContent=ar(g.getUTCDate())+' '+GM[g.getUTCMonth()]+' '+ar(g.getUTCFullYear())+' م';
+$('gN').innerHTML='الشهر '+ORD[g.getUTCMonth()]+': <b>'+GM[g.getUTCMonth()]+'</b>';
+let e=T;while(toH(e+864e5).m===h.m)e+=864e5;
+const left=Math.round((e-T)/864e5);
+$('sLt').textContent='نهاية '+HM[h.m-1];$('sL').textContent=ar(left);$('sLn').textContent=left===0?'آخر يوم':dw(left)+' باقية';
+let s=T;while(!(toH(s).m===1&&toH(s).d===1))s-=864e5;
+$('sN').textContent=ar(Math.round((T-s)/864e5)+1);
+$('sG').textContent=ar(Math.round((T-Date.UTC(g.getUTCFullYear(),0,1,12))/864e5)+1);
+const txt='اليوم '+DAY[g.getUTCDay()]+' '+ar(h.d)+' '+HM[h.m-1]+' '+ar(h.y)+' هـ ('+ar(h.d)+'/'+ar(h.m)+'/'+ar(h.y)+') الموافق '+ar(g.getUTCDate())+' '+GM[g.getUTCMonth()]+' '+ar(g.getUTCFullYear())+' م ('+ar(g.getUTCDate())+'/'+ar(g.getUTCMonth()+1)+'/'+ar(g.getUTCFullYear())+')';
+$('dCp').onclick=()=>{const b=$('dCp');const done=()=>{b.textContent='تم النسخ ✓';setTimeout(()=>b.textContent='انسخ تاريخ اليوم',1800)};
+ if(navigator.clipboard)navigator.clipboard.writeText(txt).then(done,()=>{});else{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(x){}a.remove()}};
+const EV=[['رمضان',9,1],['عيد الفطر',10,1],['يوم عرفة',12,9],['عيد الأضحى',12,10],['رأس السنة الهجرية',1,1]];
+const L=[];
+EV.forEach(v=>{for(let t=T;t<T+400*864e5;t+=864e5){const x=toH(t);if(x.m===v[1]&&x.d===v[2]){L.push([v[0],t]);break}}});
+[['يوم التأسيس',1,22],['يوم العلم',2,11],['اليوم الوطني',8,23]].forEach(v=>{let y=g.getUTCFullYear(),t=Date.UTC(y,v[1],v[2],12);if(t<T)t=Date.UTC(y+1,v[1],v[2],12);L.push([v[0],t])});
+L.sort((a,b)=>a[1]-b[1]);
+$('dEv').innerHTML=L.slice(0,6).map((v,i)=>{const n=Math.round((v[1]-T)/864e5);const x=toH(v[1]);
+ return '<div class="row'+(i===0?' on':'')+'"><div><b>'+v[0]+'</b><span>'+gs(new Date(v[1]))+'</span><span>'+ar(x.d)+' '+HM[x.m-1]+' '+ar(x.y)+' هـ</span></div><span class="pill'+(i===0?' g':'')+'">'+(n===0?'اليوم':'باقي '+ar(n)+' '+dw(n))+'</span></div>'}).join('');
+let tb='';for(let i=0;i<12;i++)tb+='<tr><td>'+ar(i+1)+'</td><td'+(i===h.m-1?' style="background:#fff6dc;font-weight:800;color:#0f3b2e"':'')+'>'+HM[i]+'</td><td'+(i===g.getUTCMonth()?' style="background:#fff6dc;font-weight:800;color:#0f3b2e"':'')+'>'+GM[i]+'</td></tr>';
+$('dTb').insertAdjacentHTML('beforeend',tb);
+}
+</script>
+</div>
+</body></html>

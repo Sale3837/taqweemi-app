@@ -1,0 +1,111 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>إمساكية رمضان</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script src="app.js"></script></head><body><header class="ab"><a class="back" href="index.html" aria-label="رجوع">›</a><b>إمساكية رمضان</b><a href="notif.html" aria-label="التنبيهات" style="font-size:18px">🔔</a><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header><style>
+.tqw .im-tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:14.5px}
+.tqw .im-tbl th{background:var(--green);color:#fff;padding:10px 3px;font-weight:700;font-size:13.5px}
+.tqw .im-tbl td{padding:9px 3px;text-align:center;border-top:1px solid var(--line)}
+.tqw .im-tbl td.k{color:var(--green);font-weight:800}
+.tqw .im-tbl td.f{color:#a5781a;font-weight:800}
+.tqw .im-tbl tr.on td{background:#fff6dc}
+.tqw .im-tbl small{display:block;font-size:11px;color:var(--mute);font-weight:500}
+@media(max-width:640px){.tqw .im-tbl{font-size:13px}.tqw .im-tbl th{font-size:12px}}
+</style>
+<div class="tqw">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dc9f"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs></svg>
+<div class="hero"><div class="wrap in">
+ <svg class="hourglass" viewBox="0 0 64 64"><path d="M20 58V30a12 12 0 0 1 24 0v28M14 58h36M32 8v6M26 18h12" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 34a6 6 0 1 0 2 10 5 5 0 0 1-2-10z" fill="url(#gg)"/></svg>
+ <span class="badge">حسب تقويم أم القرى</span>
+ <h1>إمساكية <span class="gold">رمضان ١٤٤٨</span></h1>
+ <p>وقت الإمساك والإفطار ومواقيت الصلاة كل أيام رمضان ٢٠٢٧ في مدينتك</p>
+</div></div>
+
+<div class="wrap tool"><div class="box">
+ <div class="lbl">المدينة</div>
+ <select id="pc"></select>
+ <div class="res" id="iR">
+  <small id="iK">—</small>
+  <h3 id="iN">—</h3>
+  <div class="cdn"><div><b id="iD">—</b><span>يوم</span></div><div><b id="iH">—</b><span>ساعة</span></div><div><b id="iM">—</b><span>دقيقة</span></div><div><b id="iS">—</b><span>ثانية</span></div></div>
+  <div class="sub" id="iX"></div>
+ </div>
+ <div class="pt">
+  <div class="on"><small>أول يوم صيام</small><b id="i1">—</b><span id="i1s"></span></div>
+  <div><small>إمساك أول يوم</small><b id="i2">—</b><span>الفجر</span></div>
+  <div><small>إفطار أول يوم</small><b id="i3">—</b><span>المغرب</span></div>
+ </div>
+ <p class="sample">الإمساك هنا هو وقت أذان الفجر، ويُستحب التوقف عن الأكل قبله بدقائق. المواقيت فلكية وممكن تختلف دقيقة أو دقيقتين عن تقويم مسجدك.</p>
+</div></div>
+
+<section><div class="wrap">
+ <h2 id="iTt">جدول إمساكية رمضان</h2>
+ <p class="muted">الإمساك (الفجر) بالأخضر، والإفطار (المغرب) بالذهبي.</p>
+ <table class="im-tbl" id="iT"></table>
+</div></section>
+
+<section><div class="wrap">
+ <h2>أسئلة شائعة</h2>
+ <details><summary>متى يبدأ رمضان ١٤٤٨؟</summary><p>حسب تقويم أم القرى، أول أيام رمضان ١٤٤٨ يوم الاثنين ٨ فبراير ٢٠٢٧، والدخول الرسمي يكون بإعلان المحكمة العليا بعد تحري الهلال.</p></details>
+ <details><summary>كم ساعة الصيام في رمضان ١٤٤٨؟</summary><p>رمضان هالسنة في فبراير ومارس، وساعات الصيام في أغلب مدن المملكة تقريبًا بين ١٢ و١٣ ساعة، والجدول يوضح لكل يوم في مدينتك.</p></details>
+ <details><summary>متى صلاة العشاء في رمضان؟</summary><p>حسب تقويم أم القرى، العشاء في رمضان بعد المغرب بساعتين بدل ساعة ونص.</p></details>
+ <details><summary>هل الإمساك قبل الفجر؟</summary><p>الإمساك الواجب يكون مع أذان الفجر، وكثير من الإمساكيات تحط وقت قبله بعشر دقائق احتياطًا.</p></details>
+</div></section>
+<div class="wrap"><div class="more"><div><b>حاسبة ختم القرآن</b><span>كم صفحة تقرأ يوميًا عشان تختم</span></div><a href="khatma.html">افتح الحاسبة</a></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const ar=n=>String(n).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x]);
+const pad=n=>ar(String(n).padStart(2,'0'));
+const GM=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const DAY=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const C=[['الرياض',24.7136,46.6753],['جدة',21.4858,39.1925],['مكة المكرمة',21.4225,39.8262],['المدينة المنورة',24.4672,39.6024],['الدمام',26.4207,50.0888],['الخبر',26.2172,50.1971],['الظهران',26.2361,50.0393],['الأحساء',25.3833,49.5864],['القطيف',26.5196,50.0115],['الجبيل',27.0046,49.6460],['الطائف',21.2703,40.4158],['بريدة',26.3260,43.9750],['عنيزة',26.0840,43.9940],['حائل',27.5114,41.7208],['تبوك',28.3835,36.5662],['أبها',18.2164,42.5053],['خميس مشيط',18.3060,42.7290],['جازان',16.8892,42.5511],['نجران',17.4924,44.1277],['الباحة',20.0129,41.4677],['ينبع',24.0895,38.0618],['سكاكا',29.9697,40.2064],['عرعر',30.9753,41.0381],['حفر الباطن',28.4328,45.9708],['الخرج',24.1556,47.3346],['المجمعة',25.9036,45.3456]];
+const N=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
+const rad=x=>x*Math.PI/180,deg=x=>x*180/Math.PI;
+const dsin=x=>Math.sin(rad(x)),dcos=x=>Math.cos(rad(x)),dtan=x=>Math.tan(rad(x));
+const fix=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a};
+function julian(y,m,d){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function times(y,m,d,lat,lng,ram){
+ const jd=julian(y,m,d)-lng/(15*24);
+ const sp=t=>{const D=jd+t-2451545,g=fix(357.529+0.98560028*D,360),q=fix(280.459+0.98564736*D,360),L=fix(q+1.915*dsin(g)+0.020*dsin(2*g),360),e=23.439-0.00000036*D;
+  const RA=fix(deg(Math.atan2(dcos(e)*dsin(L),dcos(L)))/15,24);return{dec:deg(Math.asin(dsin(e)*dsin(L))),eq:q/15-RA}};
+ const mid=t=>fix(12-sp(t).eq,24);
+ const at=(a,t,dir)=>{const dc=sp(t).dec,n=mid(t);const T=deg(Math.acos((-dsin(a)-dsin(dc)*dsin(lat))/(dcos(dc)*dcos(lat))))/15;return n+dir*T};
+ const fj=at(18.5,5/24,-1),sr=at(0.833,6/24,-1),dh=mid(12/24);
+ const dcA=sp(13/24).dec,aa=-deg(Math.atan(1/(1+dtan(Math.abs(lat-dcA)))));
+ const as=at(aa,13/24,1),mg=at(0.833,18/24,1);
+ const adj=3-lng/15;
+ const r=[fj,sr,dh,as,mg].map(x=>x+adj);r.push(r[4]+(ram?2:1.5));
+ return r.map(h=>Date.UTC(y,m-1,d,0,0,0)-3*3600e3+Math.ceil(h*60)*60e3);
+}
+
+const F=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
+const toH=t=>{const o={};F.formatToParts(new Date(t)).forEach(x=>{if(x.type==='day')o.d=+x.value;if(x.type==='month')o.m=+x.value;if(x.type==='year')o.y=parseInt(x.value,10)});return o};
+const k=new Date(Date.now()+3*3600e3),TD=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate(),12);
+let r1=TD;for(let i=0;i<400;i++){const h=toH(r1);if(h.m===9&&h.d===1)break;if(h.m===9){r1-=864e5}else r1+=864e5}
+const RY=toH(r1).y;let RN=0;while(toH(r1+RN*864e5).m===9)RN++;
+const hm=t=>{const d=new Date(t+3*3600e3);let h=d.getUTCHours(),m=d.getUTCMinutes();const pm=h>=12;h=h%12||12;return ar(h)+':'+pad(m)+(pm?' م':' ص')};
+let LOC=C[0];const sel=$('pc');sel.innerHTML=C.map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join('');
+try{const s=localStorage.getItem('tqw_city');if(s){const o=JSON.parse(s);if(o.i!=null&&C[o.i]){sel.value=o.i;LOC=C[o.i]}}}catch(e){}
+let ROWS=[];
+function build(){ROWS=[];for(let d=0;d<RN;d++){const t=r1+d*864e5,g=new Date(t);ROWS.push([d+1,g,times(g.getUTCFullYear(),g.getUTCMonth()+1,g.getUTCDate(),LOC[1],LOC[2],true)])}
+ $('iTt').textContent='جدول إمساكية رمضان '+ar(RY)+' في '+LOC[0];
+ let h='<tr><th>رمضان</th><th>الإمساك</th><th>الظهر</th><th>العصر</th><th>الإفطار</th><th>العشاء</th></tr>';
+ ROWS.forEach(r=>{const g=r[1];h+='<tr'+(g.getTime()===TD?' class="on"':'')+'><td><b>'+ar(r[0])+'</b><small>'+DAY[g.getUTCDay()].replace('ال','')+' '+ar(g.getUTCDate())+' '+GM[g.getUTCMonth()].slice(0,3)+'</small></td><td class="k">'+hm(r[2][0])+'</td><td>'+hm(r[2][2])+'</td><td>'+hm(r[2][3])+'</td><td class="f">'+hm(r[2][4])+'</td><td>'+hm(r[2][5])+'</td></tr>'});
+ $('iT').innerHTML=h;
+ const g1=ROWS[0][1];$('i1').textContent=ar(g1.getUTCDate())+' '+GM[g1.getUTCMonth()];$('i1s').textContent=DAY[g1.getUTCDay()]+' '+ar(g1.getUTCFullYear());
+ $('i2').textContent=hm(ROWS[0][2][0]);$('i3').textContent=hm(ROWS[0][2][4]);
+}
+let TG=0;
+function pick(){const n=Date.now();const R=ROWS.find(r=>r[1].getTime()===TD);
+ if(!R||n<ROWS[0][2][0]-6*3600e3){TG=ROWS[0][2][0];$('iK').textContent='باقي على أول يوم صيام';$('iN').textContent='رمضان '+ar(RY);$('iX').textContent='إمساك أول يوم '+hm(ROWS[0][2][0])+' · '+LOC[0];return}
+ const f=R[2][0],m=R[2][4];
+ if(n<f){TG=f;$('iK').textContent='باقي على الإمساك';$('iN').textContent=ar(R[0])+' رمضان · السحور';$('iX').textContent='الفجر '+hm(f)+' · '+LOC[0]}
+ else if(n<m){TG=m;$('iK').textContent='باقي على الإفطار';$('iN').textContent=ar(R[0])+' رمضان · الإفطار';$('iX').textContent='المغرب '+hm(m)+' · '+LOC[0]}
+ else{const nx=ROWS.find(r=>r[1].getTime()===TD+864e5);if(nx){TG=nx[2][0];$('iK').textContent='باقي على إمساك بكرة';$('iN').textContent=ar(nx[0])+' رمضان';$('iX').textContent='الفجر '+hm(nx[2][0])}else{TG=0;$('iK').textContent='عيدكم مبارك';$('iN').textContent='انتهى رمضان';$('iX').textContent=''}}
+}
+function tick(){if(TG&&Date.now()>=TG)pick();const s=Math.max(0,Math.floor((TG-Date.now())/1000));$('iD').textContent=ar(Math.floor(s/86400));$('iH').textContent=pad(Math.floor(s%86400/3600));$('iM').textContent=pad(Math.floor(s%3600/60));$('iS').textContent=pad(s%60)}
+sel.onchange=()=>{const i=+sel.value;LOC=C[i];try{localStorage.setItem('tqw_city',JSON.stringify({0:LOC[0],1:LOC[1],2:LOC[2],i:i}))}catch(e){}build();pick();tick()};
+build();pick();tick();setInterval(tick,1000);
+}
+</script>
+</div>
+</body></html>

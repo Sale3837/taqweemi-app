@@ -1,0 +1,90 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>حاسبة الحمل</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script src="app.js"></script></head><body><header class="ab"><a class="back" href="index.html" aria-label="رجوع">›</a><b>حاسبة الحمل</b><a href="notif.html" aria-label="التنبيهات" style="font-size:18px">🔔</a><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header><div class="tqw">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dc9f"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs></svg>
+<div class="hero"><div class="wrap in">
+ <svg class="hourglass" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 18c-6 0-9 5-9 9 0 6 9 11 9 11s9-5 9-11c0-4-3-9-9-9z" fill="url(#gg)"/><path d="M20 50l-4 6M44 50l4 6" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <span class="badge">بالهجري والميلادي</span>
+ <h1>حاسبة <span class="gold">الحمل والولادة</span></h1>
+ <p>اكتبي تاريخ أول يوم من آخر دورة، ونقول لك موعد الولادة المتوقع وأنتِ في أي أسبوع</p>
+</div></div>
+
+<div class="wrap tool"><div class="box">
+ <div class="lbl">أول يوم من آخر دورة شهرية</div>
+ <input id="gd" type="date">
+ <button class="go" id="ggo" type="button">احسبي موعد الولادة</button>
+ <div class="err" id="gerr"></div>
+ <div class="res" id="gres">
+  <small>موعد الولادة المتوقع</small>
+  <h3 id="gE">—</h3>
+  <div class="sub" id="gEh"></div>
+  <div class="bar"><i id="gB" style="width:0"></i></div>
+  <div class="sub" id="gP"></div>
+ </div>
+ <div class="pt">
+  <div class="on"><small>أنتِ في الأسبوع</small><b id="gW">—</b><span id="gWd"></span></div>
+  <div><small>الشهر</small><b id="gM">—</b><span>من الحمل</span></div>
+  <div><small>باقي على الولادة</small><b id="gR">—</b><span>يوم تقريبًا</span></div>
+ </div>
+ <p class="sample">الحساب تقديري على أساس ٢٨٠ يوم، والطبيبة هي اللي تحدد الموعد بدقة بالسونار.</p>
+</div></div>
+
+<section><div class="wrap">
+ <h2>مراحل حملك</h2>
+ <p class="muted">أهم المحطات بالتاريخ حسب حسابك.</p>
+ <div id="gL"></div>
+</div></section>
+<section><div class="wrap">
+ <h2>أسئلة شائعة</h2>
+ <details><summary>كيف ينحسب موعد الولادة؟</summary><p>نضيف ٢٨٠ يوم (٤٠ أسبوع) على أول يوم من آخر دورة، وهي الطريقة المعروفة بقاعدة نيجل.</p></details>
+ <details><summary>هل الولادة تكون في نفس الموعد؟</summary><p>غالبًا لا، أغلب الولادات تصير قبل الموعد أو بعده بأسبوعين تقريبًا، والموعد مجرد تقدير.</p></details>
+ <details><summary>الحمل كم شهر بالضبط؟</summary><p>الحمل ٤٠ أسبوع من أول يوم في آخر دورة، يعني تسعة أشهر وكم يوم تقريبًا.</p></details>
+ <details><summary>إذا دورتي غير منتظمة؟</summary><p>الحساب يكون أقل دقة، والأفضل تعتمدين على موعد السونار في أول الحمل.</p></details>
+</div></section>
+<div class="wrap"><div class="more"><div><b>حاسبة العمر</b><span>احسبي عمر طفلك بالهجري والميلادي</span></div><a href="age.html">افتحي الحاسبة</a></div></div>
+
+<script>
+{
+
+const $=i=>document.getElementById(i);
+const ar=n=>String(n).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x]);
+const arN=n=>ar(Math.round(n).toLocaleString('en-US'));
+const GM=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const DAY=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+let HF=null;try{HF=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}catch(e){}
+const hij=dt=>HF?HF.format(dt):'';
+const gS=dt=>DAY[dt.getUTCDay()]+' '+ar(dt.getUTCDate())+' '+GM[dt.getUTCMonth()]+' '+ar(dt.getUTCFullYear());
+const gShort=dt=>DAY[dt.getUTCDay()]+' '+ar(dt.getUTCDate())+' '+GM[dt.getUTCMonth()];
+const ksa=()=>new Date(Date.now()+3*3600e3);
+const todayU=()=>{const k=ksa();return Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate(),12)};
+const pad=n=>ar(String(n).padStart(2,'0'));
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const dw=n=>ar(n)+(n>=3&&n<=10?' أيام':' يوم');
+const pd=s=>{const a=String(s).split('-');return a.length===3?Date.UTC(+a[0],a[1]-1,+a[2],12):NaN};
+
+$('gd').value=iso(todayU()-70*864e5);
+function calc(){
+ const er=$('gerr');er.classList.remove('show');
+ const l=pd($('gd').value),t=todayU();
+ if(isNaN(l)){er.textContent='اختاري التاريخ.';er.classList.add('show');return}
+ const ga=Math.round((t-l)/864e5);
+ if(ga<0||ga>300){er.textContent='تأكدي من التاريخ، لازم يكون خلال آخر ١٠ أشهر.';er.classList.add('show');return}
+ const E=new Date(l+280*864e5);
+ $('gE').textContent=gS(E);$('gEh').textContent=hij(E);
+ const p=Math.min(100,ga/280*100);$('gB').style.width=p+'%';
+ const tri=ga<98?'الثلث الأول':ga<196?'الثلث الثاني':'الثلث الأخير';
+ $('gP').innerHTML='قطعتِ <b>'+ar(Math.round(p))+'٪</b> من الحمل · <b>'+tri+'</b>';
+ $('gW').textContent=ar(Math.floor(ga/7));$('gWd').textContent=ga%7?'و'+ar(ga%7)+' يوم':'بالضبط';
+ $('gM').textContent=ar(Math.min(9,Math.floor(ga/30.44)+1));
+ $('gR').textContent=ar(Math.max(0,280-ga));
+ const MS=[[14,'الحمل المتوقع','بداية الحمل تقريبًا (التبويض)'],[97,'نهاية الثلث الأول','نهاية الأسبوع ١٣'],[126,'السونار التفصيلي','من الأسبوع ١٨ إلى ٢٢ تقريبًا'],[196,'بداية الثلث الأخير','الأسبوع ٢٨'],[259,'الحمل مكتمل','من الأسبوع ٣٧'],[280,'موعد الولادة المتوقع','الأسبوع ٤٠']];
+ const nx=MS.findIndex(m=>m[0]>ga);
+ $('gL').innerHTML=MS.map((m,i)=>{const d=new Date(l+m[0]*864e5);const past=m[0]<=ga;
+  return '<div class="row'+(past?' past':'')+(i===nx?' on':'')+'"><div><b>'+m[1]+'</b><span>'+m[2]+'</span><span>'+gS(d)+'</span></div><span class="pill'+(i===nx?' g':'')+'">'+(past?'تم':'باقي '+dw(m[0]-ga))+'</span></div>'}).join('');
+ const R=$('gres');R.classList.remove('pop');void R.offsetWidth;R.classList.add('pop');
+}
+$('ggo').onclick=calc;calc();
+
+}
+</script>
+</div>
+</body></html>

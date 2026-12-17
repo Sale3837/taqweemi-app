@@ -1,0 +1,84 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ختم القرآن</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script src="app.js"></script></head><body><header class="ab"><a class="back" href="index.html" aria-label="رجوع">›</a><b>ختم القرآن</b><a href="notif.html" aria-label="التنبيهات" style="font-size:18px">🔔</a><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header><style>
+.tqw .kt-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.tqw .kt-tabs button{border:1.5px solid var(--line);background:#fff;color:var(--green);font:inherit;font-weight:800;font-size:15px;padding:12px 4px;border-radius:14px;cursor:pointer}
+.tqw .kt-tabs button.on{background:linear-gradient(160deg,var(--green2),var(--deep));color:var(--gold2);border-color:transparent}
+.tqw .kt-tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:15px}
+.tqw .kt-tbl th{background:var(--green);color:#fff;padding:10px 4px;font-weight:700}
+.tqw .kt-tbl td{padding:9px 4px;text-align:center;border-top:1px solid var(--line)}
+.tqw .kt-tbl tr.on td{background:#fff6dc;font-weight:800;color:var(--green)}
+.tqw .kt-pr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.tqw .kt-pr div{background:rgba(255,255,255,.08);border:1px solid rgba(241,220,159,.3);border-radius:14px;padding:8px 2px;text-align:center}
+.tqw .kt-pr small{display:block;font-size:12px;color:#cfe0d8}
+.tqw .kt-pr b{display:block;font-size:20px;font-weight:800;color:var(--gold2)}
+</style>
+<div class="tqw">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dc9f"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs></svg>
+<div class="hero"><div class="wrap in">
+ <svg class="hourglass" viewBox="0 0 64 64"><path d="M32 16c-6-5-14-6-22-5v36c8-1 16 0 22 5 6-5 14-6 22-5V11c-8-1-16 0-22 5z" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linejoin="round"/><path d="M32 16v36" stroke="url(#gg)" stroke-width="3"/><path d="M44 4l1.6 3.9L50 9l-4.4 1.1L44 14l-1.6-3.9L38 9l4.4-1.1z" fill="url(#gg)"/></svg>
+ <span class="badge">مصحف المدينة · ٦٠٤ صفحة</span>
+ <h1>حاسبة <span class="gold">ختم القرآن</span> في رمضان</h1>
+ <p>اختر كم ختمة تبي، ونقسّمها لك صفحات يومية وعلى الصلوات الخمس</p>
+</div></div>
+
+<div class="wrap tool"><div class="box">
+ <div class="lbl">كم ختمة تبي في رمضان؟</div>
+ <div class="kt-tabs" id="kN"><button type="button" class="on" data-n="1">ختمة</button><button type="button" data-n="2">ختمتين</button><button type="button" data-n="3">٣ ختمات</button><button type="button" data-n="4">٤ ختمات</button></div>
+ <div class="f2 f1">
+  <div><div class="lbl">عدد الأيام</div><select id="kD"><option value="29" selected>٢٩ يوم (رمضان ١٤٤٨)</option><option value="30">٣٠ يوم</option><option value="20">٢٠ يوم</option><option value="10">آخر ١٠ أيام</option></select></div>
+  <div><div class="lbl">تبدأ من يوم</div><select id="kS"></select></div>
+ </div>
+ <div class="res" id="kR">
+  <small>وردك اليومي</small>
+  <div class="big" id="kP">—</div>
+  <div class="sub" id="kJ"></div>
+  <div class="kt-pr" id="kPr"></div>
+ </div>
+ <p class="sample">قراءة الصفحة تاخذ تقريبًا دقيقتين، والحساب على مصحف المدينة المنورة (٦٠٤ صفحات، ٣٠ جزء).</p>
+</div></div>
+
+<section><div class="wrap">
+ <h2>جدول الختمة يوم بيوم</h2>
+ <p class="muted" id="kNote">كل يوم من أي صفحة تبدأ ولين أي صفحة توقف.</p>
+ <table class="kt-tbl" id="kT"></table>
+</div></section>
+
+<section><div class="wrap">
+ <h2>أسئلة شائعة</h2>
+ <details><summary>كم صفحة أقرأ يوميًا عشان أختم في رمضان؟</summary><p>تقريبًا ٢١ صفحة يوميًا إذا كان رمضان ٢٩ يوم، و٢٠ صفحة إذا كان ٣٠ يوم، يعني جزء واحد تقريبًا كل يوم.</p></details>
+ <details><summary>كيف أقسّم الختمة على الصلوات؟</summary><p>للختمة الوحدة، اقرأ ٤ صفحات بعد كل صلاة من الصلوات الخمس، وتكمّل الصفحة الباقية في أي وقت، وتختم في نهاية الشهر.</p></details>
+ <details><summary>كم ياخذ وقت قراءة جزء كامل؟</summary><p>غالبًا بين ٣٠ و٤٠ دقيقة بقراءة متوسطة، ويختلف حسب سرعة القارئ والتجويد.</p></details>
+ <details><summary>إذا فاتني يوم وش أسوي؟</summary><p>غيّر "تبدأ من يوم" لليوم اللي أنت فيه، والحاسبة توزّع الباقي على الأيام الباقية، أو زيد وردك شوي لين تعوّض.</p></details>
+</div></section>
+<div class="wrap"><div class="more"><div><b>إمساكية رمضان ١٤٤٨</b><span>الإمساك والإفطار لمدينتك</span></div><a href="imsakiya.html">افتح الإمساكية</a></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const ar=n=>String(n).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x]);
+const P=604;let N=1;
+const juz=p=>p<22?1:Math.min(30,Math.floor((p-2)/20)+1);
+let RF=null;try{RF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',timeZone:'UTC'})}catch(e){}
+const k=new Date(Date.now()+3*3600e3),TD=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate(),12);
+let rDay=0;if(RF){const o={};RF.formatToParts(new Date(TD)).forEach(x=>{if(x.type!=='literal')o[x.type]=+x.value});if(o.month===9)rDay=o.day}
+function fillStart(){const D=+$('kD').value,s=$('kS');const cur=+s.value||(rDay&&rDay<=D?rDay:1);s.innerHTML='';for(let i=1;i<=D;i++)s.innerHTML+='<option value="'+i+'">'+ar(i)+(D>=29?' رمضان':'')+'</option>';s.value=Math.min(cur,D)}
+function calc(){
+ const D=+$('kD').value,S=+$('kS').value,days=D-S+1,total=P*N,per=total/days;
+ $('kP').innerHTML=ar(Math.ceil(per))+' <i>صفحة يوميًا</i>';
+ const j=per/20.13;
+ $('kJ').innerHTML='يعني تقريبًا <b>'+ar(Math.round(j*10)/10)+'</b> جزء يوميًا، وحوالي <b>'+ar(Math.round(per*2))+'</b> دقيقة قراءة';
+ const pp=Math.floor(per/5),rem=Math.ceil(per)-pp*5;
+ $('kPr').innerHTML=['الفجر','الظهر','العصر','المغرب','العشاء'].map((n,i)=>'<div><small>'+n+'</small><b>'+ar(pp+(i<rem?1:0))+'</b></div>').join('');
+ let h='<tr><th>اليوم</th><th>من صفحة</th><th>إلى صفحة</th><th>تبدأ من الجزء</th></tr>';let done=0;
+ for(let d=1;d<=days;d++){const a=Math.round((d-1)*per),b=Math.round(d*per);const ka=Math.floor(a/P)+1;const pa=a%P+1,pb=(b-1)%P+1;const day=S+d-1;
+  h+='<tr'+(rDay&&day===rDay&&D>=29?' class="on"':'')+'><td>'+ar(day)+'</td><td>'+ar(pa)+'</td><td>'+ar(pb)+'</td><td>'+ar(juz(pa))+(N>1?' <small style="color:#8a8f8b">(ختمة '+ar(Math.floor((b-1)/P)+1)+')</small>':'')+'</td></tr>'}
+ $('kT').innerHTML=h;
+ const R=$('kR');R.classList.remove('pop');void R.offsetWidth;R.classList.add('pop');
+}
+[...$('kN').querySelectorAll('button')].forEach(b=>b.onclick=()=>{[...$('kN').querySelectorAll('button')].forEach(x=>x.classList.remove('on'));b.classList.add('on');N=+b.dataset.n;calc()});
+$('kD').onchange=()=>{fillStart();calc()};$('kS').onchange=calc;
+fillStart();calc();
+}
+</script>
+</div>
+</body></html>

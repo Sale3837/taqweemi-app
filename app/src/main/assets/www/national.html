@@ -1,0 +1,72 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>المناسبات الوطنية</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script src="app.js"></script></head><body><header class="ab"><a class="back" href="index.html" aria-label="رجوع">›</a><b>المناسبات الوطنية</b><a href="notif.html" aria-label="التنبيهات" style="font-size:18px">🔔</a><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header><div class="tqw">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dc9f"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs></svg>
+<div class="hero"><div class="wrap in">
+ <svg class="hourglass" viewBox="0 0 64 64"><path d="M14 58V6" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8h36l-6 10 6 10H14" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 16h18M24 21h14" stroke="url(#gg)" stroke-width="2.4" stroke-linecap="round"/></svg>
+ <span class="badge">المناسبات الوطنية</span>
+ <h1>كم باقي على <span class="gold">يوم التأسيس</span></h1>
+ <p>عداد مباشر ليوم التأسيس ويوم العلم واليوم الوطني السعودي</p>
+</div></div>
+
+<div class="wrap tool"><div class="box">
+ <div class="res" style="margin-top:0">
+  <small id="fk">أقرب مناسبة</small>
+  <h3 id="fn">—</h3>
+  <div class="cdn"><div><b id="fD">—</b><span>يوم</span></div><div><b id="fH">—</b><span>ساعة</span></div><div><b id="fM">—</b><span>دقيقة</span></div><div><b id="fS">—</b><span>ثانية</span></div></div>
+  <div class="sub" id="fd"></div>
+ </div>
+ <div id="fl"></div>
+</div></div>
+
+<section><div class="wrap">
+ <h2>عن المناسبات</h2>
+ <div class="row"><div><b>يوم التأسيس · ٢٢ فبراير</b><span>ذكرى تأسيس الدولة السعودية الأولى على يد الإمام محمد بن سعود سنة ١٧٢٧م.</span></div></div>
+ <div class="row"><div><b>يوم العلم · ١١ مارس</b><span>يوم للاحتفاء بالعلم السعودي ورمزيته، واعتُمد سنة ٢٠٢٣م.</span></div></div>
+ <div class="row"><div><b>اليوم الوطني · ٢٣ سبتمبر</b><span>ذكرى توحيد المملكة على يد الملك عبدالعزيز سنة ١٩٣٢م.</span></div></div>
+</div></section>
+<section><div class="wrap">
+ <h2>أسئلة شائعة</h2>
+ <details><summary>متى يوم التأسيس ٢٠٢٧؟</summary><p>يوم الاثنين ٢٢ فبراير ٢٠٢٧م، ويوافق تقريبًا ١٥ رمضان ١٤٤٨هـ، وفيه تمر ٣٠٠ سنة على تأسيس الدولة السعودية الأولى.</p></details>
+ <details><summary>متى إجازة يوم التأسيس للمدارس؟</summary><p>حسب التقويم الدراسي، من الجمعة ١٩ فبراير إلى الاثنين ٢٢ فبراير ٢٠٢٧م.</p></details>
+ <details><summary>وش الفرق بين يوم التأسيس واليوم الوطني؟</summary><p>يوم التأسيس يحتفي ببداية الدولة السعودية الأولى سنة ١٧٢٧م، واليوم الوطني يحتفي بتوحيد المملكة العربية السعودية سنة ١٩٣٢م.</p></details>
+ <details><summary>كم رقم اليوم الوطني الجاي؟</summary><p>اليوم الوطني في ٢٣ سبتمبر ٢٠٢٧م هو اليوم الوطني ٩٧ حسب الترقيم المتداول رسميًا.</p></details>
+</div></section>
+<div class="wrap"><div class="more"><div><b>كم باقي على الإجازة</b><span>عداد إجازات المدارس ١٤٤٨</span></div><a href="holidays.html">افتح العداد</a></div></div>
+
+<script>
+{
+
+const $=i=>document.getElementById(i);
+const ar=n=>String(n).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x]);
+const arN=n=>ar(Math.round(n).toLocaleString('en-US'));
+const GM=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const DAY=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+let HF=null;try{HF=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}catch(e){}
+const hij=dt=>HF?HF.format(dt):'';
+const gS=dt=>DAY[dt.getUTCDay()]+' '+ar(dt.getUTCDate())+' '+GM[dt.getUTCMonth()]+' '+ar(dt.getUTCFullYear());
+const gShort=dt=>DAY[dt.getUTCDay()]+' '+ar(dt.getUTCDate())+' '+GM[dt.getUTCMonth()];
+const ksa=()=>new Date(Date.now()+3*3600e3);
+const todayU=()=>{const k=ksa();return Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate(),12)};
+const pad=n=>ar(String(n).padStart(2,'0'));
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const dw=n=>ar(n)+(n>=3&&n<=10?' أيام':' يوم');
+const pd=s=>{const a=String(s).split('-');return a.length===3?Date.UTC(+a[0],a[1]-1,+a[2],12):NaN};
+
+const EV=[['يوم التأسيس',2,22,y=>'ذكرى مرور '+ar(y-1727)+' سنة على تأسيس الدولة السعودية الأولى'],['يوم العلم',3,11,y=>'يوم العلم السعودي'],['اليوم الوطني',9,23,y=>'اليوم الوطني السعودي '+ar(y-1930)]];
+function next(e){const k=ksa();let y=k.getUTCFullYear();let t=Date.UTC(y,e[1]-1,e[2],0)-3*3600e3;if(Date.now()>=t+864e5){y++;t=Date.UTC(y,e[1]-1,e[2],0)-3*3600e3}return{t:t,y:y,e:e}}
+let L=[],M=null;
+function build(){L=EV.map(next).sort((a,b)=>a.t-b.t);M=L[0];
+ const now=Date.now(),d=new Date(M.t+12*3600e3+3*3600e3);
+ $('fn').textContent=M.e[0];
+ $('fd').innerHTML=(now>=M.t?'<b>اليوم! كل عام والوطن بخير</b><br>':'')+M.e[3](M.y)+'<br><b>'+gS(d)+'</b> · '+hij(d);
+ $('fl').innerHTML=L.map((x,i)=>{const dd=new Date(x.t+15*3600e3);const n=Math.max(0,Math.ceil((x.t-now)/864e5));
+  return '<div class="row'+(i===0?' on':'')+'"><div><b>'+x.e[0]+'</b><span>'+gS(dd)+'</span><span>'+x.e[3](x.y)+'</span></div><span class="pill'+(i===0?' g':'')+'">'+(now>=x.t?'اليوم':'باقي '+dw(n))+'</span></div>'}).join('');
+}
+function tick(){let s=Math.max(0,Math.floor((M.t-Date.now())/1000));if(Date.now()>=M.t+864e5)build();
+ $('fD').textContent=ar(Math.floor(s/86400));$('fH').textContent=pad(Math.floor(s%86400/3600));$('fM').textContent=pad(Math.floor(s%3600/60));$('fS').textContent=pad(s%60)}
+build();tick();setInterval(tick,1000);
+
+}
+</script>
+</div>
+</body></html>

@@ -1,0 +1,121 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>كم باقي على الإجازة</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script src="app.js"></script></head><body><header class="ab"><a class="back" href="index.html" aria-label="رجوع">›</a><b>كم باقي على الإجازة</b><a href="notif.html" aria-label="التنبيهات" style="font-size:18px">🔔</a><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header><div class="tqw">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dc9f"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs></svg>
+<div class="hero"><div class="wrap in">
+ <svg class="hourglass" viewBox="0 0 64 64"><path d="M10 54h44M14 54V30M50 54V30M8 30l24-18 24 18" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 54V40h12v14" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="12" r="6" fill="url(#gg)"/></svg>
+ <span class="badge">التقويم الدراسي ١٤٤٨</span>
+ <h1>كم باقي على <span class="gold">الإجازة</span></h1>
+ <p>عداد مباشر لإجازات المدارس في السعودية، وكم يوم دراسة باقي</p>
+</div></div>
+
+<div class="wrap tool"><div class="box">
+ <div class="res" id="hx" style="margin-top:0">
+  <small id="hk">الإجازة الجاية</small>
+  <h3 id="hn">—</h3>
+  <div class="cdn"><div><b id="cD">—</b><span>يوم</span></div><div><b id="cH">—</b><span>ساعة</span></div><div><b id="cM">—</b><span>دقيقة</span></div><div><b id="cS">—</b><span>ثانية</span></div></div>
+  <div class="sub" id="hd"></div>
+ </div>
+ <div class="pt">
+  <div class="on"><small>دراسة باقية</small><b id="sd">—</b><span>يوم على الصيفية</span></div>
+  <div><small>الويكند</small><b id="wk">—</b><span id="wks">باقي</span></div>
+  <div><small>الإجازة الصيفية</small><b id="sm">—</b><span>يوم باقي</span></div>
+ </div>
+</div></div>
+
+<section><div class="wrap">
+ <h2>جدول إجازات ١٤٤٨</h2>
+ <p class="muted">حسب التقويم الدراسي المعتمد من وزارة التعليم للعام ١٤٤٨-١٤٤٩هـ.</p>
+ <div id="hl"></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>الإجازات الإضافية</h2>
+ <p class="muted">يوم واحد تحدده إدارة التعليم في كل منطقة، وهذي مواعيد الرياض والقصيم. بعض المناطق تختلف.</p>
+ <div id="xl"></div>
+</div></section>
+<section><div class="wrap">
+ <h2>أسئلة شائعة</h2>
+ <details><summary>متى إجازة منتصف العام ١٤٤٨؟</summary><p>تبدأ يوم الجمعة ٣٠ رجب ١٤٤٨هـ الموافق ٨ يناير ٢٠٢٧م، والعودة يوم الأحد ٩ شعبان الموافق ١٧ يناير. وفي الرياض والقصيم تبدأ فعليًا الخميس ٧ يناير لأنه إجازة إضافية.</p></details>
+ <details><summary>متى تبدأ الإجازة الصيفية؟</summary><p>آخر يوم دراسة هو الخميس ٢٤ يونيو ٢٠٢٧م الموافق ١٩ محرم ١٤٤٩هـ، والعودة للعام الجديد يوم الأحد ٢٢ أغسطس ٢٠٢٧م.</p></details>
+ <details><summary>كم مدة إجازة عيد الفطر؟</summary><p>من الجمعة ٢٦ فبراير إلى السبت ١٣ مارس ٢٠٢٧م، يعني ١٦ يوم تقريبًا.</p></details>
+ <details><summary>كيف تنحسب أيام الدراسة الباقية؟</summary><p>نعد أيام الأحد إلى الخميس من بكرة لين آخر يوم دراسة، ونطرح منها أيام الإجازات الرسمية والإضافية.</p></details>
+ <details><summary>هل المواعيد نهائية؟</summary><p>هذي مواعيد التقويم المعتمد، وإذا أعلنت الوزارة أو إدارة التعليم في منطقتك أي تغيير فاعتمد إعلانهم.</p></details>
+</div></section>
+<div class="wrap"><div class="more"><div><b>كم باقي على رمضان والراتب</b><span>عدادات رمضان والعيد والرواتب</span></div><a href="converter.html#ramadan">افتح العداد</a></div></div>
+
+<script>
+{
+
+const $=i=>document.getElementById(i);
+const ar=n=>String(n).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x]);
+const arN=n=>ar(Math.round(n).toLocaleString('en-US'));
+const GM=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const DAY=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+let HF=null;try{HF=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}catch(e){}
+const hij=dt=>HF?HF.format(dt):'';
+const gS=dt=>DAY[dt.getUTCDay()]+' '+ar(dt.getUTCDate())+' '+GM[dt.getUTCMonth()]+' '+ar(dt.getUTCFullYear());
+const gShort=dt=>DAY[dt.getUTCDay()]+' '+ar(dt.getUTCDate())+' '+GM[dt.getUTCMonth()];
+const ksa=()=>new Date(Date.now()+3*3600e3);
+const todayU=()=>{const k=ksa();return Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate(),12)};
+const pad=n=>ar(String(n).padStart(2,'0'));
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const dw=n=>ar(n)+(n>=3&&n<=10?' أيام':' يوم');
+const pd=s=>{const a=String(s).split('-');return a.length===3?Date.UTC(+a[0],a[1]-1,+a[2],12):NaN};
+
+const HL=[
+ ['إجازة الخريف','2026-11-20','2026-11-28'],
+ ['إجازة منتصف العام','2027-01-08','2027-01-16'],
+ ['إجازة يوم التأسيس','2027-02-19','2027-02-22'],
+ ['إجازة عيد الفطر','2027-02-26','2027-03-13'],
+ ['إجازة عيد الأضحى','2027-05-07','2027-05-22'],
+ ['الإجازة الصيفية','2027-06-25','2027-08-21']
+];
+const XL=['2026-10-25','2026-11-29','2027-01-07','2027-04-11'];
+const LAST='2027-06-24';
+const st=s=>pd(s)-15*3600e3; // KSA midnight
+const en=s=>pd(s)+9*3600e3;  // end of day KSA
+function dayIn(t){return HL.some(h=>t>=pd(h[1])&&t<=pd(h[2]))||XL.some(x=>pd(x)===t)}
+function study(){let n=0;const L=pd(LAST);for(let t=todayU()+864e5;t<=L;t+=864e5){const w=new Date(t).getUTCDay();if(w<5&&!dayIn(t))n++}return n}
+let target=0;
+function pick(){
+ const now=Date.now();
+ const cur=HL.find(h=>now>=st(h[1])&&now<en(h[2]));
+ if(cur){$('hk').textContent='أنت الحين في إجازة';$('hn').textContent=cur[0];target=en(cur[2]);
+  $('hd').innerHTML='هذا العداد للعودة للدراسة: <b>'+gS(new Date(pd(cur[2])+864e5))+'</b>';return}
+ const nx=HL.find(h=>st(h[1])>now);
+ if(!nx){$('hn').textContent='انتهت إجازات السنة';return}
+ $('hk').textContent='الإجازة الجاية';$('hn').textContent=nx[0];target=st(nx[1]);
+ const len=Math.round((pd(nx[2])-pd(nx[1]))/864e5)+1;
+ $('hd').innerHTML='تبدأ <b>'+gS(new Date(pd(nx[1])))+'</b><br>'+hij(new Date(pd(nx[1])))+(nx[2]==='2027-08-21'?'':' · مدتها '+dw(len));
+}
+function tick(){
+ if(!target)return;let s=Math.max(0,Math.floor((target-Date.now())/1000));
+ if(s===0){pick();}
+ $('cD').textContent=ar(Math.floor(s/86400));$('cH').textContent=pad(Math.floor(s%86400/3600));$('cM').textContent=pad(Math.floor(s%3600/60));$('cS').textContent=pad(s%60);
+}
+function list(){
+ const now=Date.now();
+ $('hl').innerHTML=HL.map(h=>{
+  const a=new Date(pd(h[1])),b=new Date(pd(h[2])),len=Math.round((b-a)/864e5)+1;
+  let cls='',pill;
+  if(now>=en(h[2])){cls='past';pill='<span class="pill">انتهت</span>'}
+  else if(now>=st(h[1])){cls='on';pill='<span class="pill g">الحين</span>'}
+  else{const d=Math.ceil((st(h[1])-now)/864e5);pill='<span class="pill'+(h===HL.find(x=>st(x[1])>now)?' g':'')+'">باقي '+ar(d)+' يوم</span>'}
+  const range=h[2]==='2027-08-21'?'من '+gShort(a)+'، والعودة الأحد ٢٢ أغسطس':'من '+gShort(a)+' إلى '+gShort(b)+' · '+dw(len);
+  return '<div class="row '+cls+'"><div><b>'+h[0]+'</b><span>'+range+'</span><span>'+hij(a)+'</span></div>'+pill+'</div>'}).join('');
+ $('xl').innerHTML=XL.map(x=>{const a=new Date(pd(x)),past=now>=en(x);const d=Math.ceil((st(x)-now)/864e5);
+  return '<div class="row'+(past?' past':'')+'"><div><b>'+gS(a)+'</b><span>'+hij(a)+'</span></div><span class="pill">'+(past?'انتهت':'باقي '+dw(d))+'</span></div>'}).join('');
+}
+function side(){
+ $('sd').textContent=ar(study());
+ const k=ksa(),w=k.getUTCDay();
+ if(w===5||w===6){$('wk').textContent='الحين';$('wks').textContent='ويكند، استانس'}
+ else{$('wk').textContent=ar(5-w);$('wks').textContent=(5-w===1?'يوم ويبدأ':'أيام ويبدأ')}
+ $('sm').textContent=ar(Math.max(0,Math.ceil((st('2027-06-25')-Date.now())/864e5)));
+}
+pick();list();side();tick();setInterval(tick,1000);
+
+}
+</script>
+</div>
+</body></html>

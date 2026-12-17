@@ -1,0 +1,238 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>حاسبة العمر</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script src="app.js"></script></head><body><header class="ab"><a class="back" href="index.html" aria-label="رجوع">›</a><b>حاسبة العمر</b><a href="notif.html" aria-label="التنبيهات" style="font-size:18px">🔔</a><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header><style>
+.tqw{direction:rtl;text-align:right;overflow-x:hidden;max-width:100%}
+.tqw{--green:#0f3b2e;--green2:#165442;--deep:#0a2a21;--gold:#c9a24a;--gold2:#f1dc9f;--ivory:#faf8f2;--card:#fff;--ink:#1d2621;--mute:#6b746f;--line:#e8e3d6}
+.tqw *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+.tqw{font-family:Tajawal,system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.8;overflow-x:hidden}
+.tqw a{color:inherit;text-decoration:none}
+.tqw .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.tqw .gold{background:linear-gradient(100deg,#a9822e,#f1dc9f 45%,#c9a24a 65%,#a9822e);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:reduce){.tqw *,.tqw *::before,.tqw *::after{animation:none!important;transition:none!important}
+}
+.tqw .hero{position:relative;background:radial-gradient(ellipse at 50% 0%,#1d6650 0%,var(--green) 45%,var(--deep) 100%);color:#fff;padding:42px 0 120px;overflow:hidden;text-align:center}
+.tqw .hero::before{content:"";position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 4l10 26 26 10-26 10-10 26-10-26L4 40l26-10z' fill='none' stroke='%23f1dc9f' stroke-width='1'/%3E%3C/svg%3E");background-size:80px}
+.tqw .hero .in{position:relative}
+.tqw .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--gold2);border:1px solid rgba(241,220,159,.4);border-radius:99px;padding:4px 14px;margin-bottom:14px}
+.tqw .hero h1{font-size:clamp(30px,6.4vw,46px);font-weight:800;line-height:1.25;margin-bottom:8px}
+.tqw .hero p{color:#cfe0d8;font-size:16px}
+.tqw .hourglass{width:64px;height:64px;margin:0 auto 10px;display:block;filter:drop-shadow(0 0 18px rgba(241,220,159,.35))}
+.tqw .tool{position:relative;margin-top:-84px;z-index:2}
+.tqw .box{background:var(--card);border-radius:28px;box-shadow:0 30px 60px -30px rgba(10,42,33,.45);border:1px solid var(--line);padding:26px}
+.tqw .tabs{display:grid;grid-template-columns:1fr 1fr;background:#f1eee4;border-radius:16px;padding:5px;margin-bottom:22px}
+.tqw .tabs button{border:0;background:transparent;font:inherit;font-weight:700;font-size:15px;padding:12px 8px;border-radius:12px;cursor:pointer;color:var(--mute)}
+.tqw .tabs button.on{background:var(--green);color:#fff;box-shadow:0 6px 16px -8px rgba(15,59,46,.8)}
+.tqw .lbl{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--green)}
+.tqw .fields{display:grid;grid-template-columns:.8fr 1.4fr 1fr;gap:10px}
+.tqw select,.tqw input{width:100%;font:inherit;font-size:17px;padding:14px 12px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);appearance:none;-webkit-appearance:none}
+.tqw select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23165442' stroke-width='1.8' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center;padding-left:30px}
+.tqw select:focus,.tqw input:focus{outline:0;border-color:var(--gold)}
+.tqw .go{width:100%;margin-top:16px;border:0;font:inherit;font-weight:800;font-size:17px;padding:16px;border-radius:16px;cursor:pointer;color:#2b1f05;background:linear-gradient(120deg,#c9a24a,#f1dc9f 50%,#c9a24a);background-size:200% 100%;transition:.3s;box-shadow:0 12px 26px -12px rgba(201,162,74,.8)}
+.tqw .go:hover{background-position:100% 0}
+.tqw .err{background:#fff3f0;color:#9a2b16;border:1px solid #f3c8bd;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px;display:none}
+.tqw .err.show{display:block}
+.tqw .res{margin-top:20px;border-radius:24px;padding:24px 18px;background:linear-gradient(160deg,var(--green),var(--deep));color:#fff;text-align:center;position:relative;overflow:hidden}
+.tqw .res::before{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 80 80'%3E%3Cpath d='M40 4l10 26 26 10-26 10-10 26-10-26L4 40l26-10z' fill='none' stroke='%23f1dc9f' stroke-width='1.2'/%3E%3C/svg%3E");background-size:60px}
+.tqw .res>*{position:relative}
+.tqw .res small{color:var(--gold2);font-size:13px}
+.tqw .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 6px}
+.tqw .trio div{background:rgba(255,255,255,.07);border:1px solid rgba(241,220,159,.3);border-radius:18px;padding:12px 4px}
+.tqw .trio b{display:block;font-family:Amiri,serif;font-size:clamp(34px,8vw,48px);line-height:1.1}
+.tqw .trio span{font-size:13px;color:#cfe0d8}
+.tqw .res .sub{color:#cfe0d8;font-size:14.5px;margin-top:8px}
+.tqw .res .sub b{color:var(--gold2)}
+.tqw .res.pop{animation:pop .4s ease}
+@keyframes pop{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tqw .sample{font-size:12px;color:var(--mute);text-align:center;margin-top:10px}
+.tqw section{padding:46px 0 6px}
+.tqw h2{font-size:26px;font-weight:800;color:var(--green);margin-bottom:6px}
+.tqw .muted{color:var(--mute);font-size:15px}
+.tqw .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.tqw .st{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 10px;text-align:center}
+.tqw .st .ic{width:46px;height:46px;margin:0 auto 8px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(160deg,var(--green2),var(--deep))}
+.tqw .st .ic svg{width:24px;height:24px}
+.tqw .st .n{font-family:Amiri,serif;font-size:clamp(22px,5vw,32px);line-height:1.25;color:var(--green);word-break:break-word}
+.tqw .st .t{font-size:13.5px;font-weight:700;color:var(--mute)}
+.tqw .bd{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.tqw .bc{border-radius:24px;padding:22px 18px;text-align:center;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.tqw .bc.dark{background:linear-gradient(160deg,var(--green),var(--deep));color:#fff;border:0}
+.tqw .bc small{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.3px}
+.tqw .bc.dark small{color:var(--gold2)}
+.tqw .bc .n{font-family:Amiri,serif;font-size:clamp(40px,9vw,56px);line-height:1.1;margin:4px 0}
+.tqw .bc .n i{font-style:normal;font-family:Tajawal;font-size:15px;font-weight:700}
+.tqw .bc .d{font-size:13.5px;color:var(--mute)}
+.tqw .bc.dark .d{color:#cfe0d8}
+.tqw .born{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px;display:flex;align-items:center;gap:14px}
+.tqw .born .ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(160deg,var(--green2),var(--deep))}
+.tqw .born .ic svg{width:28px;height:28px}
+.tqw .born b{display:block;font-size:17px}
+.tqw .born span{font-size:14px;color:var(--mute)}
+.tqw details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-top:10px}
+.tqw summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.tqw summary::-webkit-details-marker{display:none}
+.tqw summary::after{content:"+";color:var(--gold);font-size:22px;font-weight:400}
+.tqw details[open] summary::after{content:"−"}
+.tqw details p{color:var(--mute);margin-top:8px;font-size:15px}
+.tqw .more{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:40px 0 50px;padding:20px 22px;border-radius:22px;background:linear-gradient(160deg,var(--green),var(--deep));color:#fff}
+.tqw .more b{font-size:17px}
+.tqw .more span{display:block;color:#cfe0d8;font-size:13.5px}
+.tqw .more a{flex:none;background:linear-gradient(120deg,#c9a24a,#f1dc9f 50%,#c9a24a);color:#2b1f05;font-weight:800;padding:10px 18px;border-radius:12px}
+@media(max-width:640px){.tqw .box{padding:18px}
+.tqw .fields{gap:8px}
+.tqw select,.tqw input{font-size:16px;padding:13px 8px;padding-left:26px}
+.tqw input{padding-left:8px}
+.tqw .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tqw .bd{grid-template-columns:1fr}
+
+}
+
+</style>
+<div class="tqw">
+
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dc9f"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs></svg>
+
+<div class="hero"><div class="wrap in">
+ <svg class="hourglass" viewBox="0 0 64 64"><path d="M16 6h32M16 58h32" stroke="url(#gg)" stroke-width="3.5" stroke-linecap="round"/><path d="M20 8c0 12 9 17 12 24-3 7-12 12-12 24h24c0-12-9-17-12-24 3-7 12-12 12-24z" fill="none" stroke="url(#gg)" stroke-width="2.6" stroke-linejoin="round"/><path d="M25 16h14c-1 5-5 8-7 12-2-4-6-7-7-12zM24 52c1-6 5-9 8-12 3 3 7 6 8 12z" fill="url(#gg)" opacity=".85"/></svg>
+ <span class="badge">بالهجري والميلادي</span>
+ <h1>حاسبة <span class="gold">العمر</span></h1>
+ <p>اكتب تاريخ ميلادك، ونقول لك عمرك بالضبط، وأشياء ما كنت تعرفها عن عمرك</p>
+</div></div>
+
+<div class="wrap tool">
+ <div class="box">
+  <div class="tabs"><button id="aG" class="on" type="button">ميلادي</button><button id="aH" type="button">هجري</button></div>
+  <div class="lbl" id="albl">تاريخ ميلادك بالميلادي</div>
+  <div class="fields">
+   <select id="ad" aria-label="اليوم"></select>
+   <select id="am" aria-label="الشهر"></select>
+   <input id="ay" type="number" inputmode="numeric" aria-label="السنة">
+  </div>
+  <button class="go" id="ago" type="button">احسب عمري</button>
+  <div class="err" id="aerr"></div>
+  <div class="res" id="ares">
+   <small>عمرك بالميلادي</small>
+   <div class="trio"><div><b id="rY">—</b><span>سنة</span></div><div><b id="rM">—</b><span>شهر</span></div><div><b id="rD">—</b><span>يوم</span></div></div>
+   <div class="sub" id="rH"></div>
+  </div>
+  <p class="sample" id="asample">مثال لتاريخ ميلاد، غيّره لتاريخك واضغط احسب عمري.</p>
+ </div>
+</div>
+
+<section><div class="wrap">
+ <h2>عمرك بالأرقام</h2>
+ <p class="muted">كم عشت من وقت ولادتك لين اليوم.</p>
+ <div class="stats">
+  <div class="st"><div class="ic"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="none" stroke="url(#gg)" stroke-width="2.4"/><path d="M16 10v6l4 3" fill="none" stroke="url(#gg)" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="n" id="sDays">—</div><div class="t">يوم</div></div>
+  <div class="st"><div class="ic"><svg viewBox="0 0 32 32"><rect x="6" y="8" width="20" height="18" rx="3" fill="none" stroke="url(#gg)" stroke-width="2.4"/><path d="M6 13h20M11 5v5M21 5v5" stroke="url(#gg)" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="n" id="sWeeks">—</div><div class="t">أسبوع</div></div>
+  <div class="st"><div class="ic"><svg viewBox="0 0 32 32"><path d="M10 5h12M10 27h12M12 6c0 6 4 8 4 10s-4 4-4 10M20 6c0 6-4 8-4 10s4 4 4 10" fill="none" stroke="url(#gg)" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="n" id="sHours">—</div><div class="t">ساعة</div></div>
+  <div class="st"><div class="ic"><svg viewBox="0 0 32 32"><path d="M23 21A9 9 0 0 1 12 8a9 9 0 1 0 11 13z" fill="url(#gg)"/></svg></div><div class="n" id="sRam">—</div><div class="t">رمضان مرّ عليك</div></div>
+  <div class="st"><div class="ic"><svg viewBox="0 0 32 32"><path d="M8 27V15l8-7 8 7v12M13 27v-6h6v6M16 4v4" fill="none" stroke="url(#gg)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="n" id="sFri">—</div><div class="t">جمعة عشتها</div></div>
+  <div class="st"><div class="ic"><svg viewBox="0 0 32 32"><path d="M16 5l3 7.5 8 .7-6 5.3 1.8 7.8L16 22l-6.8 4.3L11 18.5l-6-5.3 8-.7z" fill="none" stroke="url(#gg)" stroke-width="2.2" stroke-linejoin="round"/></svg></div><div class="n" id="sMon">—</div><div class="t">شهر هجري</div></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>عيد ميلادك الجاي</h2>
+ <div class="bd">
+  <div class="bc dark"><small>بالميلادي</small><div class="n" id="nG">—</div><div class="d" id="nGd"></div></div>
+  <div class="bc"><small>بالهجري</small><div class="n" id="nH" style="color:var(--green)">—</div><div class="d" id="nHd"></div></div>
+ </div>
+ <div class="born"><div class="ic"><svg viewBox="0 0 32 32"><path d="M9 14h14v12H9zM7 10h18v4H7zM16 10v16M16 10c-2-4-7-4-6-1s6 1 6 1c2-4 7-4 6-1s-6 1-6 1" fill="none" stroke="url(#gg)" stroke-width="2.2" stroke-linejoin="round"/></svg></div><div><b id="bDay">—</b><span id="bH">—</span></div></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>أسئلة شائعة</h2>
+ <details><summary>ليش عمري بالهجري أكبر من الميلادي؟</summary><p>السنة الهجرية تقريبًا ٣٥٤ يوم، يعني أقصر من الميلادية بحوالي ١١ يوم. ومع مرور السنين تتجمع هالفروقات، فيصير عمرك بالهجري أكبر بسنة كل ٣٣ سنة تقريبًا.</p></details>
+ <details><summary>كيف تنحسب الرمضانات اللي مرت علي؟</summary><p>نحسب عدد المرات اللي دخل فيها شهر رمضان من يوم ولادتك لين اليوم، حسب تقويم أم القرى.</p></details>
+ <details><summary>إذا مولود في ٢٩ فبراير؟</summary><p>في السنوات اللي ما فيها ٢٩ فبراير، نحسب عيد ميلادك يوم ١ مارس.</p></details>
+</div></section>
+
+<div class="wrap"><div class="more"><div><b>تحويل التاريخ هجري ميلادي</b><span>وكم باقي على الراتب ورمضان</span></div><a href="converter.html">افتح المحوّل</a></div></div>
+
+<script>
+{
+const HM=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+const GM=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const DAY=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const $=i=>document.getElementById(i);
+let F=null;try{F=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'})}catch(e){}
+const U=(y,m,d)=>new Date(Date.UTC(y,m-1,d,12));
+const ar=n=>String(n).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x]);
+const arN=n=>ar(Math.round(n).toLocaleString('en-US'));
+const cmp=(a,b)=>(a.y-b.y)||(a.m-b.m)||(a.d-b.d);
+function toH(dt){const o={};F.formatToParts(dt).forEach(x=>{if(x.type==='day')o.d=+x.value;if(x.type==='month')o.m=+x.value;if(x.type==='year')o.y=parseInt(x.value,10)});return o}
+function fromH(y,m,d){let t=new Date(Date.UTC(622,6,16,12)+((y-1)*354.36707+(m-1)*29.530588+(d-1))*864e5);
+ for(let i=0;i<80;i++){const h=toH(t),c=cmp(h,{y,m,d});if(c===0)return t;let s=Math.round((y-h.y)*354.367+(m-h.m)*29.53+(d-h.d));if(s===0)s=c<0?1:-1;t=new Date(t.getTime()+s*864e5)}return null}
+const days=(a,b)=>Math.round((b-a)/864e5);
+const now=new Date(),tg=U(now.getFullYear(),now.getMonth()+1,now.getDate());
+let mode='g';
+
+function fill(){
+ const d=$('ad'),m=$('am');
+ d.innerHTML=Array.from({length:mode==='g'?31:30},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join('');
+ m.innerHTML=(mode==='g'?GM:HM).map((n,i)=>'<option value="'+(i+1)+'">'+(i+1)+' - '+n+'</option>').join('');
+ $('albl').textContent=mode==='g'?'تاريخ ميلادك بالميلادي':'تاريخ ميلادك بالهجري';
+ $('aerr').classList.remove('show');
+}
+function setDate(g){
+ if(mode==='g'){$('ad').value=g.getUTCDate();$('am').value=g.getUTCMonth()+1;$('ay').value=g.getUTCFullYear()}
+ else{const h=toH(g);$('ad').value=h.d;$('am').value=h.m;$('ay').value=h.y}
+}
+function err(t){$('aerr').textContent=t;$('aerr').classList.add('show')}
+
+function calc(b){
+ // Gregorian Y/M/D
+ let y=tg.getUTCFullYear()-b.getUTCFullYear(),m=tg.getUTCMonth()-b.getUTCMonth(),d=tg.getUTCDate()-b.getUTCDate();
+ if(d<0){m--;d+=new Date(Date.UTC(tg.getUTCFullYear(),tg.getUTCMonth(),0)).getUTCDate()}
+ if(m<0){y--;m+=12}
+ $('rY').textContent=ar(y);$('rM').textContent=ar(m);$('rD').textContent=ar(d);
+ const bh=toH(b),th=toH(tg);
+ let hy=th.y-bh.y;if(th.m<bh.m||(th.m===bh.m&&th.d<bh.d))hy--;
+ let hm=(th.y-bh.y)*12+(th.m-bh.m);if(th.d<bh.d)hm--;
+ $('rH').innerHTML='وعمرك بالهجري <b>'+ar(hy)+' سنة</b>';
+ const D=days(b,tg);
+ $('sDays').textContent=arN(D);$('sWeeks').textContent=arN(Math.floor(D/7));$('sHours').textContent=arN(D*24);$('sMon').textContent=arN(hm);
+ let fr=Math.floor(D/7),rem=D%7,wd=b.getUTCDay();for(let i=1;i<=rem;i++)if((wd+i)%7===5)fr++;
+ $('sFri').textContent=arN(fr);
+ let r=0;for(let yy=bh.y;yy<=th.y;yy++){const g=fromH(yy,9,1),e=fromH(yy,10,1);if(g&&e&&e>b&&g<=tg)r++}
+ $('sRam').textContent=arN(r);
+ // next Gregorian birthday
+ const bm=b.getUTCMonth()+1,bd=b.getUTCDate();
+ const occ=yy=>{let x=U(yy,bm,bd);if(x.getUTCMonth()+1!==bm)x=U(yy,3,1);return x};
+ let ng=occ(tg.getUTCFullYear());if(ng<tg)ng=occ(tg.getUTCFullYear()+1);
+ const kg=days(tg,ng);
+ $('nG').innerHTML=kg===0?'اليوم 🎉':ar(kg)+' <i>يوم</i>';
+ $('nGd').textContent=DAY[ng.getUTCDay()]+' '+ar(ng.getUTCDate())+' '+GM[ng.getUTCMonth()]+' '+ar(ng.getUTCFullYear())+' · تكمل '+ar(ng.getUTCFullYear()-b.getUTCFullYear())+' سنة';
+ // next Hijri birthday
+ const hOcc=yy=>fromH(yy,bh.m,bh.d)||fromH(yy,bh.m,29);
+ let nyy=th.y;let nh=hOcc(nyy);if(nh<tg){nyy++;nh=hOcc(nyy)}
+ const kh=days(tg,nh);
+ $('nH').innerHTML=kh===0?'اليوم 🎉':ar(kh)+' <i>يوم</i>';
+ $('nHd').textContent=DAY[nh.getUTCDay()]+' '+ar(bh.d)+' '+HM[bh.m-1]+' '+ar(nyy)+' هـ · تكمل '+ar(nyy-bh.y)+' سنة';
+ $('bDay').textContent='انولدت يوم '+DAY[b.getUTCDay()];
+ $('bH').textContent=ar(b.getUTCDate())+' '+GM[b.getUTCMonth()]+' '+ar(b.getUTCFullYear())+' م · '+ar(bh.d)+' '+HM[bh.m-1]+' '+ar(bh.y)+' هـ';
+ const res=$('ares');res.classList.remove('pop');void res.offsetWidth;res.classList.add('pop');
+}
+
+function go(){
+ const d=+$('ad').value,m=+$('am').value,y=+$('ay').value;$('aerr').classList.remove('show');$('asample').style.display='none';
+ let b;
+ if(mode==='g'){if(!(y>=1937&&y<=tg.getUTCFullYear()))return err('اكتب سنة ميلادية بين ١٩٣٧ و'+ar(tg.getUTCFullYear())+'.');
+  b=U(y,m,d);if(b.getUTCMonth()+1!==m)return err('هذا التاريخ غير موجود، الشهر ما فيه '+ar(d)+' يوم.');}
+ else{if(!(y>=1356&&y<=toH(tg).y))return err('اكتب سنة هجرية بين ١٣٥٦ و'+ar(toH(tg).y)+'.');
+  b=fromH(y,m,d);if(!b)return err('شهر '+HM[m-1]+' '+ar(y)+' هـ ما فيه '+ar(d)+' يوم.');}
+ if(b>tg)return err('تاريخ الميلاد لازم يكون قبل اليوم.');
+ calc(b);
+}
+
+if(!F){$('rH').textContent='متصفحك لا يدعم التقويم الهجري، جرّب متصفح ثاني.'}
+else{
+ $('aG').onclick=function(){if(mode==='g')return;const cur=mode;mode='g';this.classList.add('on');$('aH').classList.remove('on');fill();setDate(U(2000,6,15))};
+ $('aH').onclick=function(){if(mode==='h')return;mode='h';this.classList.add('on');$('aG').classList.remove('on');fill();setDate(U(2000,6,15))};
+ $('ago').onclick=go;
+ fill();setDate(U(2000,6,15));calc(U(2000,6,15));
+}
+}
+</script>
+
+</div>
+</body></html>

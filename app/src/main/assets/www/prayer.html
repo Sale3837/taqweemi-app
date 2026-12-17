@@ -1,0 +1,104 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>مواقيت الصلاة</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"><script src="app.js"></script></head><body><header class="ab"><a class="back" href="index.html" aria-label="رجوع">›</a><b>مواقيت الصلاة</b><a href="notif.html" aria-label="التنبيهات" style="font-size:18px">🔔</a><button class="mode" type="button" aria-label="الوضع الداكن">☾</button></header><div class="tqw">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1dc9f"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs></svg>
+<div class="hero"><div class="wrap in">
+ <svg class="hourglass" viewBox="0 0 64 64"><path d="M32 6c-4 6-14 10-14 22v4h28v-4C46 16 36 12 32 6z" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 32h36v22H14zM26 54V42a6 6 0 0 1 12 0v12M8 54h48M32 2v4" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <span class="badge">حسب تقويم أم القرى</span>
+ <h1>مواقيت <span class="gold">الصلاة</span></h1>
+ <p>مواقيت الصلاة اليوم في مدينتك، وكم باقي على الأذان الجاي</p>
+</div></div>
+
+<div class="wrap tool"><div class="box">
+ <div class="lbl">المدينة</div>
+ <select id="pc"></select>
+ <button class="loc" id="pl" type="button">حدّد موقعي تلقائيًا</button>
+ <div class="err" id="perr"></div>
+ <div class="res" id="pres">
+  <small id="pnx">الصلاة الجاية</small>
+  <h3 id="pnn">—</h3>
+  <div class="cdn" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b id="qH">—</b><span>ساعة</span></div><div><b id="qM">—</b><span>دقيقة</span></div><div><b id="qS">—</b><span>ثانية</span></div></div>
+  <div class="sub" id="pdt"></div>
+ </div>
+ <div class="pt" id="ptt"></div>
+ <p class="sample">المواقيت محسوبة فلكيًا على طريقة أم القرى، وممكن تختلف دقيقة أو دقيقتين عن تقويم مسجدك.</p>
+</div></div>
+<section><div class="wrap">
+ <h2>أسئلة شائعة</h2>
+ <details><summary>على أي طريقة تنحسب المواقيت؟</summary><p>على طريقة تقويم أم القرى المعتمدة في السعودية: الفجر لما تكون الشمس ١٨.٥ درجة تحت الأفق، والعشاء بعد المغرب بساعة ونص، وفي رمضان بعد المغرب بساعتين.</p></details>
+ <details><summary>ليش يختلف الوقت عن المسجد؟</summary><p>بعض المساجد تعتمد تقويم مطبوع أو تضيف دقائق احتياط، فممكن يكون فيه فرق بسيط.</p></details>
+ <details><summary>كيف أحدد موقعي؟</summary><p>اضغط حدّد موقعي، وإذا وافقت في جوالك نحسب المواقيت على موقعك بالضبط. موقعك ما ينحفظ عندنا ولا ينرسل لأي جهة.</p></details>
+ <details><summary>هل المواقيت تتحدث كل يوم؟</summary><p>نعم، الصفحة تحسب مواقيت اليوم كل ما فتحتها، والعداد يمشي لحاله.</p></details>
+</div></section>
+<div class="wrap"><div class="more"><div><b>أذكار الصباح والمساء</b><span>مع عداد وتذكير يومي في جوالك</span></div><a href="adhkar.html">افتح الأذكار</a></div></div>
+
+<script>
+{
+
+const $=i=>document.getElementById(i);
+const ar=n=>String(n).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x]);
+const arN=n=>ar(Math.round(n).toLocaleString('en-US'));
+const GM=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const DAY=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+let HF=null;try{HF=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}catch(e){}
+const hij=dt=>HF?HF.format(dt):'';
+const gS=dt=>DAY[dt.getUTCDay()]+' '+ar(dt.getUTCDate())+' '+GM[dt.getUTCMonth()]+' '+ar(dt.getUTCFullYear());
+const gShort=dt=>DAY[dt.getUTCDay()]+' '+ar(dt.getUTCDate())+' '+GM[dt.getUTCMonth()];
+const ksa=()=>new Date(Date.now()+3*3600e3);
+const todayU=()=>{const k=ksa();return Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate(),12)};
+const pad=n=>ar(String(n).padStart(2,'0'));
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const dw=n=>ar(n)+(n>=3&&n<=10?' أيام':' يوم');
+const pd=s=>{const a=String(s).split('-');return a.length===3?Date.UTC(+a[0],a[1]-1,+a[2],12):NaN};
+
+const C=[['الرياض',24.7136,46.6753],['جدة',21.4858,39.1925],['مكة المكرمة',21.4225,39.8262],['المدينة المنورة',24.4672,39.6024],['الدمام',26.4207,50.0888],['الخبر',26.2172,50.1971],['الظهران',26.2361,50.0393],['الأحساء',25.3833,49.5864],['القطيف',26.5196,50.0115],['الجبيل',27.0046,49.6460],['الطائف',21.2703,40.4158],['بريدة',26.3260,43.9750],['عنيزة',26.0840,43.9940],['حائل',27.5114,41.7208],['تبوك',28.3835,36.5662],['أبها',18.2164,42.5053],['خميس مشيط',18.3060,42.7290],['جازان',16.8892,42.5511],['نجران',17.4924,44.1277],['الباحة',20.0129,41.4677],['ينبع',24.0895,38.0618],['سكاكا',29.9697,40.2064],['عرعر',30.9753,41.0381],['حفر الباطن',28.4328,45.9708],['الخرج',24.1556,47.3346],['المجمعة',25.9036,45.3456]];
+const N=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
+const rad=x=>x*Math.PI/180,deg=x=>x*180/Math.PI;
+const dsin=x=>Math.sin(rad(x)),dcos=x=>Math.cos(rad(x)),dtan=x=>Math.tan(rad(x));
+const fix=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a};
+function julian(y,m,d){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function times(y,m,d,lat,lng,ram){
+ const jd=julian(y,m,d)-lng/(15*24);
+ const sp=t=>{const D=jd+t-2451545,g=fix(357.529+0.98560028*D,360),q=fix(280.459+0.98564736*D,360),L=fix(q+1.915*dsin(g)+0.020*dsin(2*g),360),e=23.439-0.00000036*D;
+  const RA=fix(deg(Math.atan2(dcos(e)*dsin(L),dcos(L)))/15,24);return{dec:deg(Math.asin(dsin(e)*dsin(L))),eq:q/15-RA}};
+ const mid=t=>fix(12-sp(t).eq,24);
+ const at=(a,t,dir)=>{const dc=sp(t).dec,n=mid(t);const T=deg(Math.acos((-dsin(a)-dsin(dc)*dsin(lat))/(dcos(dc)*dcos(lat))))/15;return n+dir*T};
+ const fj=at(18.5,5/24,-1),sr=at(0.833,6/24,-1),dh=mid(12/24);
+ const dcA=sp(13/24).dec,aa=-deg(Math.atan(1/(1+dtan(Math.abs(lat-dcA)))));
+ const as=at(aa,13/24,1),mg=at(0.833,18/24,1);
+ const adj=3-lng/15;
+ const r=[fj,sr,dh,as,mg].map(x=>x+adj);r.push(r[4]+(ram?2:1.5));
+ return r.map(h=>Date.UTC(y,m-1,d,0,0,0)-3*3600e3+Math.ceil(h*60)*60e3);
+}
+let RF=null;try{RF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{month:'numeric',timeZone:'UTC'})}catch(e){}
+const isRam=t=>RF?RF.format(new Date(t))==='9':false;
+const hm=t=>{const k=new Date(t+3*3600e3);let h=k.getUTCHours(),m=k.getUTCMinutes();const pm=h>=12;h=h%12||12;return ar(h)+':'+pad(m)+' <i style="font-style:normal;font-size:12px">'+(pm?'م':'ص')+'</i>'};
+let LOC=C[0],T=[],NX=0,NXT=0;
+const sel=$('pc');sel.innerHTML=C.map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join('');
+try{const s=localStorage.getItem('tqw_city');if(s){const o=JSON.parse(s);LOC=o;if(o.i!=null)sel.value=o.i}}catch(e){}
+function day(off){const k=new Date(todayU()+off*864e5);return times(k.getUTCFullYear(),k.getUTCMonth()+1,k.getUTCDate(),LOC[1],LOC[2],isRam(todayU()+off*864e5))}
+function render(){
+ T=day(0);const now=Date.now();
+ NX=T.findIndex((t,i)=>i!==1&&t>now);
+ if(NX<0){NXT=day(1)[0];NX=0;$('pnx').textContent='الصلاة الجاية (بكرة)'}else{NXT=T[NX];$('pnx').textContent='الصلاة الجاية'}
+ $('pnn').textContent=N[NX]+' · '+(LOC[0]||'موقعك');
+ $('pnn').innerHTML=N[NX]+' <span style="font-weight:500;font-size:16px;color:#cfe0d8">'+hm(NXT)+'</span>';
+ $('pdt').innerHTML=(LOC[0]||'موقعك')+' · '+gS(new Date(todayU()))+'<br>'+hij(new Date(todayU()));
+ $('ptt').innerHTML=T.map((t,i)=>'<div class="'+(i===NX&&NXT===t?'on':'')+'"><small>'+N[i]+'</small><b>'+hm(t)+'</b></div>').join('');
+}
+function tick(){let s=Math.floor((NXT-Date.now())/1000);if(s<=0){render();s=Math.max(0,Math.floor((NXT-Date.now())/1000))}
+ $('qH').textContent=ar(Math.floor(s/3600));$('qM').textContent=pad(Math.floor(s%3600/60));$('qS').textContent=pad(s%60)}
+sel.onchange=()=>{const i=+sel.value;LOC=C[i].slice();LOC.i=i;try{localStorage.setItem('tqw_city',JSON.stringify({0:LOC[0],1:LOC[1],2:LOC[2],i:i,length:3}))}catch(e){}render();tick()};
+$('pl').onclick=()=>{const er=$('perr');er.classList.remove('show');
+ if(!navigator.geolocation){er.textContent='جهازك ما يدعم تحديد الموقع، اختر مدينتك من القائمة.';er.classList.add('show');return}
+ $('pl').textContent='جاري تحديد موقعك...';
+ navigator.geolocation.getCurrentPosition(p=>{let best=0,bd=1e9;C.forEach((c,i)=>{const d=Math.hypot(c[1]-p.coords.latitude,c[2]-p.coords.longitude);if(d<bd){bd=d;best=i}});
+  LOC=[bd<0.6?C[best][0]:'موقعك الحالي',p.coords.latitude,p.coords.longitude];if(bd<0.6)sel.value=best;$('pl').textContent='تم تحديد موقعك';render();tick()},
+  ()=>{$('pl').textContent='حدّد موقعي تلقائيًا';er.textContent='ما قدرنا نحدد موقعك، اختر مدينتك من القائمة.';er.classList.add('show')},{timeout:10000});
+};
+if(LOC&&LOC[0]==null)LOC=C[0];
+render();tick();setInterval(tick,1000);
+
+}
+</script>
+</div>
+</body></html>
