@@ -98,10 +98,10 @@ function calc(){const T=TDf(),w=new Date(T).getUTCDay();
  if(n>=t2){const t3=thu+7*864e5;t1=PT(t3)[4];t2=PT(t3+864e5)[4]}
  A=t1;B=t2;const fd=new Date(B-15*3600e3);
  $('f1').textContent=hm(t1);$('f3').textContent=hm(t2);$('f2').textContent=hm(PT(Date.UTC(fd.getUTCFullYear(),fd.getUTCMonth(),fd.getUTCDate(),12))[2]);
- const F=new Date(t2-6*3600e3+3*3600e3);$('fX').innerHTML='الجمعة '+ar(F.getUTCDate())+' '+GM[F.getUTCMonth()]+' · '+LOC[0];
+ const F=new Date(t2-6*3600e3+3*3600e3);$('fX').innerHTML='الجمعة '+ar(F.getUTCDate())+' '+GM[F.getUTCMonth()]+' \u00b7 '+LOC[0];
  tick()}
 function tick(){const n=Date.now();if(n>=B){calc();return}
- if(n>=A){$('fK').textContent='باقي على نهاية وقت الكهف';$('fN').textContent='الحين وقت قراءة سورة الكهف ✓';show(B-n)}
+ if(n>=A){$('fK').textContent='باقي على نهاية وقت الكهف';$('fN').textContent='الحين وقت قراءة سورة الكهف \u2713';show(B-n)}
  else{$('fK').textContent='باقي على ليلة الجمعة';$('fN').textContent='يبدأ وقت سورة الكهف';show(A-n)}}
 citySel(calc);calc();setInterval(tick,1000);
 const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//taqweemi//AR\r\nBEGIN:VEVENT\r\nUID:kahf-taqweemi\r\nDTSTART:20261218T080000\r\nDURATION:PT20M\r\nRRULE:FREQ=WEEKLY;BYDAY=FR\r\nSUMMARY:سورة الكهف ويوم الجمعة\r\nDESCRIPTION:اقرأ سورة الكهف وأكثر من الصلاة على النبي ﷺ\r\nBEGIN:VALARM\r\nTRIGGER:PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:سورة الكهف\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR';

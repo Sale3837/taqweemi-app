@@ -90,11 +90,11 @@ function calc(){const n=Date.now();let T=TDf();let mg=PT(T)[4];
  if(n>=fj){T+=864e5;mg=PT(T)[4];fj=PT(T+864e5)[0]}
  const L=fj-mg;S=fj-L/3;E=fj;M=mg+L/2;
  $('t1').textContent=hm(S);$('t2').textContent=hm(M);$('t3').textContent=ar(Math.floor(L/3600e3))+':'+pad(Math.round(L%3600e3/60e3));
- $('tX').textContent='ليلة '+DAY[(new Date(T).getUTCDay()+1)%7]+' · '+LOC[0];
+ $('tX').textContent='ليلة '+DAY[(new Date(T).getUTCDay()+1)%7]+' \u00b7 '+LOC[0];
  $('tT').innerHTML='<div><span>المغرب</span><b>'+hm(mg)+'</b></div><div><span>الثلث الأول ينتهي</span><b>'+hm(mg+L/3)+'</b></div><div><span>منتصف الليل</span><b>'+hm(M)+'</b></div><div><span>الثلث الأخير يبدأ</span><b>'+hm(S)+'</b></div><div><span>الفجر</span><b>'+hm(fj)+'</b></div>';
  tick()}
 function tick(){const n=Date.now();if(n>=E){calc();return}
- if(n>=S){$('tK').textContent='باقي على الفجر';$('tN').textContent='الحين الثلث الأخير من الليل ✓';show(E-n)}
+ if(n>=S){$('tK').textContent='باقي على الفجر';$('tN').textContent='الحين الثلث الأخير من الليل \u2713';show(E-n)}
  else{$('tK').textContent='باقي على الثلث الأخير';$('tN').textContent='الثلث الأخير الليلة';show(S-n)}}
 citySel(calc);calc();setInterval(tick,1000);
 }

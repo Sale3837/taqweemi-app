@@ -95,10 +95,10 @@ function build(){ROWS=[];for(let d=0;d<RN;d++){const t=r1+d*864e5,g=new Date(t);
 }
 let TG=0;
 function pick(){const n=Date.now();const R=ROWS.find(r=>r[1].getTime()===TD);
- if(!R||n<ROWS[0][2][0]-6*3600e3){TG=ROWS[0][2][0];$('iK').textContent='باقي على أول يوم صيام';$('iN').textContent='رمضان '+ar(RY);$('iX').textContent='إمساك أول يوم '+hm(ROWS[0][2][0])+' · '+LOC[0];return}
+ if(!R||n<ROWS[0][2][0]-6*3600e3){TG=ROWS[0][2][0];$('iK').textContent='باقي على أول يوم صيام';$('iN').textContent='رمضان '+ar(RY);$('iX').textContent='إمساك أول يوم '+hm(ROWS[0][2][0])+' \u00b7 '+LOC[0];return}
  const f=R[2][0],m=R[2][4];
- if(n<f){TG=f;$('iK').textContent='باقي على الإمساك';$('iN').textContent=ar(R[0])+' رمضان · السحور';$('iX').textContent='الفجر '+hm(f)+' · '+LOC[0]}
- else if(n<m){TG=m;$('iK').textContent='باقي على الإفطار';$('iN').textContent=ar(R[0])+' رمضان · الإفطار';$('iX').textContent='المغرب '+hm(m)+' · '+LOC[0]}
+ if(n<f){TG=f;$('iK').textContent='باقي على الإمساك';$('iN').textContent=ar(R[0])+' رمضان \u00b7 السحور';$('iX').textContent='الفجر '+hm(f)+' \u00b7 '+LOC[0]}
+ else if(n<m){TG=m;$('iK').textContent='باقي على الإفطار';$('iN').textContent=ar(R[0])+' رمضان \u00b7 الإفطار';$('iX').textContent='المغرب '+hm(m)+' \u00b7 '+LOC[0]}
  else{const nx=ROWS.find(r=>r[1].getTime()===TD+864e5);if(nx){TG=nx[2][0];$('iK').textContent='باقي على إمساك بكرة';$('iN').textContent=ar(nx[0])+' رمضان';$('iX').textContent='الفجر '+hm(nx[2][0])}else{TG=0;$('iK').textContent='عيدكم مبارك';$('iN').textContent='انتهى رمضان';$('iX').textContent=''}}
 }
 function tick(){if(TG&&Date.now()>=TG)pick();const s=Math.max(0,Math.floor((TG-Date.now())/1000));$('iD').textContent=ar(Math.floor(s/86400));$('iH').textContent=pad(Math.floor(s%86400/3600));$('iM').textContent=pad(Math.floor(s%3600/60));$('iS').textContent=pad(s%60)}

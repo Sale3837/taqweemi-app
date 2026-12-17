@@ -34,6 +34,6 @@
 <p>وتلقى جدول الرواتب لكل أشهر السنة في مقال <a href="https://taqweemi.blogspot.com/2026/12/salary-dates-2027.html"><strong>مواعيد الرواتب ٢٠٢٧</strong></a>. والمواعيد هنا محسوبة من القاعدة المعروفة، وأي تغيير رسمي يُعلن وقته.</p>
 </div>
 <script>
-{const ar=n=>String(n).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x]);const P=[Date.UTC(2026,11,26,21),Date.UTC(2027,0,26,21),Date.UTC(2027,1,27,21)];const n=Date.now();const t=P.find(x=>x+864e5>n);const el=document.getElementById('sL');if(!t){el.textContent='—'}else if(n>=t){el.parentNode.textContent='الراتب ينزل اليوم'}else{const d=Math.ceil((t-n)/864e5);el.textContent=ar(d)+(d>=3&&d<=10?' أيام':' يوم')}}
+{const ar=n=>String(n).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x]);const P=[Date.UTC(2026,11,26,21),Date.UTC(2027,0,26,21),Date.UTC(2027,1,27,21)];const n=Date.now();const t=P.find(x=>x+864e5>n);const el=document.getElementById('sL');if(!t){el.textContent='\u2014'}else if(n>=t){el.parentNode.textContent='الراتب ينزل اليوم'}else{const d=Math.ceil((t-n)/864e5);el.textContent=ar(d)+(d>=3&&d<=10?' أيام':' يوم')}}
 </script>
 </div>
