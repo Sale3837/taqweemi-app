@@ -1,0 +1,93 @@
+<div class="tqw tqx"><style>/* ===== shared x-components ===== */
+[hidden]{display:none!important}
+.xw{font-family:Tajawal,system-ui,sans-serif;direction:rtl;max-width:640px;margin:0 auto;padding:0 14px 40px}
+.xh{background:radial-gradient(ellipse at 50% 0%,#1d6650 0%,#0f3b2e 50%,#0a2a21 100%);color:#fff;text-align:center;padding:22px 16px 24px;border-radius:0 0 30px 30px;margin:0 -14px 16px}
+.xh h1{margin:0 0 4px;font-size:24px;font-weight:800;color:#fff}.xh h1 span{color:#f1dc9f}.xh p{margin:0;opacity:.88;font-size:14px;line-height:1.6}
+.xh .xi{font-size:44px;line-height:1;margin-bottom:6px}
+.xc{background:#fff;border:1px solid #e8e3d6;border-radius:24px;padding:18px 16px;margin-bottom:14px;box-shadow:0 16px 30px -26px rgba(10,42,33,.6)}
+.xc h2{margin:0 0 12px;font-size:18px;font-weight:800;color:#0f3b2e}
+.xc.dk{background:linear-gradient(135deg,#0f3b2e,#1d6650);color:#fff;border-color:rgba(241,220,159,.35)}.xc.dk h2{color:#f1dc9f}
+.xb{display:block;width:100%;border:0;border-radius:18px;padding:14px;font:800 16px Tajawal;background:linear-gradient(90deg,#fff3c9,#c9a24a);color:#0a2a21;box-shadow:0 12px 24px -14px #a17b2a;text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.xb:active{transform:scale(.97)}
+.xb.g{background:linear-gradient(160deg,#165442,#0a2a21);color:#f1dc9f;box-shadow:none}
+.xb.o{background:#fffaf0;color:#0f3b2e;border:1px solid #e0d8c4;box-shadow:none}
+.xs{width:100%;padding:12px;border-radius:14px;border:1px solid #e0d8c4;background:#fffaf0;font:700 15px Tajawal;color:#0f3b2e;box-sizing:border-box}
+.xm{font-size:13px;color:#6b746f;line-height:1.7;margin:8px 0 0}
+.xchips{display:flex;flex-wrap:wrap;gap:8px}
+.xchips button{border:1px solid #e0d8c4;background:#fffaf0;border-radius:99px;padding:9px 14px;font:800 14px Tajawal;color:#0f3b2e;cursor:pointer;transition:transform .15s}
+.xchips button:active{transform:scale(.93)}
+.xchips button.on{background:linear-gradient(160deg,#165442,#0a2a21);color:#f1dc9f;border-color:#c9a24a;box-shadow:0 0 0 3px rgba(201,162,74,.25)}
+.xtoast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0a2a21;color:#f1dc9f;padding:12px 18px;border-radius:14px;font:800 14px Tajawal;z-index:99;box-shadow:0 10px 30px -10px #000;max-width:90%;text-align:center}
+.cele{position:fixed;inset:0;z-index:99;background:rgba(5,20,15,.6);display:flex;align-items:center;justify-content:center;padding:20px}.cele>div{background:linear-gradient(160deg,#0f3b2e,#1d6650);border:1px solid rgba(241,220,159,.5);border-radius:26px;padding:24px 20px;text-align:center;color:#fff;max-width:340px;width:100%;font-family:Tajawal;animation:cpx .45s cubic-bezier(.2,1.4,.4,1)}.cele i{font-style:normal;font-size:50px;display:block}.cele b{display:block;font-size:20px;margin:8px 0;color:#f1dc9f}.cele span{display:block;font-size:15px;font-weight:700;margin-top:6px}.cele button{margin-top:16px;border:0;border-radius:99px;padding:11px 30px;font:800 16px Tajawal;background:linear-gradient(90deg,#fff3c9,#c9a24a);color:#0a2a21}@keyframes cpx{from{transform:scale(.7);opacity:0}}
+html.tqw-dark .xc:not(.dk){background:#14231e;border-color:#263b32;color:#d9e8e0}html.tqw-dark .xc h2{color:#bfe3d1}html.tqw-dark .xs,html.tqw-dark .xchips button:not(.on),html.tqw-dark .xb.o{background:#1a2c26;border-color:#2c4339;color:#bfe3d1}html.tqw-dark .xm{color:#9fb5aa}
+
+.tqx{direction:rtl;font-family:Tajawal,system-ui,sans-serif}.tqx .xh{margin:0 0 16px;border-radius:26px}.tqx .xw{padding:0}.tqx h1,.tqx h2,.tqx h3{font-family:Tajawal,sans-serif}</style>
+<style>
+.dl .it{background:#fff;border:1px solid #e8e3d6;border-radius:22px;padding:16px;margin-bottom:12px}
+.dl .it.done{opacity:.55}
+.dl .tx{font-family:Amiri,serif;font-size:20px;line-height:1.9;color:#1c1c1c}
+.dl .nt{font-size:12.5px;color:#8a6d2a;font-weight:700;margin-top:6px}
+.dl .rw{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.dl .rp{font:700 13px Tajawal;color:#6b746f}
+.dl .cn{min-width:64px;height:64px;border-radius:50%;border:0;background:linear-gradient(160deg,#165442,#0a2a21);color:#f1dc9f;font:800 22px Tajawal;box-shadow:0 0 0 4px rgba(201,162,74,.2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dl .cn:active{transform:scale(.92)}.dl .it.done .cn{background:linear-gradient(90deg,#fff3c9,#c9a24a);color:#0a2a21}
+.pg2{height:8px;border-radius:9px;background:#efe9da;overflow:hidden;margin:4px 0 14px}.pg2 i{display:block;height:100%;background:linear-gradient(90deg,#1d6650,#c9a24a);transition:width .3s}
+html.tqw-dark .dl .it{background:#14231e;border-color:#263b32}html.tqw-dark .dl .tx{color:#ece6d6}html.tqw-dark .pg2{background:#22352e}
+</style>
+<div class="xw">
+<div class="xh"><div class="xi" id="hi">🤲</div><h1 id="hh">أذكار <span>بعد الصلاة</span></h1><p>اضغط العداد مع كل مرة، ولما تكمّلها تنحسب لك في إنجازاتك</p></div>
+<div class="xchips" id="tabs" style="justify-content:center;margin-bottom:12px"><button type="button" data-s="p" class="on">🕌 بعد الصلاة</button><button type="button" data-s="s">🌙 أذكار النوم</button></div>
+<div class="pg2"><i id="pb" style="width:0"></i></div>
+<div class="dl" id="dl"></div>
+<button class="xb o" id="rs" type="button">ابدأ من جديد</button>
+<p class="xm">الأذكار من الكتاب والسنة الصحيحة، والعدد حسب الوارد.</p>
+</div>
+<script>var TQW=(function(){var ar=function(n){return String(n).replace(/\d/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]})};var C=[['الرياض',24.7136,46.6753],['جدة',21.4858,39.1925],['مكة المكرمة',21.4225,39.8262],['المدينة المنورة',24.4672,39.6024],['الدمام',26.4207,50.0888],['الخبر',26.2172,50.1971],['الظهران',26.2361,50.0393],['الأحساء',25.3833,49.5864],['القطيف',26.5196,50.0115],['الجبيل',27.0046,49.6460],['الطائف',21.2703,40.4158],['بريدة',26.3260,43.9750],['عنيزة',26.0840,43.9940],['حائل',27.5114,41.7208],['تبوك',28.3835,36.5662],['أبها',18.2164,42.5053],['خميس مشيط',18.3060,42.7290],['جازان',16.8892,42.5511],['نجران',17.4924,44.1277],['الباحة',20.0129,41.4677],['ينبع',24.0895,38.0618],['سكاكا',29.9697,40.2064],['عرعر',30.9753,41.0381],['حفر الباطن',28.4328,45.9708],['الخرج',24.1556,47.3346],['المجمعة',25.9036,45.3456]];
+function city(){try{var o=JSON.parse(localStorage.getItem('tqw_city'));if(o&&o.i!=null&&C[o.i])return C[o.i];if(o&&o[1])return [o[0],o[1],o[2]]}catch(e){}return C[0]}
+function share(text){if(navigator.share){navigator.share({text:text}).catch(function(){});return}location.href='https://wa.me/?text='+encodeURIComponent(text)}
+return {ar:ar,C:C,city:city,share:share}})();
+var TQWP=(function(){
+var K='tqw_prog',day=function(){var k=new Date(Date.now()+3*3600e3);return k.toISOString().slice(0,10)};
+var ld=function(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}},sv=function(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+var PTS={dkm:5,dke:5,dkp:3,dks:5,tsb:3,hifz:20,chal:50,wird:10,khatma:100};
+var LV=[[0,'مبتدئ','\ud83c\udf31'],[50,'مثابر','\u2728'],[150,'محافظ','\ud83c\udf19'],[350,'مداوم','\u2b50'],[700,'قدوة','\ud83d\udc8e'],[1200,'من أهل القرآن','\ud83d\udc51']];
+function log(t){var o=ld(),d=day();o.l=o.l||{};o.l[d]=o.l[d]||[];if(o.l[d].indexOf(t)>=0)return false;o.l[d].push(t);o.p=(o.p||0)+(PTS[t]||0);o.n=o.n||{};o.n[t]=(o.n[t]||0)+1;sv(o);return true}
+function streak(f){var o=ld(),l=o.l||{},n=0,t=Date.now()+3*3600e3;var has=function(d){var a=l[d]||[];return a.some(f)};
+ if(!has(new Date(t).toISOString().slice(0,10)))t-=864e5;
+ while(has(new Date(t).toISOString().slice(0,10))){n++;t-=864e5}return n}
+function level(){var p=ld().p||0,i=0;for(var j=0;j<LV.length;j++)if(p>=LV[j][0])i=j;var nx=LV[i+1];return {p:p,i:i,name:LV[i][1],ic:LV[i][2],next:nx?nx[0]:null,nextName:nx?nx[1]:null,from:LV[i][0],all:LV}}
+function count(t){return (ld().n||{})[t]||0}
+function today(){return (ld().l||{})[day()]||[]}
+function days(){return ld().l||{}}
+function add(t,pts){var o=ld();o.p=(o.p||0)+pts;o.n=o.n||{};o.n[t]=(o.n[t]||0)+1;sv(o)}
+return {log:log,streak:streak,level:level,count:count,today:today,day:day,days:days,add:add}})();
+
+(function(){var ar=TQW.ar,$=function(i){return document.getElementById(i)};
+var D={p:[
+['أستغفر الله\u060c أستغفر الله\u060c أستغفر الله. اللهم أنت السلام ومنك السلام\u060c تباركت يا ذا الجلال والإكرام',1,'رواه مسلم'],
+['لا إله إلا الله وحده لا شريك له\u060c له الملك وله الحمد وهو على كل شيء قدير\u060c اللهم لا مانع لما أعطيت\u060c ولا معطي لما منعت\u060c ولا ينفع ذا الجد منك الجد',1,'متفق عليه'],
+['لا إله إلا الله وحده لا شريك له\u060c له الملك وله الحمد وهو على كل شيء قدير\u060c لا حول ولا قوة إلا بالله\u060c لا إله إلا الله\u060c ولا نعبد إلا إياه\u060c له النعمة وله الفضل وله الثناء الحسن\u060c لا إله إلا الله مخلصين له الدين ولو كره الكافرون',1,'رواه مسلم'],
+['سبحان الله',33,''],['الحمد لله',33,''],['الله أكبر',33,''],
+['لا إله إلا الله وحده لا شريك له\u060c له الملك وله الحمد وهو على كل شيء قدير',1,'تمام المئة \u2014 رواه مسلم'],
+['آية الكرسي: \ufd3f\u0671لل\u064e\u0651ه\u064f ل\u064eآ إ\u0650ل\u064e\u0670ه\u064e إ\u0650ل\u064e\u0651ا ه\u064fو\u064e \u0671ل\u06e1ح\u064eي\u064f\u0651 \u0671ل\u06e1ق\u064eي\u064f\u0651وم\u064f...\ufd3e',1,'من قرأها دبر كل صلاة لم يمنعه من دخول الجنة إلا أن يموت \u2014 رواه النسائي'],
+['قل هو الله أحد\u060c وقل أعوذ برب الفلق\u060c وقل أعوذ برب الناس',1,'بعد كل صلاة\u060c وثلاث\u064bا بعد الفجر والمغرب']],
+s:[
+['باسمك اللهم أموت وأحيا',1,'رواه البخاري'],
+['يجمع كفيه وينفث فيهما ويقرأ: قل هو الله أحد\u060c وقل أعوذ برب الفلق\u060c وقل أعوذ برب الناس\u060c ثم يمسح بهما ما استطاع من جسده',3,'رواه البخاري'],
+['آية الكرسي: \ufd3f\u0671لل\u064e\u0651ه\u064f ل\u064eآ إ\u0650ل\u064e\u0670ه\u064e إ\u0650ل\u064e\u0651ا ه\u064fو\u064e \u0671ل\u06e1ح\u064eي\u064f\u0651 \u0671ل\u06e1ق\u064eي\u064f\u0651وم\u064f...\ufd3e',1,'لا يزال عليك من الله حافظ ولا يقربك شيطان حتى تصبح \u2014 رواه البخاري'],
+['\ufd3fء\u064eام\u064eن\u064e \u0671لر\u064e\u0651س\u064fول\u064f ب\u0650م\u064eآ أ\u064fنز\u0650ل\u064e إ\u0650ل\u064eي\u06e1ه\u0650 م\u0650ن ر\u064e\u0651ب\u0650\u0651ه\u0650\u06e6...\ufd3e إلى آخر سورة البقرة',1,'من قرأهما في ليلة كفتاه \u2014 متفق عليه'],
+['سبحان الله',33,'متفق عليه'],['الحمد لله',33,''],['الله أكبر',34,''],
+['اللهم قني عذابك يوم تبعث عبادك',3,'رواه أبو داود'],
+['اللهم أسلمت نفسي إليك\u060c وفوضت أمري إليك\u060c ووجهت وجهي إليك\u060c وألجأت ظهري إليك\u060c رغبة ورهبة إليك\u060c لا ملجأ ولا منجا منك إلا إليك\u060c آمنت بكتابك الذي أنزلت\u060c وبنبيك الذي أرسلت',1,'متفق عليه']]};
+var set=/[?&]s=s/.test(location.search)||(!/[?&]s=p/.test(location.search)&&new Date().getHours()>=21)?'s':'p',left=[];
+function draw(){var L=D[set];if(left.length!==L.length)left=L.map(function(x){return x[1]});
+ $('hh').innerHTML=set==='p'?'أذكار <span>بعد الصلاة</span>':'أذكار <span>النوم</span>';$('hi').textContent=set==='p'?'\ud83d\udd4c':'\ud83c\udf19';
+ [].forEach.call($('tabs').children,function(b){b.classList.toggle('on',b.dataset.s===set)});
+ $('dl').innerHTML=L.map(function(x,i){return '<div class="it'+(left[i]===0?' done':'')+'"><div class="tx">'+x[0]+'</div>'+(x[2]?'<div class="nt">'+x[2]+'</div>':'')+'<div class="rw"><span class="rp">التكرار: '+ar(x[1])+'</span><button class="cn" type="button" data-i="'+i+'">'+(left[i]===0?'\u2713':ar(left[i]))+'</button></div></div>'}).join('');
+ var dn=left.filter(function(v){return v===0}).length;$('pb').style.width=(dn/L.length*100)+'%';
+ if(dn===L.length&&TQWP.log(set==='p'?'dkp':'dks')){var c=document.createElement('div');c.className='cele';c.innerHTML='<div><i>\ud83e\udd0d</i><b>أحسنت! أكملت '+(set==='p'?'أذكار بعد الصلاة':'أذكار النوم')+'</b><span>+'+(set==='p'?'٣':'٥')+' نقاط</span><button type="button">الحمد لله</button></div>';document.body.appendChild(c);c.querySelector('button').onclick=function(){c.remove()};if(navigator.vibrate)navigator.vibrate([40,60,40])}}
+$('dl').onclick=function(e){var b=e.target.closest('.cn');if(!b)return;var i=+b.dataset.i;if(left[i]>0){left[i]--;if(navigator.vibrate)navigator.vibrate(left[i]===0?40:10)}draw()};
+$('tabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;set=b.dataset.s;left=[];draw()};
+$('rs').onclick=function(){left=[];draw()};draw()})();
+</script>
+</div>

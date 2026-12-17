@@ -1,0 +1,76 @@
+<div class="tqw tqx"><style>/* ===== shared x-components ===== */
+[hidden]{display:none!important}
+.xw{font-family:Tajawal,system-ui,sans-serif;direction:rtl;max-width:640px;margin:0 auto;padding:0 14px 40px}
+.xh{background:radial-gradient(ellipse at 50% 0%,#1d6650 0%,#0f3b2e 50%,#0a2a21 100%);color:#fff;text-align:center;padding:22px 16px 24px;border-radius:0 0 30px 30px;margin:0 -14px 16px}
+.xh h1{margin:0 0 4px;font-size:24px;font-weight:800;color:#fff}.xh h1 span{color:#f1dc9f}.xh p{margin:0;opacity:.88;font-size:14px;line-height:1.6}
+.xh .xi{font-size:44px;line-height:1;margin-bottom:6px}
+.xc{background:#fff;border:1px solid #e8e3d6;border-radius:24px;padding:18px 16px;margin-bottom:14px;box-shadow:0 16px 30px -26px rgba(10,42,33,.6)}
+.xc h2{margin:0 0 12px;font-size:18px;font-weight:800;color:#0f3b2e}
+.xc.dk{background:linear-gradient(135deg,#0f3b2e,#1d6650);color:#fff;border-color:rgba(241,220,159,.35)}.xc.dk h2{color:#f1dc9f}
+.xb{display:block;width:100%;border:0;border-radius:18px;padding:14px;font:800 16px Tajawal;background:linear-gradient(90deg,#fff3c9,#c9a24a);color:#0a2a21;box-shadow:0 12px 24px -14px #a17b2a;text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.xb:active{transform:scale(.97)}
+.xb.g{background:linear-gradient(160deg,#165442,#0a2a21);color:#f1dc9f;box-shadow:none}
+.xb.o{background:#fffaf0;color:#0f3b2e;border:1px solid #e0d8c4;box-shadow:none}
+.xs{width:100%;padding:12px;border-radius:14px;border:1px solid #e0d8c4;background:#fffaf0;font:700 15px Tajawal;color:#0f3b2e;box-sizing:border-box}
+.xm{font-size:13px;color:#6b746f;line-height:1.7;margin:8px 0 0}
+.xchips{display:flex;flex-wrap:wrap;gap:8px}
+.xchips button{border:1px solid #e0d8c4;background:#fffaf0;border-radius:99px;padding:9px 14px;font:800 14px Tajawal;color:#0f3b2e;cursor:pointer;transition:transform .15s}
+.xchips button:active{transform:scale(.93)}
+.xchips button.on{background:linear-gradient(160deg,#165442,#0a2a21);color:#f1dc9f;border-color:#c9a24a;box-shadow:0 0 0 3px rgba(201,162,74,.25)}
+.xtoast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0a2a21;color:#f1dc9f;padding:12px 18px;border-radius:14px;font:800 14px Tajawal;z-index:99;box-shadow:0 10px 30px -10px #000;max-width:90%;text-align:center}
+.cele{position:fixed;inset:0;z-index:99;background:rgba(5,20,15,.6);display:flex;align-items:center;justify-content:center;padding:20px}.cele>div{background:linear-gradient(160deg,#0f3b2e,#1d6650);border:1px solid rgba(241,220,159,.5);border-radius:26px;padding:24px 20px;text-align:center;color:#fff;max-width:340px;width:100%;font-family:Tajawal;animation:cpx .45s cubic-bezier(.2,1.4,.4,1)}.cele i{font-style:normal;font-size:50px;display:block}.cele b{display:block;font-size:20px;margin:8px 0;color:#f1dc9f}.cele span{display:block;font-size:15px;font-weight:700;margin-top:6px}.cele button{margin-top:16px;border:0;border-radius:99px;padding:11px 30px;font:800 16px Tajawal;background:linear-gradient(90deg,#fff3c9,#c9a24a);color:#0a2a21}@keyframes cpx{from{transform:scale(.7);opacity:0}}
+html.tqw-dark .xc:not(.dk){background:#14231e;border-color:#263b32;color:#d9e8e0}html.tqw-dark .xc h2{color:#bfe3d1}html.tqw-dark .xs,html.tqw-dark .xchips button:not(.on),html.tqw-dark .xb.o{background:#1a2c26;border-color:#2c4339;color:#bfe3d1}html.tqw-dark .xm{color:#9fb5aa}
+
+.tqx{direction:rtl;font-family:Tajawal,system-ui,sans-serif}.tqx .xh{margin:0 0 16px;border-radius:26px}.tqx .xw{padding:0}.tqx h1,.tqx h2,.tqx h3{font-family:Tajawal,sans-serif}</style><div class="xw">
+<style>
+.rc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.rc div{background:rgba(255,255,255,.08);border:1px solid rgba(241,220,159,.35);border-radius:18px;padding:12px 2px;text-align:center}
+.rc b{display:block;font-size:34px;font-weight:800;color:#f1dc9f;line-height:1.1;font-variant-numeric:tabular-nums}
+.rc span{font-size:12.5px;font-weight:700;opacity:.85}
+.rd{margin-top:12px;font-size:15px;font-weight:800;color:#fff}
+.ev{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee5cf}.ev:last-child{border:0}
+.ev i{font-style:normal;font-size:28px;width:48px;height:48px;border-radius:14px;background:#f6ead0;display:flex;align-items:center;justify-content:center;flex:none}
+.ev div{flex:1}.ev b{display:block;font-size:16px;color:#0f3b2e}.ev small{font-size:13px;color:#6b746f;font-weight:700}
+.ev em{font-style:normal;font:800 15px Tajawal;color:#8a6d2a;white-space:nowrap}
+.tp li{margin:8px 0;line-height:1.8}
+.lk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lk a{display:block;text-align:center;text-decoration:none;padding:14px 6px;border-radius:16px;background:#fffaf0;border:1px solid #e8dcc0;color:#0f3b2e;font:800 14px Tajawal}.lk a span{display:block;font-size:26px}
+.pbx{height:10px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:14px}.pbx i{display:block;height:100%;background:linear-gradient(90deg,#fff3c9,#c9a24a)}
+html.tqw-dark .ev b{color:#bfe3d1}html.tqw-dark .ev{border-color:#263b32}html.tqw-dark .ev i{background:#2a2a18}html.tqw-dark .lk a{background:#1a2c26;border-color:#2c4339;color:#bfe3d1}
+</style>
+<div class="xh"><div class="xi">🌙</div><h1>كم باقي على <span>رمضان ١٤٤٨</span>؟</h1><p id="rs">عدّاد مباشر حسب تقويم أم القرى</p>
+<div class="rc"><div><b id="d">-</b><span>يوم</span></div><div><b id="h">-</b><span>ساعة</span></div><div><b id="m">-</b><span>دقيقة</span></div><div><b id="s">-</b><span>ثانية</span></div></div>
+<div class="rd" id="rdt"></div><div class="pbx"><i id="pb" style="width:0"></i></div><p id="pbt" style="margin-top:6px;font-size:13px"></p></div>
+<div class="xc"><h2>المواعيد الجاية</h2><div id="evs"></div><p class="xm">المواعيد حسب تقويم أم القرى، والإعلان الرسمي يكون بعد تحرّي الهلال، وممكن يختلف يوم.</p></div>
+<div class="xc"><h2>استعد لرمضان من الحين</h2><div class="lk"><a href="/2026/12/quran.html"><span>📖</span>ابدأ ختمتك</a><a href="/2026/12/ramadan-imsakiya-1448.html"><span>🗓</span>إمساكية رمضان</a><a href="/2026/12/quran-khatma.html"><span>🧮</span>حاسبة الختمة</a><a href="/2026/12/ayyam-albeed.html"><span>🌕</span>صيام الأيام البيض</a></div></div>
+<div class="xc tp"><h2>٦ أشياء تسويها قبل رمضان</h2><ol>
+<li><b>عوّد نفسك على الصيام:</b> صم الاثنين والخميس أو الأيام البيض في شعبان.</li>
+<li><b>ابدأ وردك من الحين:</b> صفحات قليلة كل يوم، عشان تدخل رمضان وأنت متعوّد على القرآن.</li>
+<li><b>رتّب نومك:</b> قدّم وقت نومك شوي عشان تقدر على السحور وصلاة الفجر.</li>
+<li><b>اقض اللي عليك:</b> إذا عليك أيام من رمضان اللي فات، اقضها قبل يدخل.</li>
+<li><b>خطط لصدقتك:</b> حدد مبلغ بسيط يومي لتفطير صائم أو صدقة.</li>
+<li><b>جهّز إمساكيتك:</b> اعرف مواعيد السحور والإفطار في مدينتك من الإمساكية.</li></ol></div>
+<details class="xc"><summary style="font-weight:800;color:#0f3b2e;cursor:pointer">متى يبدأ رمضان ١٤٤٨؟</summary><p class="xm" style="font-size:14.5px">حسب تقويم أم القرى يبدأ رمضان ١٤٤٨ تقريبًا في التاريخ المكتوب فوق، والإعلان الرسمي يكون من المحكمة العليا بعد تحرّي الهلال ليلة ٣٠ شعبان.</p></details>
+<details class="xc"><summary style="font-weight:800;color:#0f3b2e;cursor:pointer">متى عيد الفطر ١٤٤٨؟</summary><p class="xm" style="font-size:14.5px">عيد الفطر يكون في ١ شوال، وتلقى موعده التقريبي في قائمة المواعيد فوق.</p></details>
+<script>var TQW={ar:function(n){return String(n).replace(/\d/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]})}};
+
+(function(){var ar=TQW.ar,$=function(i){return document.getElementById(i)};
+var F=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
+function H(t){var o={};F.formatToParts(new Date(t)).forEach(function(x){if(x.type==='day')o.d=+x.value;if(x.type==='month')o.m=+x.value;if(x.type==='year')o.y=parseInt(x.value,10)});return o}
+var DW=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],GM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var k=new Date(Date.now()+3*3600e3),T=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate(),12);
+function find(m,d,from){for(var i=0;i<420;i++){var t=from+i*864e5,h=H(t);if(h.m===m&&h.d===d)return t}return null}
+var h0=H(T),inR=h0.m===9,rs=find(9,1,T-(inR?h0.d-1:0)*864e5),ef=find(10,1,T),ar9=find(12,9,T),ad=find(12,10,T),nh=find(1,1,T);
+function gd(t){var g=new Date(t);return DW[g.getUTCDay()]+' '+ar(g.getUTCDate())+' '+GM[g.getUTCMonth()]+' '+ar(g.getUTCFullYear())}
+var start=rs-12*3600e3-3*3600e3;/* 00:00 Riyadh */
+$('rdt').textContent=(inR?'رمضان بدأ ':'يبدأ تقريب\u064bا ')+gd(rs)+' م';
+if(inR){$('rs').textContent='اليوم '+ar(h0.d)+' رمضان\u060c تقب\u0651ل الله صيامك \ud83e\udd0d'}
+/* shaban progress */
+var sb=find(8,1,T-60*864e5);if(sb&&!inR&&T>=sb){var p=(T-sb)/(rs-sb);$('pb').style.width=Math.min(100,p*100)+'%';$('pbt').textContent='مضى '+ar(Math.round(p*100))+'\u066a من شعبان'}else{$('pb').parentNode.style.display='none'}
+function tick(){var tgt=inR?ef-15*3600e3:start,ms=Math.max(0,tgt-Date.now()),s=Math.floor(ms/1e3);$('d').textContent=ar(Math.floor(s/86400));$('h').textContent=ar(Math.floor(s%86400/3600));$('m').textContent=ar(Math.floor(s%3600/60));$('s').textContent=ar(s%60)}
+tick();setInterval(tick,1000);
+var E=[['\ud83c\udf19','رمضان ١٤٤٨',rs],['\ud83c\udf89','عيد الفطر',ef],['\ud83d\udd4b','يوم عرفة',ar9],['\ud83d\udc11','عيد الأضحى',ad],['\u2728','رأس السنة الهجرية ١٤٤٩',nh]].filter(function(e){return e[2]&&e[2]>=T-864e5});
+$('evs').innerHTML=E.map(function(e){var dd=Math.round((e[2]-T)/864e5);return '<div class="ev"><i>'+e[0]+'</i><div><b>'+e[1]+'</b><small>'+gd(e[2])+'</small></div><em>'+(dd<=0?'اليوم':'باقي '+ar(dd)+' يوم')+'</em></div>'}).join('');
+})();
+</script>
+</div>
+</div>
