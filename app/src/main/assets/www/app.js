@@ -44,7 +44,7 @@ function build(){
  var ho=[];if(get('holidays',false)){[['2027-01-07','إجازة منتصف العام'],['2027-02-18','إجازة يوم التأسيس'],['2027-02-25','إجازة عيد الفطر'],['2027-05-06','إجازة عيد الأضحى'],['2027-06-24','الإجازة الصيفية']].forEach(function(x,i){var a=x[0].split('-');ho.push({id:3600+i,t:at(Date.UTC(+a[0],a[1]-1,+a[2],12),18,0),title:'بكرة تبدأ '+x[1],body:'حسب التقويم الدراسي ١٤٤٨',ch:'rem'})})}G.holidays=ho;
  return G}
 function sync(){if(!window.Android)return;try{var G=build();for(var k in G)Android.scheduleGroup(k,JSON.stringify(G[k]));var L=city(),T=TD(),p=[];for(var d=0;d<3;d++){var tt=PT(T+d*864e5,L);[0,2,3,4,5].forEach(function(i){p.push([NAMES[i],tt[i]])})}Android.setWidget(JSON.stringify({city:L[0],prayers:p}))}catch(e){}}
-return {sync:sync,get:get,C:C,city:city,ar:ar};
+return {sync:sync,get:get,C:C,city:city,ar:ar,PT:PT,TD:TD,toH:toH,N:N};
 })();
 document.addEventListener('DOMContentLoaded',function(){
  var m=document.querySelector('.ab .mode');if(m){var s=function(){m.textContent=document.documentElement.classList.contains('tqw-dark')?'☀':'☾'};s();m.onclick=function(){var d=document.documentElement.classList.toggle('tqw-dark');try{localStorage.setItem('tqw_theme',d?'dark':'light')}catch(e){}s()}}
