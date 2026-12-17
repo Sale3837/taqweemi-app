@@ -105,7 +105,7 @@ function draw(){var o=ld();$('setup').hidden=!!o;$('today').hidden=!o;$('plan').
  else{$('mark').hidden=false;var r=rng(cur,o.D),n=r[1]-r[0]+1;$('tdh').textContent=cur===ti?'ورد اليوم':'فاتك ورد اليوم '+ar(cur+1)+' — عوّضه';
   $('tdp').innerHTML='من صفحة <em>'+ar(r[0])+'</em> إلى <em>'+ar(r[1])+'</em>';var j1=juz(r[0]),j2=juz(r[1]);$('tdj').textContent=ar(n)+' صفحة · '+(j1===j2?'الجزء '+ar(j1):'من الجزء '+ar(j1)+' إلى '+ar(j2))+' · تقريبًا '+ar(Math.round(n*2))+' دقيقة';
   var NM=['الفجر','الظهر','العصر','المغرب','العشاء'],q=Math.floor(n/5),rm=n%5;$('tds').innerHTML=NM.map(function(x,k){var c=q+(k<rm?1:0);return '<div><b>'+x+'</b><span>'+ar(c)+' ص</span></div>'}).join('');
-  $('mark').className='go';$('mark').textContent='📖 اقرأ '+(cur===ti?'ورد اليوم':'الورد الفائت')+' من المصحف'}
+  var wp=null;try{wp=JSON.parse(localStorage.getItem('tqw_wpos')||'null')}catch(e){}if(wp&&wp.from===r[0]&&wp.to===r[1]){$('mark').className='go';$('mark').textContent='🔖 كمّل وردك من صفحة '+ar(wp.p);$('tdj').textContent='قرأت '+ar(wp.n||0)+' من '+ar(n)+' صفحة · وقفت عند صفحة '+ar(wp.p)}else{$('mark').className='go';$('mark').textContent='📖 اقرأ '+(cur===ti?'ورد اليوم':'الورد الفائت')+' من المصحف'}}
  $('plh').textContent='أيام الختمة ('+ar(o.done.length)+' من '+ar(o.D)+')';
  var h='';for(var i=0;i<o.D;i++){var c=o.done.indexOf(i)>=0?'ok':(i===ti?'td':(i<ti?'ms':'lk'));h+='<button type="button" data-i="'+i+'" class="'+c+'">'+(c==='ok'?'✓':(c==='lk'?'<small>🔒</small>'+ar(i+1):ar(i+1)))+'</button>'}$('dg').innerHTML=h}
 (function(){var o=ld();if(o){var ti=dnum(tday)-dnum(o.s);var b=o.done.length;o.done=o.done.filter(function(i){return i<=ti});if(o.done.length!==b)sv(o)}
