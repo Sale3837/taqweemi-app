@@ -144,7 +144,7 @@ html.tqw-dark body.tqr-home .tqw-nav .lg span{color:#f1dc9f!important}
 <script>//<![CDATA[
 (function(){
 var Q=location.search,on=false;
-try{if(/[?&]royal=1/.test(Q))localStorage.setItem('tqw_royal','1');if(/[?&]royal=0/.test(Q))localStorage.removeItem('tqw_royal');on=localStorage.getItem('tqw_royal')==='1'}catch(e){}
+on=true;try{if(/[?&]royal=0/.test(Q))localStorage.setItem('tqw_royal','0');if(/[?&]royal=1/.test(Q))localStorage.removeItem('tqw_royal');on=localStorage.getItem('tqw_royal')!=='0'}catch(e){}
 if(!on)return;
 var P=location.pathname,HOME=(P==='/'||P==='/index.html')&&!/[?&](q|label|updated-max)=/.test(Q);
 var $=function(i){return document.getElementById(i)};
