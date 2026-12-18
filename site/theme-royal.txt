@@ -33,7 +33,7 @@ body.tqr-home .tqw-nav .tqw-mode,body.tqr-home .tqw-nav .tqw-bell{background:#ff
 .tqr-ring small{font-size:13.5px;font-weight:700;color:#5d6b64;margin-top:4px}
 .tqr-np{border-radius:22px;padding:14px 14px 12px;background:linear-gradient(160deg,#165442,#0a2a21);color:#fff;box-shadow:0 0 0 1px rgba(241,220,159,.4) inset,0 16px 30px -20px #0a2a21;text-align:center}
 .tqr-np small{display:block;font-size:13px;font-weight:700;color:#cfe0d8}
-.tqr-np b{display:block;font-size:clamp(20px,5.8vw,27px);font-weight:800;color:#fff;margin:2px 0 6px;line-height:1.25}
+.tqr-np b{display:block;font-size:clamp(17px,5vw,25px);font-weight:800;color:#fff;margin:2px 0 6px;line-height:1.25;white-space:nowrap}
 .tqr-cd{display:block;direction:ltr;font-size:clamp(24px,7vw,32px);font-weight:800;color:#f1dc9f;font-variant-numeric:tabular-nums;letter-spacing:.5px;line-height:1.1}
 .tqr-np .tqr-cl{font-size:11.5px;margin-top:3px;color:#f1dc9f;opacity:.8}
 .tqr-sk{grid-column:1/-1;text-align:center;margin-top:-4px}
@@ -259,7 +259,7 @@ function build(){if($('tqrW'))return true;var anchor=document.querySelector('.tq
  '<div class="tqr-cat"><div class="tqr-tb" role="tablist">'+CAT.map(function(c,i){return '<button type="button" role="tab" data-c="'+i+'">'+c[1]+c[0]+'</button>'}).join('')+'</div><div class="tqr-ls" id="tqrLs" hidden></div></div>'+
  '<button type="button" class="tqr-more" id="tqrMore">'+I.tools+' مركز الأدوات</button>';
  anchor.parentNode.insertBefore(w,anchor);
- document.body.classList.add('tqr-home');
+ document.body.classList.add('tqr-home');[].forEach.call(document.querySelectorAll('.tqh h1,.tqw-home .hx h1'),function(h){var d=document.createElement('div');d.className=h.className;d.innerHTML=h.innerHTML;h.parentNode.replaceChild(d,h)});
  $('tqrUs').onclick=function(){sheet('acc')};$('tqrPn').onclick=function(){sheet('city')};
  $('tqrMore').onclick=openTools;
  var tb=w.querySelector('.tqr-tb'),ls=$('tqrLs');
