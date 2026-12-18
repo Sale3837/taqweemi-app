@@ -82,6 +82,8 @@ body.tqr-home .tqw-nav .tqw-mode,body.tqr-home .tqw-nav .tqw-bell{background:#ff
 .tqr-ls small{display:block;font-size:13px;color:#6b746f;font-weight:600}
 .tqr-ls em{flex:none;font-style:normal;color:#b38a2e;font-size:20px}
 .tqr-more{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px auto 0;padding:14px 18px;border-radius:99px;border:1.5px solid #dcc590;background:#fffdf8;color:#6b5420!important;font-size:16px;font-weight:800;cursor:pointer;width:100%;max-width:420px;font-family:Tajawal,sans-serif}
+.tqr-more svg{width:20px;height:20px;flex:none}
+body.tqr-home .tqw-nav .lg span{display:inline!important}
 .tqr-bn{display:none}
 @media(max-width:820px){
  body.tqr .tqr-bn{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9990;background:rgba(255,253,248,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #e3d6b6;border-radius:26px;padding:7px 4px 6px;box-shadow:0 18px 40px -18px rgba(15,59,46,.55);font-family:Tajawal,sans-serif;direction:rtl}
