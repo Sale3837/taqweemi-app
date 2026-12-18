@@ -111,6 +111,61 @@ html.tqw-dark .tqr-clk{background:#12211c;border-color:#2b4136}html.tqw-dark .tq
 .tqr-more{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px auto 0;padding:14px 18px;border-radius:99px;border:1.5px solid #dcc590;background:#fffdf8;color:#6b5420!important;font-size:16px;font-weight:800;cursor:pointer;width:100%;max-width:420px;font-family:Tajawal,sans-serif}
 .tqr-more svg{width:20px;height:20px;flex:none}
 body.tqr-home .tqw-nav .lg span{display:inline!important}
+.mz{max-width:560px!important}
+.mz-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 12px}
+.mz-city{display:flex;align-items:center;gap:6px;border:1px solid #e0d2b0;background:#fffdf8;color:#0f3b2e;border-radius:99px;padding:8px 12px;font:800 14.5px Tajawal,sans-serif;cursor:pointer;max-width:42%}
+.mz-city svg:first-child{width:18px;height:18px;color:#b38a2e;flex:none}
+.mz-city b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mz-date{flex:1;text-align:center;min-width:0}
+.mz-date b{display:block;font-size:16px;font-weight:800;color:#0f3b2e;white-space:nowrap}
+.mz-date small{display:block;font-size:12.5px;font-weight:700;color:#5f4c26;white-space:nowrap}
+.mz-ub{width:42px;height:42px;border-radius:50%;border:1px solid #e0d2b0;background:#fffdf8;color:#0f3b2e;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.mz-ub svg{width:21px;height:21px}
+.mz-hero{position:relative;overflow:hidden;border-radius:32px;padding:26px 20px 20px;text-align:center;color:#fff;background:radial-gradient(130% 90% at 50% 0%,#24785e 0%,#0f3b2e 50%,#071d17 100%);box-shadow:0 0 0 1.5px rgba(241,220,159,.45) inset,0 34px 60px -34px #071d17;animation:tqrIn .6s both}
+.mz-orn{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 4l7 15 15 7-15 7-7 15-7-15-15-7 15-7z' fill='none' stroke='%23f1dc9f' stroke-opacity='.09'/%3E%3C/svg%3E");pointer-events:none}
+.mz-orn:after{content:"";position:absolute;left:50%;bottom:-40px;width:340px;height:120px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(241,220,159,.18),transparent);}
+.mz-lb{position:relative;display:inline-block;font-size:13px;font-weight:800;color:#0a2a21;background:linear-gradient(90deg,#f6e7bd,#c9a24a);border-radius:99px;padding:3px 14px}
+.mz-nm{position:relative;font-size:clamp(44px,13vw,60px);font-weight:800;line-height:1.15;margin-top:8px;background:linear-gradient(180deg,#fff 30%,#f1dc9f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mz-at{position:relative;font-size:18px;font-weight:800;color:#f1dc9f;margin-top:2px}
+.mz-cd{position:relative;direction:ltr;font-size:clamp(40px,12vw,54px);font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums;color:#fff;margin:12px 0 10px;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+.mz-bar{position:relative;height:7px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin:0 8px}
+.mz-bar i{position:absolute;inset:0 0 0 auto;width:0;border-radius:9px;background:linear-gradient(270deg,#fff3c9,#c9a24a);transition:width 1s linear}
+.mz-pv{position:relative;display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:#cfe0d8}
+.mz-list{margin-top:14px;background:#fffdf8;border:1px solid #e6d7b3;border-radius:26px;padding:6px;box-shadow:0 22px 40px -36px rgba(15,59,46,.7)}
+.mz-r{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:20px;transition:background .3s}
+.mz-r+.mz-r{border-top:1px solid #f2eadb}
+.mz-r i{flex:none;width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#fbf4e2}
+.mz-r i img{width:30px;height:30px;object-fit:contain}
+.mz-r b{flex:1;font-size:18px;font-weight:800;color:#0f3b2e}
+.mz-r em{font-style:normal;font-size:19px;font-weight:800;color:#0f3b2e;font-variant-numeric:tabular-nums}
+.mz-r.ps{opacity:.55}
+.mz-r.nx{background:linear-gradient(90deg,#fbf1d9,#f6e7c2);box-shadow:0 0 0 1.5px #d9bd76 inset}
+.mz-r.nx+.mz-r,.mz-r+.mz-r.nx{border-top-color:transparent}
+.mz-r.cu{background:#eef6f1}
+.mz-bd{font-size:11.5px;font-weight:800;color:#fff;background:#c9a24a;border-radius:99px;padding:2px 9px}
+.mz-bd.c{background:#1d6650}
+.mz-share{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;border:0;border-radius:99px;padding:15px;background:linear-gradient(160deg,#1d6650,#0b3127);color:#f1dc9f;font:800 16.5px Tajawal,sans-serif;cursor:pointer;box-shadow:0 0 0 2px #e6d29d inset,0 16px 30px -18px #0b3127}
+.mz-q{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
+.mz-q a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 10px;border-radius:20px;background:#fffdf8;border:1px solid #e6d7b3;text-decoration:none;transition:transform .2s}
+.mz-q a:active{transform:scale(.95)}
+.mz-q i{display:flex;align-items:center;justify-content:center;width:46px;height:46px}
+.mz-q i img,.mz-q i svg{width:44px;height:44px;object-fit:contain}
+.mz-q b{font-size:12.5px;font-weight:800;color:#0f3b2e}
+.mz-dua{margin-top:14px;border-radius:24px;padding:16px;text-align:center;background:linear-gradient(160deg,#fffaf0,#f6ead0);border:1px solid #eadfbf}
+.mz-dua small{display:inline-block;font-size:12px;font-weight:800;color:#5f4a1c;background:#fbf4e2;border:1px solid #ead9ad;border-radius:99px;padding:1px 10px}
+.mz-dua p{margin:6px 0 2px;font-family:Amiri,'Times New Roman',serif;font-size:21px;line-height:1.8;color:#0f3b2e;font-weight:700}
+.mz-dua em{font-style:normal;font-size:12.5px;font-weight:700;color:#5f4c26}
+html.tqw-dark .mz-city,html.tqw-dark .mz-ub,html.tqw-dark .mz-list,html.tqw-dark .mz-q a{background:#12211c;border-color:#2b4136;color:#f1dc9f}
+html.tqw-dark .mz-date b,html.tqw-dark .mz-r b,html.tqw-dark .mz-r em,html.tqw-dark .mz-q b,html.tqw-dark .mz-dua p{color:#f1dc9f}
+html.tqw-dark .mz-date small,html.tqw-dark .mz-dua em{color:#cdb98d}
+html.tqw-dark .mz-r+.mz-r{border-color:#22352d}
+html.tqw-dark .mz-r i{background:#1f3a2f}
+html.tqw-dark .mz-r.nx{background:#2a2a18;box-shadow:0 0 0 1.5px #6b5420 inset}
+html.tqw-dark .mz-r.cu{background:#0f3326}
+html.tqw-dark .mz-dua{background:#16261f;border-color:#2b4136}
+html.tqw-dark .mz-dua small{background:#1f3a2f;border-color:#2b4136;color:#f1dc9f}
+@media(max-width:370px){.mz-q b{font-size:11px}.mz-r b{font-size:16px}.mz-r em{font-size:17px}}
+
 .tqr-bn{display:none}
 .tqr-ts>div{max-height:86vh;display:flex;flex-direction:column}
 .tqr-ts input{width:100%;box-sizing:border-box;font:700 16px Tajawal,sans-serif;padding:13px 16px;border-radius:16px;border:1.5px solid #e0d2b0;background:#fff;color:#0f3b2e;outline:none;margin-bottom:8px}
@@ -282,11 +337,11 @@ function sheet(mode){var s=$('tqrSh');if(!s){s=document.createElement('div');s.i
  var w=wird(),L=city(),ci=-1;C.forEach(function(c,i){if(c[0]===L[0])ci=i});
  var opts=C.map(function(c,i){return '<option value="'+i+'"'+(i===ci?' selected':'')+'>'+c[0]+'</option>'}).join('');
  s.innerHTML='<div><div class="gp"></div><h3>'+(mode==='city'?'مدينتك':'حسابي')+'</h3>'+(mode==='city'?'':'<div class="tqr-st"><div><b>'+ar(w.p)+'٪</b><span>ورد اليوم</span></div><div><b>'+ar(w.s)+'</b><span>أيام متتالية</span></div><div><b>'+ar(w.b)+'</b><span>أفضل سلسلة</span></div></div>')+
- '<div class="tqr-row"><span>📍 المدينة</span><select id="tqrCity">'+opts+'</select></div>'+(mode==='city'?'':'<div class="tqr-row"><span>🌙 الوضع الداكن</span><button type="button" id="tqrDk">تبديل</button></div><div class="tqr-row"><span>✅ وردي اليومي</span><a href="/2026/12/my-day.html">افتح</a></div>')+
+ '<div class="tqr-row"><span>📍 المدينة</span><select id="tqrCity">'+opts+'</select></div>'+'<div class="tqr-row"><span>🧭 حدد مدينتي تلقائيًا</span><button type="button" id="tqrGeo">تحديد</button></div>'+(mode==='city'?'':'<div class="tqr-row"><span>🌙 الوضع الداكن</span><button type="button" id="tqrDk">تبديل</button></div><div class="tqr-row"><span>✅ وردي اليومي</span><a href="/2026/12/my-day.html">افتح</a></div>')+
  '<p style="margin:12px 0 0;font-size:12.5px;color:#7d857f;font-weight:600">بياناتك محفوظة على جهازك فقط 🤍</p></div>';
  s.hidden=false;
- $('tqrCity').onchange=function(){var i=+this.value,c=C[i];try{localStorage.setItem('tqw_city',JSON.stringify({0:c[0],1:c[1],2:c[2],i:i}))}catch(e){}if(HOME){render();wx()}};
- var dk=$('tqrDk');if(dk)dk.onclick=function(){toggleDark()}}
+ $('tqrCity').onchange=function(){var i=+this.value,c=C[i];try{localStorage.setItem('tqw_city',JSON.stringify({0:c[0],1:c[1],2:c[2],i:i}))}catch(e){}if(HOME)render()};
+ var gb=$('tqrGeo');if(gb)gb.onclick=function(){gb.textContent='جارٍ…';geo()};var dk=$('tqrDk');if(dk)dk.onclick=function(){toggleDark()}}
 function gmore(){var gr=document.querySelector('.tqw-home .gr');if(!gr||document.querySelector('.tqr-gm'))return;var n=gr.children.length;if(n<=6)return;var b=document.createElement('button');b.type='button';b.className='tqr-gm';var set=function(){b.textContent=gr.classList.contains('tqr-all')?'عرض أقل ▲':'عرض المزيد ('+ar(n-6)+') ▼'};set();b.onclick=function(){gr.classList.toggle('tqr-all');set()};gr.parentNode.insertBefore(b,gr.nextSibling);var inp=document.querySelector('.tsh input');if(inp)inp.addEventListener('input',function(){if(inp.value.trim()){gr.classList.add('tqr-all');b.hidden=true}else{gr.classList.remove('tqr-all');b.hidden=false;set()}})}
 function tsheet(){var s=$('tqrTs');if(!s){s=document.createElement('div');s.id='tqrTs';s.className='tqr-sh tqr-ts';document.body.appendChild(s);s.addEventListener('click',function(e){if(e.target===s)s.hidden=true})}
  s.innerHTML='<div><div class="gp"></div><h3>وش تبغى؟</h3><input type="search" id="tqrTq" placeholder="🔎 ابحث: الراتب، القبلة، رمضان، العمر…" autocomplete="off"><div class="tqr-tl" id="tqrTl"></div></div>';s.hidden=false;
@@ -317,46 +372,53 @@ var CAT=[
 var PIM=['fajr','shuruq','dhuhr','asr','maghrib','isha'];
 var PI=[['الفجر',0,'lantern'],['الشروق',1,'sunrise'],['الظهر',2,'sun'],['العصر',3,'sunlow'],['المغرب',4,'dome'],['العشاء',5,'moon']];
 function build(){if($('tqrW'))return true;var anchor=document.querySelector('.tqh')||document.querySelector('.tqw-home');if(!anchor)return false;
- var w=document.createElement('section');w.className='tqr-w';w.id='tqrW';
- w.innerHTML='<div class="tqr-top"><div><div class="tqr-h1" id="tqrGr">مرحبًا بك</div><p id="tqrDt"></p></div><div class="tqr-ib"><button type="button" id="tqrUs" aria-label="حسابي">'+I.user+'</button><button type="button" id="tqrPn" aria-label="المدينة">'+I.pin+'</button></div></div>'+
- '<div class="tqr-clk"><div class="tqr-cl"><small>الساعة الآن</small><div class="tqr-tm"><b id="tqrTm">٠٠<em>:</em>٠٠</b><span><i id="tqrSs">٠٠</i><u id="tqrAp">ص</u></span></div></div><div class="tqr-wx" id="tqrWx"><span class="tqr-wi" id="tqrWi">⛅</span><div><b id="tqrWt">…</b><small id="tqrWd">جارٍ تحميل الطقس…</small></div></div></div>'+
- '<div class="tqr-card"><div class="tqr-band"><h2>يومك أجمل مع تقويمي</h2></div><div class="tqr-body"><div class="tqr-ring"><svg viewBox="0 0 100 100"><defs><linearGradient id="tqrG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a8a68"/><stop offset="1" stop-color="#0b3127"/></linearGradient></defs><circle class="o" cx="50" cy="50" r="48.5"/><circle class="t" cx="50" cy="50" r="42"/><circle class="p" id="tqrP" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div class="c"><b id="tqrPc">٠٪</b><small>من وردك</small></div></div>'+
- '<div class="tqr-np"><small>الصلاة القادمة</small><b id="tqrNp">جارٍ تحميل مواقيت الصلاة…</b><span class="tqr-cd"><em>متبقي</em><span id="tqrRm">٠٠:٠٠:٠٠</span></span></div><div class="tqr-sk" id="tqrSkW" hidden><span class="tqr-chip" id="tqrSk"></span></div>'+
- '<a class="tqr-cta" href="/2026/12/my-day.html"><span id="tqrCt">أكمل وردي الآن</span>'+I.arrow+'</a></div><div class="tqr-pr" id="tqrPr"></div></div>'+
- '<div class="tqr-g2"><div class="tqr-pick"><h3>اختيار اليوم <span id="tqrPt"></span></h3><p id="tqrPk"></p><small id="tqrPs"></small></div>'+
- '<div class="tqr-sc"><a class="hl" href="/2026/12/my-day.html"><i>'+IM('wird',52)+'</i><b>وردي اليومي</b></a><a href="/2026/12/quran.html" style="animation-delay:.05s"><i>'+IM('book',52)+'</i><b>المصحف</b></a><a href="/2026/12/prayer-times.html" style="animation-delay:.1s"><i>'+IM('mosque',52)+'</i><b>مواقيت الصلاة</b></a><a href="/2026/12/adhkar.html" style="animation-delay:.15s"><i>'+IM('beads',52)+'</i><b>الأذكار</b></a></div></div>'+
- '<div class="tqr-cat"><div class="tqr-tb" role="tablist">'+CAT.map(function(c,i){return '<button type="button" role="tab" data-c="'+i+'">'+c[1]+c[0]+'</button>'}).join('')+'</div><div class="tqr-ls" id="tqrLs" hidden></div></div>'+
- '<button type="button" class="tqr-more" id="tqrMore">'+I.tools+' مركز الأدوات</button>';
+ var w=document.createElement('section');w.className='tqr-w mz';w.id='tqrW';
+ var Q=[['/2026/12/quran.html',IM('book',44),'المصحف'],['/2026/12/adhkar.html',IM('beads',44),'الأذكار'],['/2026/12/qibla.html',QIB,'القبلة'],['/2026/12/tasbih.html',TSB,'السبحة'],['/2026/12/my-day.html',IM('wird',44),'وردي']];
+ w.innerHTML='<div class="mz-top"><button type="button" class="mz-city" id="tqrPn">'+I.pin+'<b id="mzCity">الرياض</b><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="mz-date"><b id="mzH"></b><small id="mzG"></small></div><button type="button" class="mz-ub" id="tqrUs" aria-label="حسابي">'+I.user+'</button></div>'+
+ '<div class="mz-hero"><div class="mz-orn"></div><small class="mz-lb" id="mzLb">الصلاة القادمة</small><div class="mz-nm" id="mzN">…</div><div class="mz-at" id="mzAt"></div><div class="mz-cd" id="mzCd">٠٠:٠٠:٠٠</div><div class="mz-bar"><i id="mzBar"></i></div><small class="mz-pv" id="mzPv"></small></div>'+
+ '<div class="mz-list" id="mzList"></div>'+
+ '<button type="button" class="mz-share" id="mzShare"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>شارك مواقيت اليوم</button>'+
+ '<div class="mz-q">'+Q.map(function(q){return '<a href="'+q[0]+'"><i>'+q[1]+'</i><b>'+q[2]+'</b></a>'}).join('')+'</div>'+
+ '<div class="mz-dua"><small id="mzPt">ذكر اليوم</small><p id="tqrPk"></p><em id="tqrPs"></em></div>'+
+ '<button type="button" class="tqr-more" id="tqrMore">'+I.tools+' كل الأدوات</button>';
  anchor.parentNode.insertBefore(w,anchor);
  document.body.classList.add('tqr-home');[].forEach.call(document.querySelectorAll('.tqh h1,.tqw-home .hx h1'),function(h){var d=document.createElement('div');d.className=h.className;d.innerHTML=h.innerHTML;h.parentNode.replaceChild(d,h)});
- $('tqrUs').onclick=function(){sheet('acc')};$('tqrPn').onclick=function(){sheet('city')};
- $('tqrMore').onclick=openTools;
- var tb=w.querySelector('.tqr-tb'),ls=$('tqrLs');
- tb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.getAttribute('data-more')){openTools();return}
-  var i=+b.getAttribute('data-c'),was=b.classList.contains('on');[].forEach.call(tb.querySelectorAll('button'),function(x){x.classList.remove('on')});
-  if(was){ls.hidden=true;return}b.classList.add('on');ls.hidden=false;
-  ls.innerHTML=CAT[i][2].map(function(x,j){return '<a href="'+x[0]+'" style="animation-delay:'+(j*35)+'ms"><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span><em>‹</em></a>'}).join('')});
- var k=PICK[dn(day())%PICK.length];$('tqrPt').textContent=k[0];$('tqrPk').textContent=k[1];$('tqrPs').textContent=k[2];
+ $('tqrUs').onclick=function(){sheet('acc')};$('tqrPn').onclick=function(){sheet('city')};$('tqrMore').onclick=openTools;$('mzShare').onclick=shareCard;
+ var k=PICK[dn(day())%PICK.length];$('mzPt').textContent=k[0]+' اليوم';$('tqrPk').textContent=k[1];$('tqrPs').textContent=k[2];
  if(location.hash==='#tools')openTools();
- window.addEventListener('hashchange',function(){if(location.hash==='#tools')openTools()});
  return true}
-function render(){if(!$('tqrW'))return;var now=Date.now(),k=new Date(now+3*3600e3),h=k.getUTCHours(),hs='';try{hs=HF.format(new Date())}catch(e){}
- $('tqrGr').textContent=k.getUTCDay()===5&&h<12?'جمعة مباركة':(h>=4&&h<12?'صباحك طيب':'مساؤك طيب');
- var DW=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];$('tqrDt').textContent=DW[k.getUTCDay()]+'، '+hs+' — '+city()[0];
- var w=wird();$('tqrP').style.strokeDashoffset=(263.9*(1-w.p/100)).toFixed(1);var pc=$('tqrPc');if(w.p>0){pc.textContent=ar(w.p)+'٪';pc.className='';pc.nextSibling.textContent='من وردك'}else{pc.textContent=ar(0)+'٪';pc.className='';pc.nextSibling.textContent='لم تبدأ بعد'}
- if(w.s>0){$('tqrSkW').hidden=false;$('tqrSk').textContent='🔥 '+ar(w.s)+(w.s===1?' يوم متتالي':w.s<=10?' أيام متتالية':' يومًا متتاليًا')}else $('tqrSkW').hidden=true;
- $('tqrCt').textContent=w.p>=100?'ما شاء الله، أتممت وردك':w.p>0?'أكمل وردي الآن':'ابدأ وردي';
- var t=PT(now),t1=PT(now+864e5),nx=-1;for(var i=0;i<PI.length;i++){if(i!==1&&t[PI[i][1] ]>now){nx=i;break}}
- var tg=nx>=0?t[PI[nx][1]]:t1[0],nm=nx>=0?PI[nx][0]:'الفجر';$('tqrNp').textContent=nm+' '+hm(tg);
- cd();
- $('tqrPr').innerHTML=PI.map(function(p,i){var tm=t[p[1]];return '<div class="'+(i===nx?'on':tm<now&&i!==nx?'ps':'')+'"><i>'+IM(PIM[i],30)+'</i><b>'+p[0]+'</b><small>'+hm(tm)+'</small></div>'}).join('')}
-function cd(){if(!$('tqrRm'))return;var now=Date.now(),t=PT(now),tg=null;for(var i=0;i<PI.length;i++){if(i!==1&&t[PI[i][1] ]>now){tg=t[PI[i][1]];break}}if(!tg)tg=PT(now+864e5)[0];var s=Math.max(0,Math.floor((tg-now)/1000));$('tqrRm').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);if(s===0)setTimeout(render,1500)}
+var QIB='<svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="19" fill="#fbf3df" stroke="#c9a24a" stroke-width="2.2"/><circle cx="24" cy="24" r="14.5" fill="none" stroke="#e6d29d" stroke-width="1"/><path d="M24 9l4.5 15H19.5z" fill="#145c45"/><path d="M24 39l-4.5-15h9z" fill="#d9c690"/><rect x="20.5" y="20.5" width="7" height="7" rx="1" fill="#1b1b1b" stroke="#c9a24a" stroke-width="1"/><path d="M20.5 22.3h7" stroke="#c9a24a" stroke-width="1"/></svg>';
+var TSB='<svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="17" fill="#145c45"/><circle cx="24" cy="24" r="17" fill="none" stroke="#c9a24a" stroke-width="2"/><text x="24" y="29" text-anchor="middle" font-size="14" font-weight="800" fill="#f1dc9f" font-family="Tajawal,sans-serif">٣٣</text><circle cx="24" cy="5" r="2.6" fill="#c9a24a"/></svg>';
+var DWn=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],GMn=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function nxt(now){var t=PT(now),i;for(i=0;i<PI.length;i++){if(i!==1&&t[PI[i][1] ]>now)return {i:i,t:t[PI[i][1]],n:PI[i][0],prev:i===0?PT(now-864e5)[5]:t[PI[i===2?0:i-1][1]],pn:i===0?'العشاء':PI[i===2?0:i-1][0]}}var t1=PT(now+864e5);return {i:0,t:t1[0],n:'الفجر',prev:t[5],pn:'العشاء',tom:1}}
+function render(){if(!$('tqrW'))return;var now=Date.now(),k=new Date(now+3*3600e3),hs='';try{hs=HF.format(new Date())}catch(e){}
+ $('mzCity').textContent=city()[0];$('mzH').textContent=hs;$('mzG').textContent=DWn[k.getUTCDay()]+' '+ar(k.getUTCDate())+' '+GMn[k.getUTCMonth()]+' '+ar(k.getUTCFullYear());
+ var t=PT(now),n=nxt(now),cur=-1;for(var i=0;i<PI.length;i++){if(i!==1&&t[PI[i][1]]<=now)cur=i}
+ $('mzN').textContent=n.n;$('mzAt').textContent=(n.tom?'غدًا ':'')+hm(n.t);
+ $('mzList').innerHTML=PI.map(function(p,i){var tm=t[p[1]],isN=!n.tom&&i===n.i,isC=i===cur&&i!==1,ps=tm<now&&!isC;return '<div class="mz-r'+(isN?' nx':'')+(isC?' cu':'')+(ps?' ps':'')+'"><i>'+IM(PIM[i],32)+'</i><b>'+p[0]+'</b>'+(isN?'<span class="mz-bd">القادمة</span>':isC?'<span class="mz-bd c">الآن</span>':'')+'<em>'+hm(tm)+'</em></div>'}).join('');
+ cd()}
+function cd(){if(!$('mzCd'))return;var now=Date.now(),n=nxt(now),s=Math.max(0,Math.floor((n.t-now)/1000));$('mzCd').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);
+ var tot=n.t-n.prev,el=now-n.prev,f=tot>0?Math.min(1,Math.max(0,el/tot)):0;$('mzBar').style.width=(f*100).toFixed(1)+'%';var m=Math.floor(el/6e4);$('mzPv').textContent='مضى على '+n.pn+' '+(m>=60?ar(Math.floor(m/60))+' س ':'')+ar(m%60)+' د';
+ if(s===0)setTimeout(render,1500)}
+function shareCard(){var L=city(),t=PT(Date.now()),hs='';try{hs=HF.format(new Date())}catch(e){}
+ var cv=document.createElement('canvas'),W=1080,H=1350;cv.width=W;cv.height=H;var x=cv.getContext('2d');
+ var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1d6650');g.addColorStop(.55,'#0f3b2e');g.addColorStop(1,'#071d17');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='rgba(241,220,159,.10)';x.lineWidth=2;for(var yy=60;yy<H;yy+=120)for(var xx=60;xx<W;xx+=120){x.beginPath();x.moveTo(xx,yy-34);x.lineTo(xx+12,yy-12);x.lineTo(xx+34,yy);x.lineTo(xx+12,yy+12);x.lineTo(xx,yy+34);x.lineTo(xx-12,yy+12);x.lineTo(xx-34,yy);x.lineTo(xx-12,yy-12);x.closePath();x.stroke()}
+ x.strokeStyle='#c9a24a';x.lineWidth=4;x.strokeRect(40,40,W-80,H-80);
+ x.direction='rtl';x.textAlign='center';x.fillStyle='#f1dc9f';x.font='800 72px Tajawal, sans-serif';x.fillText('مواقيت الصلاة',W/2,190);
+ x.fillStyle='#ffffff';x.font='700 46px Tajawal, sans-serif';x.fillText(L[0]+' — '+hs,W/2,270);
+ PI.forEach(function(p,i){var y=380+i*135;x.fillStyle=i%2?'rgba(255,255,255,.05)':'rgba(255,255,255,.10)';x.beginPath();if(x.roundRect)x.roundRect(120,y-70,W-240,110,30);else x.rect(120,y-70,W-240,110);x.fill();x.textAlign='right';x.fillStyle='#ffffff';x.font='800 56px Tajawal, sans-serif';x.fillText(p[0],W-170,y+5);x.textAlign='left';x.fillStyle='#f1dc9f';x.fillText(hm(t[p[1]]),170,y+5)});
+ x.textAlign='center';x.fillStyle='#f1dc9f';x.font='700 40px Tajawal, sans-serif';x.fillText('تقويمي 🤍 taqweemi.blogspot.com',W/2,H-90);
+ cv.toBlob(function(b){var f;try{f=new File([b],'mawaqit.png',{type:'image/png'})}catch(e){}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'مواقيت الصلاة اليوم — '+L[0]+'\n'+location.origin}).catch(function(){})}
+  else{var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='mawaqit.png';document.body.appendChild(a);a.click();a.remove()}},'image/png')}
+function geo(){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(function(p){var la=p.coords.latitude,lo=p.coords.longitude,b=0,bd=1e9;C.forEach(function(c,i){var d=(c[1]-la)*(c[1]-la)+(c[2]-lo)*(c[2]-lo);if(d<bd){bd=d;b=i}});var c=C[b];try{localStorage.setItem('tqw_city',JSON.stringify({0:c[0],1:c[1],2:c[2],i:b}))}catch(e){}var s=$('tqrSh');if(s)s.hidden=true;if(HOME)render()},function(){},{timeout:10000,maximumAge:6e5})}
 function clk(){if(!$('tqrTm'))return;var d=new Date(Date.now()+3*3600e3),h=d.getUTCHours(),m=d.getUTCMinutes(),s=d.getUTCSeconds();$('tqrTm').innerHTML=pad(h%12||12)+'<em>:</em>'+pad(m);$('tqrSs').textContent=pad(s);$('tqrAp').textContent=h<12?'ص':'م'}
 var WX={0:['☀️','صحو','🌙'],1:['🌤️','غائم جزئيًا','🌙'],2:['⛅','غائم جزئيًا','☁️'],3:['☁️','غائم','☁️'],45:['🌫️','ضباب'],48:['🌫️','ضباب'],51:['🌦️','رذاذ'],53:['🌦️','رذاذ'],55:['🌦️','رذاذ'],61:['🌧️','مطر خفيف'],63:['🌧️','مطر'],65:['🌧️','مطر غزير'],80:['🌦️','زخات مطر'],81:['🌧️','زخات مطر'],82:['⛈️','زخات قوية'],95:['⛈️','عاصفة رعدية'],96:['⛈️','عاصفة رعدية'],99:['⛈️','عاصفة رعدية']};
 function wxShow(o){if(!$('tqrWx'))return;var c=WX[o.c]||['🌡️','الطقس الآن'],ic=(!o.d&&c[2])?c[2]:c[0];$('tqrWi').textContent=ic;$('tqrWt').textContent=ar(Math.round(o.t))+'°';$('tqrWd').textContent=c[1]+' — '+city()[0]}
 function wx(){if(!$('tqrWx'))return;var L=city(),k='tqw_wx',o=gj(k);if(o&&o.n===L[0]&&Date.now()-o.at<30*60e3){wxShow(o);return}
  fetch('https://api.open-meteo.com/v1/forecast?latitude='+L[1]+'&longitude='+L[2]+'&current=temperature_2m,weather_code,is_day&timezone=auto').then(function(r){return r.json()}).then(function(j){var c=j.current;if(!c)throw 0;var v={n:L[0],at:Date.now(),t:c.temperature_2m,c:c.weather_code,d:c.is_day};try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}wxShow(v)}).catch(function(){if($('tqrWt')){$('tqrWi').textContent='🌡️';$('tqrWt').textContent='';$('tqrWd').textContent='الطقس غير متاح الآن'}})}
-function go(){nav();if(HOME&&build()){render();clk();if(!go.w){go.w=1;wx()}}}
+function go(){nav();if(HOME&&build()){render()}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 setTimeout(go,700);setInterval(render,30000);setInterval(cd,1000);setInterval(clk,1000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
