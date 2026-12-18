@@ -140,8 +140,8 @@ html.tqw-dark .tqr-ring .c{background:#0f1c18;box-shadow:inset 0 0 0 1px #2b4136
 html.tqw-dark .tqr-ring .t{stroke:#22352d}
 html.tqw-dark .tqr-band{background:linear-gradient(100deg,#1a2b24 0%,#164a3a 60%,#0f3b2e 100%)}
 html.tqw-dark .tqr-band h2{color:#f1dc9f}
-html.tqw-dark .tqr-pr b,html.tqw-dark .tqr-np{background:#0f3326}
-html.tqw-dark .tqr-x0,html.tqw-dark .tqr-ring small,html.tqw-dark .tqr-ls small{color:#a9b8b0}
+html.tqw-dark .tqr-np{background:#0f3326}
+html.tqw-dark .tqr-pr b,html.tqw-dark .tqr-ring small,html.tqw-dark .tqr-ls small{color:#a9b8b0}
 html.tqw-dark .tqr-pr .on{background:#1f3a2f}
 html.tqw-dark .tqr-sc a.hl{background:#143a2d}
 html.tqw-dark .tqr-ib button,html.tqw-dark .tqr-tb button{color:#e3ebe6}
@@ -151,7 +151,17 @@ html.tqw-dark .tqr-ls a:hover{background:#18291f}
 html.tqw-dark .tqr-chip{background:#1f3a2f;border-color:#2b4136;color:#f1dc9f}
 html.tqw-dark .tqr-st div{background:#18291f;border-color:#2b4136}
 html.tqw-dark .tqr-row{border-color:#22352d}
-html.tqw-dark body.tqr-home .tqw-nav{background:rgba(11,21,18,.92)!important}
+html.tqw-dark body.tqr-home .tqw-nav{background:rgba(11,21,18,.92)!important;box-shadow:0 1px 0 #22352d!important}
+html.tqw-dark body.tqr-home .tqw-nav .tqw-mode,html.tqw-dark body.tqr-home .tqw-nav .tqw-bell{background:#12211c!important;border-color:#2b4136!important;color:#f1dc9f!important}
+html.tqw-dark .tqr-top p,html.tqw-dark .tqr-pick small{color:#cdb98d}
+html.tqw-dark .tqr-pr small{color:#9fb0a8}
+html.tqw-dark .tqr-pr .on b{color:#f1dc9f}html.tqw-dark .tqr-pr .on small{color:#e6d29d}
+html.tqw-dark .tqr-more{color:#f1dc9f!important}
+html.tqw-dark .tqr-pick h3 span,html.tqw-dark .tqr-chip{background:#1f3a2f;border-color:#2b4136;color:#f1dc9f}
+html.tqw-dark .tqr-bn a,html.tqw-dark .tqr-bn button{color:#9fb0a8}
+html.tqw-dark .tqr-bn .on{color:#f1dc9f}
+html.tqw-dark .tqr-sc i{background:#1f3a2f;color:#f1dc9f}
+html.tqw-dark .tqr-ib button{color:#f1dc9f}
 html.tqw-dark body.tqr-home .tqw-nav .lg span{color:#f1dc9f!important}
 </style>
 <script>//<![CDATA[
