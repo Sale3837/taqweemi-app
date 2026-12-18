@@ -59,8 +59,8 @@ var s=document.createElement('section');s.className='thub';s.innerHTML=h;
 s.className='thub th-in';var fr=hero.querySelector('.fr');if(fr)hero.insertBefore(s,fr);else hero.appendChild(s);
 var c=document.createElement('section');c.className='thub';c.innerHTML='<div class="th-h"><h2>🗂 خدمات تقويمي</h2><small>اختر القسم</small></div><div class="th-tb" role="tablist">'+G.map(function(g,i){return '<button type="button" role="tab" data-i="'+i+'"'+(i===0?' class="on"':'')+'>'+g[1]+' '+g[0]+'</button>'}).join('')+'</div><div class="th-ls" id="thLs"></div>';
 hero.parentNode.insertBefore(c,hero.nextSibling);
-var ls=c.querySelector('#thLs');function show(i){ls.innerHTML=G[i][2].map(function(x,j){return '<a href="'+x[0]+'" style="animation-delay:'+(j*40)+'ms"><span class="e">'+x[1]+'</span><span><b>'+x[2]+'</b><small>'+x[3]+'</small></span></a>'}).join('');try{localStorage.setItem('tqw_hubtab',i)}catch(e){}}
-var st=0;try{st=+localStorage.getItem('tqw_hubtab')||0}catch(e){}if(!G[st])st=0;
+var ls=c.querySelector('#thLs');function show(i){ls.innerHTML=G[i][2].map(function(x,j){return '<a href="'+x[0]+'" style="animation-delay:'+(j*40)+'ms"><span class="e">'+x[1]+'</span><span><b>'+x[2]+'</b><small>'+x[3]+'</small></span></a>'}).join('');}
+var st=0;
 [].forEach.call(c.querySelectorAll('.th-tb button'),function(b){b.classList.toggle('on',+b.getAttribute('data-i')===st);b.addEventListener('click',function(){[].forEach.call(c.querySelectorAll('.th-tb button'),function(x){x.classList.remove('on')});b.classList.add('on');try{b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}catch(e){}show(+b.getAttribute('data-i'))})});
 show(st);document.body.classList.add('tqw-hub-on');
 }
