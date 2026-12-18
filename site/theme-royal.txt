@@ -18,11 +18,26 @@ body.tqr-home .tqw-nav .tqw-mode,body.tqr-home .tqw-nav .tqw-bell{background:#ff
 .tqr-ib button{width:46px;height:46px;border-radius:50%;border:1px solid #e0d2b0;background:#fffdf8;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#0f3b2e;padding:0;transition:transform .2s,box-shadow .2s}
 .tqr-ib button:active{transform:scale(.94)}
 .tqr-ib svg{width:22px;height:22px}
+.tqr-clk{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;margin:0 0 14px;border-radius:24px;background:linear-gradient(160deg,#fffdf8,#f7efdb);border:1px solid #e6d7b3;box-shadow:0 18px 36px -32px rgba(15,59,46,.6);overflow:hidden;animation:tqrIn .5s both}
+.tqr-cl{padding:12px 16px;border-left:1px solid #eadfbf}
+.tqr-cl small,.tqr-wx small{display:block;font-size:12.5px;font-weight:800;color:#6f5a32}
+.tqr-tm{display:flex;align-items:flex-end;gap:6px;direction:ltr;justify-content:flex-end}
+.tqr-tm b{font-size:clamp(34px,10vw,46px);font-weight:800;color:#0f3b2e;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.tqr-tm b em{font-style:normal;color:#c9a24a;animation:tqrBl 1s steps(2) infinite}
+.tqr-tm span{display:flex;flex-direction:column;align-items:center;line-height:1.1;padding-bottom:3px}
+.tqr-tm i{font-style:normal;font-size:15px;font-weight:800;color:#b38a2e;font-variant-numeric:tabular-nums}
+.tqr-tm u{text-decoration:none;font-size:12px;font-weight:800;color:#6f5a32}
+.tqr-wx{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.tqr-wi{font-size:34px;line-height:1}
+.tqr-wx b{display:block;font-size:24px;font-weight:800;color:#0f3b2e;line-height:1.1}
+@keyframes tqrBl{50%{opacity:.25}}
+html.tqw-dark .tqr-clk{background:#12211c;border-color:#2b4136}html.tqw-dark .tqr-cl{border-color:#2b4136}html.tqw-dark .tqr-tm b,html.tqw-dark .tqr-wx b{color:#f1dc9f}html.tqw-dark .tqr-cl small,html.tqw-dark .tqr-wx small,html.tqw-dark .tqr-tm u{color:#cdb98d}
+@media(min-width:760px){.tqr-clk{max-width:560px}}
 .tqr-card{position:relative;border-radius:30px;background:#fffdf8;border:1.5px solid #dcc590;box-shadow:0 30px 60px -38px rgba(15,59,46,.55),0 2px 0 rgba(255,255,255,.8) inset;overflow:hidden;animation:tqrIn .6s both}
 .tqr-band{position:relative;padding:18px 20px 16px;background:linear-gradient(270deg,#f6eedb 0%,#eef1e8 42%,#5f9c86 68%,#1d6650 84%,#0f3b2e 100%);overflow:hidden}
 .tqr-band:after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 3l7 14 14 7-14 7-7 14-7-14-14-7 14-7z' fill='none' stroke='%23c9a24a' stroke-opacity='.22'/%3E%3C/svg%3E");opacity:.8;pointer-events:none;-webkit-mask:linear-gradient(270deg,transparent 45%,#000);mask:linear-gradient(270deg,transparent 45%,#000)}
 .tqr-band h2{position:relative;margin:0;font-size:clamp(21px,5.6vw,27px);font-weight:800;color:#0f3b2e}
-.tqr-body{position:relative;display:grid;grid-template-columns:auto 1fr;gap:16px 18px;padding:18px 18px 18px;align-items:center;background:radial-gradient(120% 80% at 90% 10%,#fbf3df 0%,rgba(251,243,223,0) 60%)}
+.tqr-body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 90 C80 60 160 70 230 86 C300 102 350 80 400 70 L400 120 L0 120Z' fill='%23efdcae' fill-opacity='.45'/%3E%3Cpath d='M0 104 C90 84 170 96 250 106 C320 114 360 100 400 96 L400 120 L0 120Z' fill='%23e6cd92' fill-opacity='.4'/%3E%3C/svg%3E"),radial-gradient(120% 80% at 90% 10%,#fbf3df 0%,rgba(251,243,223,0) 60%)!important;background-repeat:no-repeat!important;background-size:100% 46%,auto!important;background-position:bottom,0 0!important;position:relative;display:grid;grid-template-columns:auto 1fr;gap:16px 18px;padding:18px 18px 18px;align-items:center;background:radial-gradient(120% 80% at 90% 10%,#fbf3df 0%,rgba(251,243,223,0) 60%)}
 .tqr-ring{position:relative;width:150px;height:150px}
 .tqr-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .tqr-ring .t{fill:none;stroke:#efe4c8;stroke-width:9}
@@ -31,11 +46,12 @@ body.tqr-home .tqw-nav .tqw-mode,body.tqr-home .tqw-nav .tqw-bell{background:#ff
 .tqr-ring .c{position:absolute;inset:16px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#fff,#f8f1e1);box-shadow:inset 0 0 0 1px #eadcb8;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .tqr-ring b{font-size:34px;font-weight:800;color:#0f3b2e;line-height:1;font-variant-numeric:tabular-nums}
 .tqr-ring small{font-size:13.5px;font-weight:700;color:#5d6b64;margin-top:4px}
-.tqr-np{border-radius:22px;padding:14px 14px 12px;background:linear-gradient(160deg,#165442,#0a2a21);color:#fff;box-shadow:0 0 0 1px rgba(241,220,159,.4) inset,0 16px 30px -20px #0a2a21;text-align:center}
-.tqr-np small{display:block;font-size:13px;font-weight:700;color:#cfe0d8}
-.tqr-np b{display:block;font-size:clamp(17px,5vw,25px);font-weight:800;color:#fff;margin:2px 0 6px;line-height:1.25;white-space:nowrap}
-.tqr-cd{display:block;direction:ltr;font-size:clamp(24px,7vw,32px);font-weight:800;color:#f1dc9f;font-variant-numeric:tabular-nums;letter-spacing:.5px;line-height:1.1}
-.tqr-np .tqr-cl{font-size:12px;margin-top:3px;color:#f6e7bd}
+.tqr-np{text-align:right;padding:2px 0}
+.tqr-np small{display:block;font-size:14px;font-weight:700;color:#4f5c56}
+.tqr-np b{display:block;font-size:clamp(22px,6.4vw,30px);font-weight:800;color:#0f3b2e;margin:2px 0 8px;line-height:1.2;white-space:nowrap}
+.tqr-cd{display:inline-flex;align-items:center;gap:6px;font-size:clamp(16px,4.6vw,20px);font-weight:800;color:#5f4a1c;background:#fbf4e2;border:1px solid #e3cf9c;border-radius:99px;padding:4px 12px;font-variant-numeric:tabular-nums}
+.tqr-cd em{font-style:normal;font-size:12.5px;color:#6f5a32}
+.tqr-cd span{direction:ltr}
 .tqr-sk{grid-column:1/-1;text-align:center;margin-top:-4px}
 .tqr-ring b.tqr-s2{font-size:22px}
 .tqr-chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:#6b5420;background:#fbf4e2;border:1px solid #ead9ad;border-radius:99px;padding:4px 11px;font-variant-numeric:tabular-nums}
@@ -46,7 +62,7 @@ body.tqr-home .tqw-nav .tqw-mode,body.tqr-home .tqw-nav .tqw-bell{background:#ff
 .tqr-pr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:6px 12px 16px;border-top:1px solid #f0e6cf;margin:0 6px}
 .tqr-pr div{text-align:center;padding:10px 2px 8px;border-radius:18px;transition:background .3s}
 .tqr-pr i{display:flex;justify-content:center;color:#b38a2e;margin-bottom:4px}
-.tqr-pr i svg{width:24px;height:24px}
+.tqr-pr i svg{width:28px;height:28px}
 .tqr-pr b{display:block;font-size:13.5px;font-weight:800;color:#3d4a44}
 .tqr-pr small{display:block;font-size:12px;font-weight:700;color:#7d857f;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tqr-pr .on{background:linear-gradient(180deg,#fbf1d9,#f6e7c2);box-shadow:inset 0 0 0 1px #e6d29d}
@@ -68,7 +84,9 @@ body.tqr-home .tqw-nav .tqw-mode,body.tqr-home .tqw-nav .tqw-bell{background:#ff
 .tqr-sc a.hl{background:linear-gradient(160deg,#eef6f1,#e2efe8);border-color:#1d6650;box-shadow:0 0 0 1px #1d6650 inset,0 16px 30px -24px rgba(15,59,46,.7)}
 .tqr-sc i{flex:none;width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#fbf3df,#f0e0b6);color:#0f5a40}
 .tqr-sc a.hl i{background:linear-gradient(160deg,#1d6650,#0b3127);color:#f1dc9f}
-.tqr-sc i svg{width:28px;height:28px}
+.tqr-sc i svg{width:40px;height:40px}
+.tqr-sc i{background:none!important;width:54px;height:54px}
+.tqr-sc a.hl i{background:none!important}
 .tqr-sc b{font-size:16.5px;font-weight:800;color:#0f3b2e;line-height:1.3}
 .tqr-cat{margin-top:16px;border-radius:24px;background:#fffdf8;border:1px solid #e6d7b3;padding:6px}
 .tqr-tb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
@@ -92,6 +110,19 @@ body.tqr-home .tqw-nav .tqw-mode,body.tqr-home .tqw-nav .tqw-bell{background:#ff
 .tqr-more svg{width:20px;height:20px;flex:none}
 body.tqr-home .tqw-nav .lg span{display:inline!important}
 .tqr-bn{display:none}
+.tqr-ts>div{max-height:86vh;display:flex;flex-direction:column}
+.tqr-ts input{width:100%;box-sizing:border-box;font:700 16px Tajawal,sans-serif;padding:13px 16px;border-radius:16px;border:1.5px solid #e0d2b0;background:#fff;color:#0f3b2e;outline:none;margin-bottom:8px}
+.tqr-ts input:focus{border-color:#c9a24a;box-shadow:0 0 0 3px rgba(201,162,74,.2)}
+.tqr-tl{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.tqr-tl .ct{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:#6f5a32;margin:12px 2px 4px}
+.tqr-tl .ct svg{width:16px;height:16px;color:#b38a2e}
+.tqr-tl a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 8px;border-radius:14px;border-bottom:1px solid #f2eadb;text-decoration:none;color:inherit}
+.tqr-tl strong{display:block;font-size:15.5px;font-weight:800;color:#0f3b2e}
+.tqr-tl small{display:block;font-size:12.5px;color:#56605b;font-weight:600}
+.tqr-tl em{font-style:normal;color:#b38a2e;font-size:20px}
+.tqr-tl .no{text-align:center;color:#1d6650;font-weight:800;padding:20px 0}
+html.tqw-dark .tqr-ts input{background:#0f1c18;border-color:#2b4136;color:#e3ebe6}
+html.tqw-dark .tqr-tl strong{color:#f1dc9f}html.tqw-dark .tqr-tl small{color:#a9b8b0}html.tqw-dark .tqr-tl .ct{color:#cdb98d}html.tqw-dark .tqr-tl a{border-color:#22352d}
 body.tqr-home .tqw-home .gr:not(.tqr-all)>a:nth-child(n+7){display:none!important}
 .tqr-gm{display:block;width:calc(100% - 32px);max-width:420px;margin:4px auto 18px;border:1.5px solid #dcc590;background:#fffdf8;color:#0f3b2e;border-radius:99px;padding:13px;font:800 15.5px Tajawal,sans-serif;cursor:pointer}
 html.tqw-dark .tqr-gm{background:#12211c;border-color:#2b4136;color:#f1dc9f}
@@ -136,12 +167,12 @@ html.tqw-dark body.tqr{background:#0b1512!important}
 html.tqw-dark .tqr-w,html.tqw-dark .tqr-sh>div{color:#e3ebe6}
 html.tqw-dark .tqr-top .tqr-h1,html.tqw-dark .tqr-np b,html.tqw-dark .tqr-ring b,html.tqw-dark .tqr-pick p,html.tqw-dark .tqr-pick h3,html.tqw-dark .tqr-sc b,html.tqw-dark .tqr-ls b,html.tqw-dark .tqr-sh h3,html.tqw-dark .tqr-st b{color:#f1dc9f}
 html.tqw-dark .tqr-card,html.tqw-dark .tqr-pick,html.tqw-dark .tqr-sc a,html.tqw-dark .tqr-cat,html.tqw-dark .tqr-more,html.tqw-dark .tqr-ib button,html.tqw-dark .tqr-sh>div,html.tqw-dark .tqr-bn{background:#12211c;border-color:#2b4136}
-html.tqw-dark .tqr-body{background:none}
+html.tqw-dark .tqr-body{background:none!important}
 html.tqw-dark .tqr-ring .c{background:#0f1c18;box-shadow:inset 0 0 0 1px #2b4136}
 html.tqw-dark .tqr-ring .t{stroke:#22352d}
 html.tqw-dark .tqr-band{background:linear-gradient(100deg,#1a2b24 0%,#164a3a 60%,#0f3b2e 100%)}
 html.tqw-dark .tqr-band h2{color:#f1dc9f}
-html.tqw-dark .tqr-np{background:#0f3326}
+html.tqw-dark .tqr-np small{color:#a9b8b0}html.tqw-dark .tqr-cd{background:#1f3a2f;border-color:#2b4136;color:#f1dc9f}html.tqw-dark .tqr-cd em{color:#cdb98d}
 html.tqw-dark .tqr-pr b,html.tqw-dark .tqr-ring small,html.tqw-dark .tqr-ls small{color:#a9b8b0}
 html.tqw-dark .tqr-pr .on{background:#1f3a2f}
 html.tqw-dark .tqr-sc a.hl{background:#143a2d}
@@ -197,6 +228,18 @@ var I={
  dome:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c-1 2-6 3-6 8h12c0-5-5-6-6-8zM5 12v7h14v-7M3 19h18M12 2v2"/></svg>',
  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 8.5 10.5z"/><path d="M17 4v3M15.5 5.5h3"/></svg>'
 };
+var CI={
+ book:'<svg viewBox="0 0 48 48"><path d="M10 7h24a4 4 0 0 1 4 4v29a2 2 0 0 1-2 2H12a4 4 0 0 1-4-4V9a2 2 0 0 1 2-2z" fill="#145c45"/><path d="M12 38h24v4H12a2 2 0 0 1 0-4z" fill="#efe2c2"/><rect x="14" y="10" width="20" height="25" rx="2" fill="#1d6e54" stroke="#d9b866" stroke-width="1.3"/><path d="M24 15l2.2 4.1 4.6.7-3.4 3.2.9 4.6-4.3-2.2-4.3 2.2.9-4.6-3.4-3.2 4.6-.7z" fill="#e9cf8a"/><path d="M30 38v8l-2-1.6-2 1.6v-8z" fill="#c9a24a"/></svg>',
+ wird:'<svg viewBox="0 0 48 48"><rect x="8" y="9" width="28" height="33" rx="4" fill="#fbf6ea" stroke="#d9c690" stroke-width="1.5"/><rect x="8" y="9" width="28" height="8" rx="4" fill="#c9a24a"/><rect x="14" y="5" width="3" height="8" rx="1.5" fill="#8a6d2a"/><rect x="27" y="5" width="3" height="8" rx="1.5" fill="#8a6d2a"/><path d="M13 24l2 2 3-3.5M13 31l2 2 3-3.5" stroke="#1d6650" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 25h9M21 32h7" stroke="#c4b48a" stroke-width="2" stroke-linecap="round"/><circle cx="36" cy="36" r="8.5" fill="#145c45" stroke="#fffdf8" stroke-width="2"/><path d="M32.3 36.2l2.6 2.6 4.8-5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ mosque:'<svg viewBox="0 0 48 48"><rect x="6" y="16" width="4" height="26" fill="#1d6650"/><path d="M8 9l2.5 7h-5z" fill="#c9a24a"/><rect x="38" y="16" width="4" height="26" fill="#1d6650"/><path d="M40 9l2.5 7h-5z" fill="#c9a24a"/><path d="M24 8c-1.5 3-10 5-10 13h20c0-8-8.5-10-10-13z" fill="#1d6e54"/><path d="M24 4v4" stroke="#c9a24a" stroke-width="2" stroke-linecap="round"/><rect x="12" y="21" width="24" height="21" fill="#f3e6c4"/><path d="M12 21h24" stroke="#c9a24a" stroke-width="1.5"/><path d="M20 42v-8a4 4 0 0 1 8 0v8z" fill="#c9a24a"/><path d="M15 28v-1a1.5 1.5 0 0 1 3 0v1zM30 28v-1a1.5 1.5 0 0 1 3 0v1z" fill="#c9a24a"/><rect x="4" y="41" width="40" height="3" rx="1.5" fill="#a88a45"/></svg>',
+ beads:'<svg viewBox="0 0 48 48"><g fill="#fdf8ec" stroke="#d8c48e" stroke-width="1"><circle cx="24" cy="6" r="3"/><circle cx="31" cy="8" r="3"/><circle cx="36" cy="13" r="3"/><circle cx="38" cy="20" r="3"/><circle cx="36" cy="27" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="12" cy="13" r="3"/><circle cx="10" cy="20" r="3"/><circle cx="12" cy="27" r="3"/><circle cx="17" cy="32" r="3"/><circle cx="31" cy="32" r="3"/></g><circle cx="24" cy="34" r="3.2" fill="#c9a24a"/><path d="M24 37v3" stroke="#c9a24a" stroke-width="2"/><path d="M21 40h6l2 6h-10z" fill="#c9a24a"/><path d="M22 41l-1 5M24 41v5M26 41l1 5" stroke="#a88a45" stroke-width=".8"/></svg>',
+ lantern:'<svg viewBox="0 0 32 32"><path d="M16 2v3" stroke="#a88a45" stroke-width="1.6" stroke-linecap="round"/><path d="M12 5h8l1.5 3.5h-11z" fill="#c9a24a"/><path d="M11 9h10c1.2 3 1.2 11 0 15H11c-1.2-4-1.2-12 0-15z" fill="#f6d98a" stroke="#a88a45" stroke-width="1.2"/><path d="M16 13c-1.5 2-1.5 4 0 6 1.5-2 1.5-4 0-6z" fill="#e8862c"/><rect x="10" y="24" width="12" height="3" rx="1" fill="#c9a24a"/></svg>',
+ sunrise:'<svg viewBox="0 0 32 32"><path d="M7 22a9 9 0 0 1 18 0z" fill="#f4b740"/><path d="M16 6v4M7 11l2.4 2.4M25 11l-2.4 2.4M3 17h3M26 17h3" stroke="#e9a52a" stroke-width="1.8" stroke-linecap="round"/><path d="M3 22h26M7 26h18" stroke="#c9a24a" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ sun:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="6.5" fill="#f4a93a"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8" stroke="#e9a52a" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ sunlow:'<svg viewBox="0 0 32 32"><path d="M8 21a8 8 0 0 1 16 0z" fill="#f0b25a"/><path d="M16 8v3M8.5 12l2 2M23.5 12l-2 2" stroke="#e39b35" stroke-width="1.8" stroke-linecap="round"/><path d="M3 21h26M8 25h16" stroke="#c9a24a" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ dome:'<svg viewBox="0 0 32 32"><circle cx="16" cy="13" r="8" fill="#f2b07a" opacity=".55"/><path d="M16 5c-1 2-7 4-7 9h14c0-5-6-7-7-9z" fill="#c9a24a"/><rect x="8" y="14" width="16" height="10" fill="#e8cf95"/><path d="M14 24v-4a2 2 0 0 1 4 0v4z" fill="#a88a45"/><path d="M5 25h22" stroke="#a88a45" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ moon:'<svg viewBox="0 0 32 32"><path d="M22 23a10 10 0 0 1-11-15 10 10 0 1 0 11 15z" fill="#2e3f73"/><path d="M22 23a10 10 0 0 1-11-15c-1 6 3 13 11 15z" fill="#d9b866"/><path d="M24 6l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1L21 9l2.1-.9z" fill="#e9cf8a"/></svg>'
+};
 /* prayer times (Umm al-Qura style calc, same as site) */
 var C=[['الرياض',24.7136,46.6753],['جدة',21.4858,39.1925],['مكة المكرمة',21.4225,39.8262],['المدينة المنورة',24.4672,39.6024],['الدمام',26.4207,50.0888],['الخبر',26.2172,50.1971],['الأحساء',25.3833,49.5864],['القطيف',26.5196,50.0115],['الجبيل',27.0046,49.6460],['الطائف',21.2703,40.4158],['بريدة',26.3260,43.9750],['عنيزة',26.0840,43.9940],['حائل',27.5114,41.7208],['تبوك',28.3835,36.5662],['أبها',18.2164,42.5053],['خميس مشيط',18.3060,42.7290],['جازان',16.8892,42.5511],['نجران',17.4924,44.1277],['الباحة',20.0129,41.4677],['ينبع',24.0895,38.0618],['سكاكا',29.9697,40.2064],['عرعر',30.9753,41.0381],['حفر الباطن',28.4328,45.9708],['الخرج',24.1556,47.3346],['المجمعة',25.9036,45.3456]];
 var rad=function(x){return x*Math.PI/180},deg=function(x){return x*180/Math.PI};
@@ -230,7 +273,7 @@ function nav(){if(document.querySelector('.tqr-bn'))return;var cur=HOME?'h':/my-
  n.innerHTML='<a href="/" class="'+(cur==='h'?'on':'')+'">'+I.home+'الرئيسية</a><a href="/2026/12/my-day.html" class="'+(cur==='w'?'on':'')+'">'+I.wird+'وردي</a><a href="/2026/12/prayer-times.html" class="'+(cur==='p'?'on':'')+'">'+I.mosque+'الصلاة</a><a href="/#tools">'+I.tools+'الأدوات</a><button type="button" data-acc="1">'+I.user+'حسابي</button>';
  document.body.appendChild(n);document.body.classList.add('tqr');
  n.querySelector('[data-acc]').onclick=function(){sheet('acc')};
- n.querySelector('a[href="/#tools"]').onclick=function(e){if(HOME){e.preventDefault();openTools()}}}
+}
 /* sheet: account / city */
 function sheet(mode){var s=$('tqrSh');if(!s){s=document.createElement('div');s.id='tqrSh';s.className='tqr-sh';document.body.appendChild(s);s.addEventListener('click',function(e){if(e.target===s)s.hidden=true})}
  var w=wird(),L=city(),ci=-1;C.forEach(function(c,i){if(c[0]===L[0])ci=i});
@@ -239,9 +282,14 @@ function sheet(mode){var s=$('tqrSh');if(!s){s=document.createElement('div');s.i
  '<div class="tqr-row"><span>📍 المدينة</span><select id="tqrCity">'+opts+'</select></div>'+(mode==='city'?'':'<div class="tqr-row"><span>🌙 الوضع الداكن</span><button type="button" id="tqrDk">تبديل</button></div><div class="tqr-row"><span>✅ وردي اليومي</span><a href="/2026/12/my-day.html">افتح</a></div>')+
  '<p style="margin:12px 0 0;font-size:12.5px;color:#7d857f;font-weight:600">بياناتك محفوظة على جهازك فقط 🤍</p></div>';
  s.hidden=false;
- $('tqrCity').onchange=function(){var i=+this.value,c=C[i];try{localStorage.setItem('tqw_city',JSON.stringify({0:c[0],1:c[1],2:c[2],i:i}))}catch(e){}if(HOME)render()};
+ $('tqrCity').onchange=function(){var i=+this.value,c=C[i];try{localStorage.setItem('tqw_city',JSON.stringify({0:c[0],1:c[1],2:c[2],i:i}))}catch(e){}if(HOME){render();wx()}};
  var dk=$('tqrDk');if(dk)dk.onclick=function(){toggleDark()}}
 function gmore(){var gr=document.querySelector('.tqw-home .gr');if(!gr||document.querySelector('.tqr-gm'))return;var n=gr.children.length;if(n<=6)return;var b=document.createElement('button');b.type='button';b.className='tqr-gm';var set=function(){b.textContent=gr.classList.contains('tqr-all')?'عرض أقل ▲':'عرض المزيد ('+ar(n-6)+') ▼'};set();b.onclick=function(){gr.classList.toggle('tqr-all');set()};gr.parentNode.insertBefore(b,gr.nextSibling);var inp=document.querySelector('.tsh input');if(inp)inp.addEventListener('input',function(){if(inp.value.trim()){gr.classList.add('tqr-all');b.hidden=true}else{gr.classList.remove('tqr-all');b.hidden=false;set()}})}
+function tsheet(){var s=$('tqrTs');if(!s){s=document.createElement('div');s.id='tqrTs';s.className='tqr-sh tqr-ts';document.body.appendChild(s);s.addEventListener('click',function(e){if(e.target===s)s.hidden=true})}
+ s.innerHTML='<div><div class="gp"></div><h3>وش تبغى؟</h3><input type="search" id="tqrTq" placeholder="🔎 ابحث: الراتب، القبلة، رمضان، العمر…" autocomplete="off"><div class="tqr-tl" id="tqrTl"></div></div>';s.hidden=false;
+ var list=$('tqrTl'),q=$('tqrTq');function draw(){var v=q.value.trim(),h='',n=0;CAT.forEach(function(c){var it=c[2].filter(function(x){return !v||(x[1]+' '+x[2]+' '+c[0]).indexOf(v)>=0});if(!it.length)return;n+=it.length;h+='<b class="ct">'+c[1]+c[0]+'</b>'+it.map(function(x){return '<a href="'+x[0]+'"><span><strong>'+x[1]+'</strong><small>'+x[2]+'</small></span><em>‹</em></a>'}).join('')});list.innerHTML=n?h:'<p class="no">ما لقينا شي بهذا الاسم، جرّب كلمة ثانية 🌿</p>'}
+ q.addEventListener('input',draw);draw();setTimeout(function(){try{q.focus()}catch(e){}},250)}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="/#tools"]');if(!a)return;e.preventDefault();tsheet()});
 function openTools(){gmore();document.body.classList.add('tqr-tools');var h=document.querySelector('.tqw-home');if(h)setTimeout(function(){h.scrollIntoView({behavior:'smooth',block:'start'})},60)}
 /* home */
 var PICK=[
@@ -267,11 +315,12 @@ var PI=[['الفجر',0,'lantern'],['الشروق',1,'sunrise'],['الظهر',2,
 function build(){if($('tqrW'))return true;var anchor=document.querySelector('.tqh')||document.querySelector('.tqw-home');if(!anchor)return false;
  var w=document.createElement('section');w.className='tqr-w';w.id='tqrW';
  w.innerHTML='<div class="tqr-top"><div><div class="tqr-h1" id="tqrGr">مرحبًا بك</div><p id="tqrDt"></p></div><div class="tqr-ib"><button type="button" id="tqrUs" aria-label="حسابي">'+I.user+'</button><button type="button" id="tqrPn" aria-label="المدينة">'+I.pin+'</button></div></div>'+
+ '<div class="tqr-clk"><div class="tqr-cl"><small>الساعة الآن</small><div class="tqr-tm"><b id="tqrTm">٠٠<em>:</em>٠٠</b><span><i id="tqrSs">٠٠</i><u id="tqrAp">ص</u></span></div></div><div class="tqr-wx" id="tqrWx"><span class="tqr-wi" id="tqrWi">⛅</span><div><b id="tqrWt">…</b><small id="tqrWd">جارٍ تحميل الطقس…</small></div></div></div>'+
  '<div class="tqr-card"><div class="tqr-band"><h2>يومك أجمل مع تقويمي</h2></div><div class="tqr-body"><div class="tqr-ring"><svg viewBox="0 0 100 100"><defs><linearGradient id="tqrG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a8a68"/><stop offset="1" stop-color="#0b3127"/></linearGradient></defs><circle class="o" cx="50" cy="50" r="48.5"/><circle class="t" cx="50" cy="50" r="42"/><circle class="p" id="tqrP" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div class="c"><b id="tqrPc">٠٪</b><small>من وردك</small></div></div>'+
- '<div class="tqr-np"><small>الصلاة القادمة</small><b id="tqrNp">جارٍ تحميل مواقيت الصلاة…</b><span class="tqr-cd" id="tqrRm">--:--:--</span><small class="tqr-cl">متبقي على الأذان</small></div><div class="tqr-sk" id="tqrSkW" hidden><span class="tqr-chip" id="tqrSk"></span></div>'+
+ '<div class="tqr-np"><small>الصلاة القادمة</small><b id="tqrNp">جارٍ تحميل مواقيت الصلاة…</b><span class="tqr-cd"><em>متبقي</em><span id="tqrRm">٠٠:٠٠:٠٠</span></span></div><div class="tqr-sk" id="tqrSkW" hidden><span class="tqr-chip" id="tqrSk"></span></div>'+
  '<a class="tqr-cta" href="/2026/12/my-day.html"><span id="tqrCt">أكمل وردي الآن</span>'+I.arrow+'</a></div><div class="tqr-pr" id="tqrPr"></div></div>'+
  '<div class="tqr-g2"><div class="tqr-pick"><h3>اختيار اليوم <span id="tqrPt"></span></h3><p id="tqrPk"></p><small id="tqrPs"></small></div>'+
- '<div class="tqr-sc"><a class="hl" href="/2026/12/my-day.html"><i>'+I.wird+'</i><b>وردي اليومي</b></a><a href="/2026/12/quran.html" style="animation-delay:.05s"><i>'+I.book+'</i><b>المصحف</b></a><a href="/2026/12/prayer-times.html" style="animation-delay:.1s"><i>'+I.mosque+'</i><b>مواقيت الصلاة</b></a><a href="/2026/12/adhkar.html" style="animation-delay:.15s"><i>'+I.beads+'</i><b>الأذكار</b></a></div></div>'+
+ '<div class="tqr-sc"><a class="hl" href="/2026/12/my-day.html"><i>'+CI.wird+'</i><b>وردي اليومي</b></a><a href="/2026/12/quran.html" style="animation-delay:.05s"><i>'+CI.book+'</i><b>المصحف</b></a><a href="/2026/12/prayer-times.html" style="animation-delay:.1s"><i>'+CI.mosque+'</i><b>مواقيت الصلاة</b></a><a href="/2026/12/adhkar.html" style="animation-delay:.15s"><i>'+CI.beads+'</i><b>الأذكار</b></a></div></div>'+
  '<div class="tqr-cat"><div class="tqr-tb" role="tablist">'+CAT.map(function(c,i){return '<button type="button" role="tab" data-c="'+i+'">'+c[1]+c[0]+'</button>'}).join('')+'</div><div class="tqr-ls" id="tqrLs" hidden></div></div>'+
  '<button type="button" class="tqr-more" id="tqrMore">'+I.tools+' مركز الأدوات</button>';
  anchor.parentNode.insertBefore(w,anchor);
@@ -296,11 +345,16 @@ function render(){if(!$('tqrW'))return;var now=Date.now(),k=new Date(now+3*3600e
  var t=PT(now),t1=PT(now+864e5),nx=-1;for(var i=0;i<PI.length;i++){if(i!==1&&t[PI[i][1] ]>now){nx=i;break}}
  var tg=nx>=0?t[PI[nx][1]]:t1[0],nm=nx>=0?PI[nx][0]:'الفجر';$('tqrNp').textContent=nm+' '+hm(tg);
  cd();
- $('tqrPr').innerHTML=PI.map(function(p,i){var tm=t[p[1]];return '<div class="'+(i===nx?'on':tm<now&&i!==nx?'ps':'')+'"><i>'+I[p[2]]+'</i><b>'+p[0]+'</b><small>'+hm(tm)+'</small></div>'}).join('')}
+ $('tqrPr').innerHTML=PI.map(function(p,i){var tm=t[p[1]];return '<div class="'+(i===nx?'on':tm<now&&i!==nx?'ps':'')+'"><i>'+CI[p[2]]+'</i><b>'+p[0]+'</b><small>'+hm(tm)+'</small></div>'}).join('')}
 function cd(){if(!$('tqrRm'))return;var now=Date.now(),t=PT(now),tg=null;for(var i=0;i<PI.length;i++){if(i!==1&&t[PI[i][1] ]>now){tg=t[PI[i][1]];break}}if(!tg)tg=PT(now+864e5)[0];var s=Math.max(0,Math.floor((tg-now)/1000));$('tqrRm').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);if(s===0)setTimeout(render,1500)}
-function go(){nav();if(HOME&&build())render()}
+function clk(){if(!$('tqrTm'))return;var d=new Date(Date.now()+3*3600e3),h=d.getUTCHours(),m=d.getUTCMinutes(),s=d.getUTCSeconds();$('tqrTm').innerHTML=pad(h%12||12)+'<em>:</em>'+pad(m);$('tqrSs').textContent=pad(s);$('tqrAp').textContent=h<12?'ص':'م'}
+var WX={0:['☀️','صحو','🌙'],1:['🌤️','غائم جزئيًا','🌙'],2:['⛅','غائم جزئيًا','☁️'],3:['☁️','غائم','☁️'],45:['🌫️','ضباب'],48:['🌫️','ضباب'],51:['🌦️','رذاذ'],53:['🌦️','رذاذ'],55:['🌦️','رذاذ'],61:['🌧️','مطر خفيف'],63:['🌧️','مطر'],65:['🌧️','مطر غزير'],80:['🌦️','زخات مطر'],81:['🌧️','زخات مطر'],82:['⛈️','زخات قوية'],95:['⛈️','عاصفة رعدية'],96:['⛈️','عاصفة رعدية'],99:['⛈️','عاصفة رعدية']};
+function wxShow(o){if(!$('tqrWx'))return;var c=WX[o.c]||['🌡️','الطقس الآن'],ic=(!o.d&&c[2])?c[2]:c[0];$('tqrWi').textContent=ic;$('tqrWt').textContent=ar(Math.round(o.t))+'°';$('tqrWd').textContent=c[1]+' — '+city()[0]}
+function wx(){if(!$('tqrWx'))return;var L=city(),k='tqw_wx',o=gj(k);if(o&&o.n===L[0]&&Date.now()-o.at<30*60e3){wxShow(o);return}
+ fetch('https://api.open-meteo.com/v1/forecast?latitude='+L[1]+'&longitude='+L[2]+'&current=temperature_2m,weather_code,is_day&timezone=auto').then(function(r){return r.json()}).then(function(j){var c=j.current;if(!c)throw 0;var v={n:L[0],at:Date.now(),t:c.temperature_2m,c:c.weather_code,d:c.is_day};try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}wxShow(v)}).catch(function(){if($('tqrWt')){$('tqrWi').textContent='🌡️';$('tqrWt').textContent='';$('tqrWd').textContent='الطقس غير متاح الآن'}})}
+function go(){nav();if(HOME&&build()){render();clk();if(!go.w){go.w=1;wx()}}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
-setTimeout(go,700);setInterval(render,30000);setInterval(cd,1000);
+setTimeout(go,700);setInterval(render,30000);setInterval(cd,1000);setInterval(clk,1000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
 })();
 //]]></script>
