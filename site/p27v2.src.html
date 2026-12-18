@@ -70,6 +70,10 @@
 .mx-it.on .mx-ck{background:#1d6650;border-color:#1d6650;color:#fff}
 .mx-more{display:block;width:calc(100% - 28px);margin:6px 14px 14px;border:1px dashed #d9c690;background:#fffaf0;color:#6b5420;border-radius:16px;padding:11px;font:800 14.5px Tajawal,sans-serif;cursor:pointer}
 .mx-emp{text-align:center;padding:18px 10px;color:#1d6650;font-weight:800}
+.mx-vt{display:flex;gap:4px;margin:14px 0 0;background:#efe7d3;border-radius:18px;padding:5px;position:sticky;top:66px;z-index:20;box-shadow:0 10px 20px -16px rgba(15,59,46,.5)}
+.mx-vt button{flex:1;border:0;background:none;border-radius:14px;padding:11px 4px;font:800 15px Tajawal,sans-serif;color:#5b6b63;cursor:pointer;transition:all .25s}
+.mx-vt button.on{background:#fffdf8;color:#0f3b2e;box-shadow:0 6px 14px -8px rgba(15,59,46,.5),0 0 0 1px #e3d0a0 inset}
+html.tqw-dark .mx-vt{background:#16261f}html.tqw-dark .mx-vt button{color:#a9b8b0}html.tqw-dark .mx-vt button.on{background:#12211c;color:#f1dc9f}
 .mx-acc{margin-top:14px;background:#fffdf8;border:1px solid #e6d7b3;border-radius:24px;overflow:hidden}
 .mx-acc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:15px 16px;font-size:16.5px;font-weight:800;color:#0f3b2e;cursor:pointer}
 .mx-acc summary::-webkit-details-marker{display:none}
@@ -168,15 +172,17 @@ html.tqw-dark body.mx-app .tqw-nav .lg span{color:#f1dc9f!important}
  <div class="mx-band"><small id="mdGr">السلام عليكم</small><h1>وردي اليومي</h1></div>
  <div class="mx-hb">
   <div class="mx-ring"><svg viewBox="0 0 100 100"><defs><linearGradient id="mxG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a8a68"/><stop offset="1" stop-color="#0b3127"/></linearGradient></defs><circle class="mx-ro" cx="50" cy="50" r="48.5"/><circle class="mx-rt" cx="50" cy="50" r="42"/><circle class="mx-rp" id="mdArc" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div class="mx-rc"><b id="mdPc">ابدأ</b><small id="mdCt">يومك الآن</small></div></div>
-  <div class="mx-np"><small>الصلاة القادمة</small><b id="mdNn">--</b><span class="mx-cd" id="mdNx">--:--:--</span><div><span class="mx-chip" id="mdSkC" hidden>🔥 <span id="mdSk">٠</span></span></div></div>
+  <div class="mx-np"><small>الصلاة القادمة</small><b id="mdNn">جارٍ تحميل مواقيت الصلاة…</b><span class="mx-cd" id="mdNx">--:--:--</span><div><span class="mx-chip" id="mdSkC" hidden>🔥 <span id="mdSk">٠</span></span></div></div>
   <div class="mx-msg" id="mdMsg">ابدأ أول إنجاز لك اليوم 🌿</div>
   <button type="button" class="mx-cta" id="mdGo"><span id="mdGoT">أكمل وردي</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
  </div>
 </section>
 
+<div class="mx-vt" role="tablist"><button type="button" data-v="today" class="on">اليوم</button><button type="button" data-v="week">أسبوعي</button><button type="button" data-v="cz">تخصيص</button></div>
+<div data-view="today">
 <section class="mx-card" id="mxPrC">
  <div class="mx-h"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1 2-5 3.5-5 7h10c0-3.5-4-5-5-7zM5 21V12h14v9M3 21h18M10 21v-4a2 2 0 0 1 4 0v4"/></svg>صلواتي</h2><label class="mx-sel"><select id="mdCity" aria-label="المدينة"></select></label></div>
- <div class="mx-nx"><div><small>الصلاة القادمة</small><b id="mxNb">--</b><span id="mxNt">--</span></div><div class="mx-ncd" id="mxNc">--:--</div></div>
+ <div class="mx-nx"><div><small>الصلاة القادمة</small><b id="mxNb">جارٍ التحميل…</b><span id="mxNt">مواقيت الصلاة</span></div><div class="mx-ncd" id="mxNc">--:--</div></div>
  <div class="mx-pr" id="mdPr"></div>
 </section>
 
@@ -187,13 +193,15 @@ html.tqw-dark body.mx-app .tqw-nav .lg span{color:#f1dc9f!important}
  <button type="button" class="mx-more" id="mxMore" hidden></button>
 </section>
 
-<details class="mx-acc" id="mxWkD"><summary>📅 أسبوعي</summary><div class="mx-in"><div class="mx-wk" id="mdWk"></div></div></details>
+
 
 <div class="mx-q"><p id="mdHq"></p><small id="mdHs"></small></div>
 
 <button type="button" class="mx-share" id="mdShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>شارك الأجر</button>
 
-<details class="mx-acc"><summary>⚙️ تخصيص قائمتي</summary><div class="mx-in mx-cz" id="mdCz"></div></details>
+</div>
+<div data-view="week" hidden><section class="mx-card"><div class="mx-h"><h2>📅 أسبوعي</h2></div><div class="mx-in" style="padding:14px 16px 16px"><div class="mx-wk" id="mdWk"></div></div><div class="mx-st" id="mxWst" style="padding:0 16px 16px;margin:0"></div></section></div>
+<div data-view="cz" hidden><section class="mx-card"><div class="mx-h"><h2>⚙️ تخصيص قائمتي</h2></div><p style="margin:6px 16px 0;font-size:13.5px;color:#6b746f;font-weight:600">اختر الأذكار والأوراد اللي تبغاها تظهر في قائمتك</p><div class="mx-in mx-cz" id="mdCz" style="padding:6px 16px 14px"></div></section></div>
 
 <details class="mx-acc mx-faq"><summary>عن صفحة وردي اليومي</summary><div class="mx-in">
  <p>صفحة واحدة ترتّب يومك الإيماني: صلواتك الخمس مع مواقيتها لمدينتك، أذكار الصباح والمساء، ورد القرآن، التسبيح، أذكار النوم ودعاء اليوم. علّم على ما أنجزته وشاهد نسبة إنجازك تكتمل، وحافظ على سلسلة أيامك المتتالية.</p>
@@ -302,7 +310,7 @@ function render(){
  $('mdLs').innerHTML=sh.length?sh.map(function(k,j){var it=itm(k),on=isOn(k,T,A),sub=it.s,nw=!on&&w.indexOf(k)>=0;
   if(A[k])sub='<em>✓ '+A[k]+'</em>';else if(k==='ts'&&A.tsP)sub='سبّحت '+ar(A.tsP)+' من ١٠٠';
   return '<div class="mx-it'+(on?' on':'')+(nw?' nw':'')+'" style="animation-delay:'+(j*40)+'ms"><div class="mx-ic">'+it.ic+'</div><div class="mx-tx"><b>'+it.t+(nw?'<span class="nwb">وقتها الآن</span>':'')+'</b><small>'+sub+'</small></div>'+(it.u?'<a class="mx-go" href="'+it.u+'">افتح</a>':'')+'<button type="button" class="mx-ck" data-k="'+k+'" aria-label="'+it.t+'">'+IC.ck+'</button></div>'}).join(''):'<div class="mx-emp">لا يوجد عناصر هنا 🌿</div>';
- var mb=$('mxMore');if(l.length>3){mb.hidden=false;mb.textContent=OPEN[TAB]?'عرض أقل ▲':'عرض الكل ('+ar(l.length)+') ▼'}else mb.hidden=true;
+ var mb=$('mxMore');if(l.length>3){mb.hidden=false;mb.textContent=OPEN[TAB]?'عرض أقل ▲':'عرض بقية الورد ('+ar(l.length-3)+') ▼'}else mb.hidden=true;
  [].forEach.call(document.querySelectorAll('.mx-tb button'),function(b){var g=b.getAttribute('data-g'),c=group(g,T,A).filter(function(k){return !isOn(k,T,A)}).length;b.innerHTML=({now:'الآن',day:'خلال اليوم',night:'قبل النوم'})[g]+(c?'<em>'+ar(c)+'</em>':'');b.classList.toggle('on',g===TAB)});
  var r=pct();S.h[td]=r.p;var sk=streak();if(sk>S.best)S.best=sk;sv(S);
  $('mdArc').style.strokeDashoffset=(263.9*(1-r.p/100)).toFixed(1);
@@ -323,8 +331,10 @@ function tick(){var P=pt(),now=Date.now(),nx=-1;for(var i=0;i<PN.length;i++){if(
 $('mdPr').addEventListener('click',function(e){var b=e.target.closest('.mx-p');if(!b)return;var k=b.getAttribute('data-p'),td=day();S.d[td]=S.d[td]||{};if(b.getAttribute('data-lk')==='1'&&!S.d[td][k]){toast('لم يحن وقت الصلاة بعد ⏳');return}S.d[td][k]=S.d[td][k]?0:1;buzz();if(S.d[td][k])toast('تقبّل الله صلاتك 🤍');render()});
 $('mdLs').addEventListener('click',function(e){var b=e.target.closest('.mx-ck');if(!b)return;var k=b.getAttribute('data-k'),td=day(),A=auto();if(A[k]){toast('تعلّمت تلقائيًا ✓');return}S.d[td]=S.d[td]||{};S.d[td][k]=S.d[td][k]?0:1;buzz();if(S.d[td][k])toast(['جزاك الله خيرًا 🤍','الله يتقبّل منك ✨','أحسنت، استمر 🌿'][Math.floor(Math.random()*3)]);render()});
 document.querySelector('.mx-tb').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;TAB=b.getAttribute('data-g');render()});
+document.querySelector('.mx-vt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-v');[].forEach.call(document.querySelectorAll('.mx-vt button'),function(x){x.classList.toggle('on',x===b)});[].forEach.call(document.querySelectorAll('[data-view]'),function(x){x.hidden=x.getAttribute('data-view')!==v});if(v==='week')wst()});
+function wst(){var t=Date.now(),n=0,sum=0;for(var j=0;j<7;j++){var v=S.h[day(t-j*864e5)]||0;if(v)n++;sum+=v}var sk=streak();$('mxWst').innerHTML='<div><b>'+(n?ar(n):'—')+'</b><span>أيام فيها إنجاز</span></div><div><b>'+(n?ar(Math.round(sum/7))+'٪':'—')+'</b><span>متوسط الأسبوع</span></div><div><b>'+(sk?ar(sk):'—')+'</b><span>أيام متتالية</span></div>'+(n?'':'<p style="grid-column:1/-1;text-align:center;margin:4px 0 0;color:#1d6650;font-weight:800">ابدأ اليوم، وبيظهر أسبوعك هنا 🌿</p>')}
 $('mxMore').onclick=function(){OPEN[TAB]=!OPEN[TAB];render()};
-$('mdGo').onclick=function(){TAB='now';render();$('mxAd').scrollIntoView({behavior:'smooth',block:'start'})};
+$('mdGo').onclick=function(){TAB='now';var tb=document.querySelector('.mx-vt button');if(tb)tb.click();render();$('mxAd').scrollIntoView({behavior:'smooth',block:'start'})};
 function czr(){$('mdCz').innerHTML=IT.map(function(it){return '<label><span>'+it.ic+' '+it.t+'</span><input type="checkbox" data-h="'+it.k+'"'+(S.hide[it.k]?'':' checked')+'></label>'}).join('')}
 czr();
 $('mdCz').addEventListener('change',function(e){var k=e.target.getAttribute('data-h');if(!k)return;if(e.target.checked)delete S.hide[k];else S.hide[k]=1;sv(S);render()});

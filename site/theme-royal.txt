@@ -12,7 +12,7 @@ body.tqr-home .tqw-nav .tqw-mode,body.tqr-home .tqw-nav .tqw-bell{background:#ff
 .tqr-w *{box-sizing:border-box}
 .tqr-w a{text-decoration:none;color:inherit}
 .tqr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:10px 2px 14px}
-.tqr-top h1{margin:0;font-size:clamp(30px,8.4vw,44px);font-weight:800;color:#0f3b2e;line-height:1.15;letter-spacing:-.3px}
+.tqr-top .tqr-h1{margin:0;font-size:clamp(30px,8.4vw,44px);font-weight:800;color:#0f3b2e;line-height:1.15;letter-spacing:-.3px}
 .tqr-top p{margin:6px 0 0;font-size:14.5px;font-weight:700;color:#8a7350}
 .tqr-ib{display:flex;gap:8px;flex:none}
 .tqr-ib button{width:46px;height:46px;border-radius:50%;border:1px solid #e0d2b0;background:#fffdf8;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#0f3b2e;padding:0;transition:transform .2s,box-shadow .2s}
@@ -31,8 +31,13 @@ body.tqr-home .tqw-nav .tqw-mode,body.tqr-home .tqw-nav .tqw-bell{background:#ff
 .tqr-ring .c{position:absolute;inset:16px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#fff,#f8f1e1);box-shadow:inset 0 0 0 1px #eadcb8;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .tqr-ring b{font-size:34px;font-weight:800;color:#0f3b2e;line-height:1;font-variant-numeric:tabular-nums}
 .tqr-ring small{font-size:13.5px;font-weight:700;color:#5d6b64;margin-top:4px}
-.tqr-np small{display:block;font-size:14px;font-weight:700;color:#5d6b64}
-.tqr-np b{display:block;font-size:clamp(24px,6.6vw,32px);font-weight:800;color:#0f3b2e;margin:2px 0 8px;line-height:1.2}
+.tqr-np{border-radius:22px;padding:14px 14px 12px;background:linear-gradient(160deg,#165442,#0a2a21);color:#fff;box-shadow:0 0 0 1px rgba(241,220,159,.4) inset,0 16px 30px -20px #0a2a21;text-align:center}
+.tqr-np small{display:block;font-size:13px;font-weight:700;color:#cfe0d8}
+.tqr-np b{display:block;font-size:clamp(20px,5.8vw,27px);font-weight:800;color:#fff;margin:2px 0 6px;line-height:1.25}
+.tqr-cd{display:block;direction:ltr;font-size:clamp(24px,7vw,32px);font-weight:800;color:#f1dc9f;font-variant-numeric:tabular-nums;letter-spacing:.5px;line-height:1.1}
+.tqr-np .tqr-cl{font-size:11.5px;margin-top:3px;color:#f1dc9f;opacity:.8}
+.tqr-sk{grid-column:1/-1;text-align:center;margin-top:-4px}
+.tqr-ring b.tqr-s2{font-size:22px}
 .tqr-chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:#6b5420;background:#fbf4e2;border:1px solid #ead9ad;border-radius:99px;padding:4px 11px;font-variant-numeric:tabular-nums}
 .tqr-chips{display:flex;flex-wrap:wrap;gap:6px}
 .tqr-cta{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 18px;border-radius:99px;background:linear-gradient(160deg,#1d6650,#0b3127);color:#fff!important;font-size:17px;font-weight:800;box-shadow:0 0 0 2px #e6d29d inset,0 16px 30px -16px #0b3127;transition:transform .2s}
@@ -66,7 +71,9 @@ body.tqr-home .tqw-nav .tqw-mode,body.tqr-home .tqw-nav .tqw-bell{background:#ff
 .tqr-sc i svg{width:28px;height:28px}
 .tqr-sc b{font-size:16.5px;font-weight:800;color:#0f3b2e;line-height:1.3}
 .tqr-cat{margin-top:16px;border-radius:24px;background:#fffdf8;border:1px solid #e6d7b3;padding:6px}
-.tqr-tb{display:flex;flex-wrap:wrap;gap:4px}
+.tqr-tb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.tqr-tb button:last-child{grid-column:1/-1}
+@media(min-width:760px){.tqr-tb{grid-template-columns:repeat(5,minmax(0,1fr))}.tqr-tb button:last-child{grid-column:auto}}
 .tqr-tb::-webkit-scrollbar{display:none}
 .tqr-tb button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;border-radius:18px;padding:12px 14px;font:800 15px Tajawal,sans-serif;color:#3d4a44;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
 .tqr-tb button svg{width:17px;height:17px;color:#b38a2e}
@@ -122,14 +129,15 @@ body.mx-app .tqr-bn{display:none!important}
 @media(max-width:380px){.tqr-ring{width:126px;height:126px}.tqr-ring b{font-size:28px}.tqr-pr b{font-size:12px}.tqr-pr small{font-size:10.5px}.tqr-sc b{font-size:15px}.tqr-sc i{width:44px;height:44px}}
 html.tqw-dark body.tqr{background:#0b1512!important}
 html.tqw-dark .tqr-w,html.tqw-dark .tqr-sh>div{color:#e3ebe6}
-html.tqw-dark .tqr-top h1,html.tqw-dark .tqr-np b,html.tqw-dark .tqr-ring b,html.tqw-dark .tqr-pick p,html.tqw-dark .tqr-pick h3,html.tqw-dark .tqr-sc b,html.tqw-dark .tqr-ls b,html.tqw-dark .tqr-sh h3,html.tqw-dark .tqr-st b{color:#f1dc9f}
+html.tqw-dark .tqr-top .tqr-h1,html.tqw-dark .tqr-np b,html.tqw-dark .tqr-ring b,html.tqw-dark .tqr-pick p,html.tqw-dark .tqr-pick h3,html.tqw-dark .tqr-sc b,html.tqw-dark .tqr-ls b,html.tqw-dark .tqr-sh h3,html.tqw-dark .tqr-st b{color:#f1dc9f}
 html.tqw-dark .tqr-card,html.tqw-dark .tqr-pick,html.tqw-dark .tqr-sc a,html.tqw-dark .tqr-cat,html.tqw-dark .tqr-more,html.tqw-dark .tqr-ib button,html.tqw-dark .tqr-sh>div,html.tqw-dark .tqr-bn{background:#12211c;border-color:#2b4136}
 html.tqw-dark .tqr-body{background:none}
 html.tqw-dark .tqr-ring .c{background:#0f1c18;box-shadow:inset 0 0 0 1px #2b4136}
 html.tqw-dark .tqr-ring .t{stroke:#22352d}
 html.tqw-dark .tqr-band{background:linear-gradient(100deg,#1a2b24 0%,#164a3a 60%,#0f3b2e 100%)}
 html.tqw-dark .tqr-band h2{color:#f1dc9f}
-html.tqw-dark .tqr-pr b,html.tqw-dark .tqr-np small,html.tqw-dark .tqr-ring small,html.tqw-dark .tqr-ls small{color:#a9b8b0}
+html.tqw-dark .tqr-pr b,html.tqw-dark .tqr-np{background:#0f3326}
+html.tqw-dark .tqr-x0,html.tqw-dark .tqr-ring small,html.tqw-dark .tqr-ls small{color:#a9b8b0}
 html.tqw-dark .tqr-pr .on{background:#1f3a2f}
 html.tqw-dark .tqr-sc a.hl{background:#143a2d}
 html.tqw-dark .tqr-ib button,html.tqw-dark .tqr-tb button{color:#e3ebe6}
@@ -233,22 +241,23 @@ var PICK=[
  ['ذكر','أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ','كان النبي ﷺ يقولها في اليوم أكثر من سبعين مرة — رواه البخاري']
 ];
 var CAT=[
- ['القرآن',I.book,[['/2026/12/quran.html','المصحف الشريف','قراءة وتلاوة وتفسير وورد يومي'],['/2026/12/quran-khatma.html','حاسبة ختم القرآن','كم صفحة يوميًا لتختم في موعدك'],['/2026/12/friday-kahf.html','الجمعة وسورة الكهف','وقت قراءة الكهف وسنن الجمعة'],['/2026/12/my-day.html','وردي اليومي','صلواتك وأذكارك ووردك في صفحة واحدة'],['/2026/12/adhkar.html','أذكار الصباح والمساء','مع عداد لكل ذكر'],['/2026/12/adhkar-sleep-prayer.html','أذكار الصلاة والنوم','مكتوبة كاملة مع عداد'],['/2026/12/tasbih.html','السبحة الإلكترونية','عداد تسبيح مع فضل الأذكار'],['/2026/12/daily-dua.html','دعاء اليوم','أدعية من القرآن الكريم']]],
- ['الصلاة',I.mosque,[['/2026/12/prayer-times.html','مواقيت الصلاة','مواقيت مدينتك وكم باقي على الأذان'],['/2026/12/qibla.html','اتجاه القبلة','بوصلة من موقعك'],['/2026/12/last-third-night.html','الثلث الأخير من الليل','وقت القيام ومنتصف الليل'],['/2026/12/ramadan-imsakiya-1448.html','إمساكية رمضان ١٤٤٨','السحور والإفطار لكل المدن']]],
- ['التقويم',I.cal,[['/2026/12/today-date.html','تاريخ اليوم','هجري وميلادي واسم الشهر'],['/2026/12/blog-post.html','تحويل التاريخ','هجري وميلادي حسب أم القرى'],['/2026/12/hijri-calendar-1448.html','التقويم الهجري ١٤٤٨','كامل مع الميلادي'],['/2026/12/ayyam-albeed.html','الأيام البيض','مواعيد صيام التطوع'],['/2026/12/ramadan-countdown.html','كم باقي على رمضان','عداد بالأيام والساعات'],['/2026/12/blog-post.html#ramadan','رمضان والعيدين','عيد الفطر وعيد الأضحى'],['/2026/12/founding-day.html','يوم التأسيس','ويوم العلم واليوم الوطني'],['/2026/12/school-holidays.html','إجازات المدارس','كم باقي على الإجازة'],['/2026/12/asian-cup-2027.html','كأس آسيا ٢٠٢٧','عداد الافتتاح في السعودية']]],
- ['الحاسبات',I.calc,[['/2026/12/blog-post.html#pay','كم باقي على الراتب','الراتب وحساب المواطن والضمان'],['/2026/12/age-calculator.html','حاسبة العمر','بالهجري والميلادي'],['/2026/12/zakat-calculator.html','حاسبة الزكاة','النصاب ومقدار الزكاة'],['/2026/12/end-of-service.html','نهاية الخدمة','حسب نظام العمل السعودي'],['/2026/12/pregnancy-calculator.html','حاسبة الحمل','موعد الولادة المتوقع']]]
+ ['القرآن والأذكار',I.book,[['/2026/12/quran.html','المصحف الشريف','قراءة وتلاوة وتفسير وورد يومي'],['/2026/12/my-day.html','وردي اليومي','صلواتك وأذكارك ووردك في صفحة واحدة'],['/2026/12/adhkar.html','أذكار الصباح والمساء','مع عداد لكل ذكر'],['/2026/12/adhkar-sleep-prayer.html','أذكار الصلاة والنوم','مكتوبة كاملة مع عداد'],['/2026/12/tasbih.html','السبحة الإلكترونية','عداد تسبيح مع فضل الأذكار'],['/2026/12/daily-dua.html','دعاء اليوم','أدعية من القرآن الكريم'],['/2026/12/quran-khatma.html','حاسبة ختم القرآن','كم صفحة يوميًا لتختم في موعدك'],['/2026/12/friday-kahf.html','الجمعة وسورة الكهف','وقت قراءة الكهف وسنن الجمعة']]],
+ ['الصلاة والقبلة',I.mosque,[['/2026/12/prayer-times.html','مواقيت الصلاة','مواقيت مدينتك وكم باقي على الأذان'],['/2026/12/qibla.html','اتجاه القبلة','بوصلة من موقعك'],['/2026/12/last-third-night.html','الثلث الأخير من الليل','وقت القيام ومنتصف الليل'],['/2026/12/ramadan-imsakiya-1448.html','إمساكية رمضان ١٤٤٨','السحور والإفطار لكل المدن']]],
+ ['التقويم والتواريخ',I.cal,[['/2026/12/today-date.html','تاريخ اليوم','هجري وميلادي واسم الشهر'],['/2026/12/blog-post.html','تحويل التاريخ','هجري وميلادي حسب أم القرى'],['/2026/12/hijri-calendar-1448.html','التقويم الهجري ١٤٤٨','كامل مع الميلادي'],['/2026/12/ayyam-albeed.html','الأيام البيض','مواعيد صيام التطوع']]],
+ ['الحاسبات',I.calc,[['/2026/12/age-calculator.html','حاسبة العمر','بالهجري والميلادي'],['/2026/12/zakat-calculator.html','حاسبة الزكاة','النصاب ومقدار الزكاة'],['/2026/12/end-of-service.html','نهاية الخدمة','حسب نظام العمل السعودي'],['/2026/12/pregnancy-calculator.html','حاسبة الحمل','موعد الولادة المتوقع']]],
+ ['العدادات والمواعيد',I.star,[['/2026/12/blog-post.html#pay','كم باقي على الراتب','الراتب وحساب المواطن والضمان'],['/2026/12/ramadan-countdown.html','كم باقي على رمضان','عداد بالأيام والساعات'],['/2026/12/blog-post.html#ramadan','رمضان والعيدين','عيد الفطر وعيد الأضحى'],['/2026/12/founding-day.html','يوم التأسيس','ويوم العلم واليوم الوطني'],['/2026/12/school-holidays.html','إجازات المدارس','كم باقي على الإجازة'],['/2026/12/asian-cup-2027.html','كأس آسيا ٢٠٢٧','عداد الافتتاح في السعودية']]]
 ];
 var PI=[['الفجر',0,'lantern'],['الشروق',1,'sunrise'],['الظهر',2,'sun'],['العصر',3,'sunlow'],['المغرب',4,'dome'],['العشاء',5,'moon']];
 function build(){if($('tqrW'))return true;var anchor=document.querySelector('.tqh')||document.querySelector('.tqw-home');if(!anchor)return false;
  var w=document.createElement('section');w.className='tqr-w';w.id='tqrW';
- w.innerHTML='<div class="tqr-top"><div><h1 id="tqrGr">مرحبًا بك</h1><p id="tqrDt"></p></div><div class="tqr-ib"><button type="button" id="tqrUs" aria-label="حسابي">'+I.user+'</button><button type="button" id="tqrPn" aria-label="المدينة">'+I.pin+'</button></div></div>'+
+ w.innerHTML='<div class="tqr-top"><div><div class="tqr-h1" id="tqrGr">مرحبًا بك</div><p id="tqrDt"></p></div><div class="tqr-ib"><button type="button" id="tqrUs" aria-label="حسابي">'+I.user+'</button><button type="button" id="tqrPn" aria-label="المدينة">'+I.pin+'</button></div></div>'+
  '<div class="tqr-card"><div class="tqr-band"><h2>يومك أجمل مع تقويمي</h2></div><div class="tqr-body"><div class="tqr-ring"><svg viewBox="0 0 100 100"><defs><linearGradient id="tqrG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a8a68"/><stop offset="1" stop-color="#0b3127"/></linearGradient></defs><circle class="o" cx="50" cy="50" r="48.5"/><circle class="t" cx="50" cy="50" r="42"/><circle class="p" id="tqrP" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div class="c"><b id="tqrPc">٠٪</b><small>من وردك</small></div></div>'+
- '<div class="tqr-np"><small>الصلاة القادمة</small><b id="tqrNp">--</b><div class="tqr-chips"><span class="tqr-chip" id="tqrRm">⏳ --</span><span class="tqr-chip" id="tqrSk">🔥 ٠ يوم</span></div></div>'+
+ '<div class="tqr-np"><small>الصلاة القادمة</small><b id="tqrNp">جارٍ تحميل مواقيت الصلاة…</b><span class="tqr-cd" id="tqrRm">--:--:--</span><small class="tqr-cl">متبقي على الأذان</small></div><div class="tqr-sk" id="tqrSkW" hidden><span class="tqr-chip" id="tqrSk"></span></div>'+
  '<a class="tqr-cta" href="/2026/12/my-day.html"><span id="tqrCt">أكمل وردي الآن</span>'+I.arrow+'</a></div><div class="tqr-pr" id="tqrPr"></div></div>'+
  '<div class="tqr-g2"><div class="tqr-pick"><h3>اختيار اليوم <span id="tqrPt"></span></h3><p id="tqrPk"></p><small id="tqrPs"></small></div>'+
  '<div class="tqr-sc"><a class="hl" href="/2026/12/my-day.html"><i>'+I.wird+'</i><b>وردي اليومي</b></a><a href="/2026/12/quran.html" style="animation-delay:.05s"><i>'+I.book+'</i><b>المصحف</b></a><a href="/2026/12/prayer-times.html" style="animation-delay:.1s"><i>'+I.mosque+'</i><b>مواقيت الصلاة</b></a><a href="/2026/12/adhkar.html" style="animation-delay:.15s"><i>'+I.beads+'</i><b>الأذكار</b></a></div></div>'+
- '<div class="tqr-cat"><div class="tqr-tb" role="tablist">'+CAT.map(function(c,i){return '<button type="button" role="tab" data-c="'+i+'">'+c[1]+c[0]+'</button>'}).join('')+'<button type="button" class="mr" data-more="1">'+I.star+'اكتشف المزيد</button></div><div class="tqr-ls" id="tqrLs" hidden></div></div>'+
- '<button type="button" class="tqr-more" id="tqrMore">'+I.tools+' مركز الأدوات — كل الخدمات</button>';
+ '<div class="tqr-cat"><div class="tqr-tb" role="tablist">'+CAT.map(function(c,i){return '<button type="button" role="tab" data-c="'+i+'">'+c[1]+c[0]+'</button>'}).join('')+'</div><div class="tqr-ls" id="tqrLs" hidden></div></div>'+
+ '<button type="button" class="tqr-more" id="tqrMore">'+I.tools+' مركز الأدوات</button>';
  anchor.parentNode.insertBefore(w,anchor);
  document.body.classList.add('tqr-home');
  $('tqrUs').onclick=function(){sheet('acc')};$('tqrPn').onclick=function(){sheet('city')};
@@ -265,15 +274,17 @@ function build(){if($('tqrW'))return true;var anchor=document.querySelector('.tq
 function render(){if(!$('tqrW'))return;var now=Date.now(),k=new Date(now+3*3600e3),h=k.getUTCHours(),hs='';try{hs=HF.format(new Date())}catch(e){}
  $('tqrGr').textContent=k.getUTCDay()===5&&h<12?'جمعة مباركة':(h>=4&&h<12?'صباحك طيب':'مساؤك طيب');
  var DW=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];$('tqrDt').textContent=DW[k.getUTCDay()]+'، '+hs+' — '+city()[0];
- var w=wird();$('tqrP').style.strokeDashoffset=(263.9*(1-w.p/100)).toFixed(1);$('tqrPc').textContent=ar(w.p)+'٪';$('tqrSk').textContent='🔥 '+ar(w.s)+(w.s===1?' يوم':w.s>=3&&w.s<=10?' أيام متتالية':' يومًا متتاليًا');
- $('tqrCt').textContent=w.p>=100?'ما شاء الله، أتممت وردك':w.p>0?'أكمل وردي الآن':'ابدأ وردي الآن';
+ var w=wird();$('tqrP').style.strokeDashoffset=(263.9*(1-w.p/100)).toFixed(1);var pc=$('tqrPc');if(w.p>0){pc.textContent=ar(w.p)+'٪';pc.className='';pc.nextSibling.textContent='من وردك'}else{pc.textContent='ابدأ';pc.className='tqr-s2';pc.nextSibling.textContent='أول إنجاز'}
+ if(w.s>0){$('tqrSkW').hidden=false;$('tqrSk').textContent='🔥 '+ar(w.s)+(w.s===1?' يوم متتالي':w.s<=10?' أيام متتالية':' يومًا متتاليًا')}else $('tqrSkW').hidden=true;
+ $('tqrCt').textContent=w.p>=100?'ما شاء الله، أتممت وردك':w.p>0?'أكمل وردي الآن':'ابدأ أول إنجاز لك اليوم';
  var t=PT(now),t1=PT(now+864e5),nx=-1;for(var i=0;i<PI.length;i++){if(i!==1&&t[PI[i][1] ]>now){nx=i;break}}
  var tg=nx>=0?t[PI[nx][1]]:t1[0],nm=nx>=0?PI[nx][0]:'الفجر';$('tqrNp').textContent=nm+' '+hm(tg);
- var s=Math.max(0,Math.floor((tg-now)/1000)),hh=Math.floor(s/3600),mm=Math.floor(s%3600/60);$('tqrRm').textContent='⏳ متبقي '+(hh>0?ar(hh)+' س ':'')+ar(mm)+' د';
+ cd();
  $('tqrPr').innerHTML=PI.map(function(p,i){var tm=t[p[1]];return '<div class="'+(i===nx?'on':tm<now&&i!==nx?'ps':'')+'"><i>'+I[p[2]]+'</i><b>'+p[0]+'</b><small>'+hm(tm)+'</small></div>'}).join('')}
+function cd(){if(!$('tqrRm'))return;var now=Date.now(),t=PT(now),tg=null;for(var i=0;i<PI.length;i++){if(i!==1&&t[PI[i][1] ]>now){tg=t[PI[i][1]];break}}if(!tg)tg=PT(now+864e5)[0];var s=Math.max(0,Math.floor((tg-now)/1000));$('tqrRm').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);if(s===0)setTimeout(render,1500)}
 function go(){nav();if(HOME&&build())render()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
-setTimeout(go,700);setInterval(render,30000);
+setTimeout(go,700);setInterval(render,30000);setInterval(cd,1000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
 })();
 //]]></script>
