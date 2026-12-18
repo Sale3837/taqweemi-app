@@ -265,7 +265,7 @@ function wird(){var S=gj('tqw_myday')||{},td=day(),T=(S.d||{})[td]||{},hide=S.hi
  x=gj('tqs_wird');if(x&&x.s&&x.done){var ti=dn(td)-dn(x.s);if(x.done.length>ti||x.done.indexOf(ti)>=0)a.qr=1}
  x=gj('tqw_tsb2');if(x&&x.days&&(x.days[td]||0)>=100)a.ts=1;
  x=gj('tqw_prog');if(x&&x.l&&x.l[td]){var l=x.l[td];if(l.indexOf('dks')>=0)a.sl=1;if(l.indexOf('dkp')>=0)a.dp=1;if(l.indexOf('dkm')>=0)a.am=1;if(l.indexOf('dke')>=0)a.pm=1;if(l.indexOf('tsb')>=0)a.ts=1}
- var u=['fajr','dhuhr','asr','maghrib','isha'];['am','pm','qr','dp','ts','du','sd','wt','sl'].forEach(function(k){if(!hide[k])u.push(k)});
+ var u=[];['am','pm','qr','dp','ts','du','sd','wt','sl'].forEach(function(k){if(!hide[k])u.push(k)});
  var n=0;u.forEach(function(k){if(T[k]||a[k])n++});var p=Math.round(n/u.length*100);
  var H=S.h||{};H[td]=p;var t=Date.now(),s=0;if((H[td]||0)<50)t-=864e5;while((H[day(t)]||0)>=50){s++;t-=864e5}
  return {p:p,s:s,b:Math.max(S.best||0,s),started:!!S.d}}
