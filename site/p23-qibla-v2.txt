@@ -1,0 +1,127 @@
+<div class="tqw qbx">
+<style>
+.qbx{direction:rtl;font-family:Tajawal,system-ui,sans-serif;max-width:680px;margin:0 auto;color:#13231d;-webkit-tap-highlight-color:transparent}
+.qbx *{box-sizing:border-box}.qbx [hidden]{display:none!important}
+.qbx .qb-hd{position:relative;overflow:hidden;border-radius:30px;padding:22px 16px 26px;color:#fff;text-align:center;background:radial-gradient(130% 100% at 50% 0%,#1f6c55 0%,#0b2c23 50%,#04140f 100%);box-shadow:0 30px 60px -30px #04140f}
+.qbx .qb-hd:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(241,220,159,.12) 1px,transparent 1px);background-size:18px 18px;mask-image:radial-gradient(circle at 50% 45%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 30%,transparent 75%);pointer-events:none}
+.qbx .qb-hd h1{margin:0;font-size:26px;font-weight:800;color:#fff;position:relative}.qbx .qb-hd h1 span{background:linear-gradient(90deg,#fff3c9,#c9a24a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.qbx .qb-loc{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(241,220,159,.3);font-size:13.5px;font-weight:700;color:#f6ead0}
+.qbx .qb-loc i{width:8px;height:8px;border-radius:50%;background:#5be3a6;box-shadow:0 0 0 0 rgba(91,227,166,.7);animation:qbPing 1.8s infinite}
+@keyframes qbPing{70%{box-shadow:0 0 0 8px rgba(91,227,166,0)}100%{box-shadow:0 0 0 0 rgba(91,227,166,0)}}
+.qbx .qb-cmp{position:relative;width:min(330px,84vw);aspect-ratio:1;margin:18px auto 6px}
+.qbx .qb-cmp .glow{position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,rgba(91,227,166,.0) 55%,rgba(91,227,166,.0) 70%);transition:background .5s}
+.qbx .qb-cmp.ok .glow{background:radial-gradient(circle,rgba(91,227,166,.0) 52%,rgba(91,227,166,.35) 66%,rgba(91,227,166,0) 72%)}
+.qbx .qb-dial{position:absolute;inset:0;will-change:transform}
+.qbx .qb-dial svg{width:100%;height:100%;overflow:visible}
+.qbx .qb-face{position:absolute;inset:17%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#16473a,#08221b 70%);border:1px solid rgba(241,220,159,.25);box-shadow:inset 0 0 40px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.qbx .qb-face b{font-size:clamp(40px,12vw,54px);font-weight:800;color:#fff;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.qbx .qb-face b sup{font-size:.45em;color:#f1dc9f;margin-right:2px}
+.qbx .qb-face span{font-size:13px;font-weight:700;color:#f1dc9f;margin-top:6px}
+.qbx .qb-face em{font-style:normal;font-size:12px;opacity:.7;margin-top:3px;color:#cfe5da}
+.qbx .qb-me{position:absolute;left:50%;top:-4%;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:18px solid #f1dc9f;filter:drop-shadow(0 0 6px rgba(241,220,159,.8));z-index:3}
+.qbx .qb-cmp.ok .qb-me{border-top-color:#5be3a6;filter:drop-shadow(0 0 8px rgba(91,227,166,.9))}
+.qbx .qb-msg{text-align:center;font-size:19px;font-weight:800;margin-top:6px;min-height:30px;color:#fff;position:relative;transition:color .3s}
+.qbx .qb-msg.ok{color:#5be3a6}
+.qbx .qb-arr{display:inline-block;transition:transform .3s}
+.qbx .qb-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;position:relative}
+.qbx .qb-btns button{border:0;border-radius:16px;padding:13px 6px;font:800 15px Tajawal,sans-serif;cursor:pointer}
+.qbx .qb-btns .p{background:linear-gradient(90deg,#fff3c9,#c9a24a);color:#0a2a21}.qbx .qb-btns .s{background:rgba(255,255,255,.1);color:#f1dc9f;border:1px solid rgba(241,220,159,.35)}
+.qbx .qb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.qbx .qb-grid div{background:#fff;border:1px solid #eee3c8;border-radius:20px;padding:12px 6px;text-align:center}
+.qbx .qb-grid b{display:block;font-size:22px;font-weight:800;color:#0f3b2e;font-variant-numeric:tabular-nums}.qbx .qb-grid span{font-size:12px;font-weight:700;color:#7a857f}
+.qbx .qb-sec{background:#fff;border:1px solid #eee3c8;border-radius:24px;padding:16px;margin-top:14px}
+.qbx .qb-sec h2{margin:0 0 10px;font-size:18px;font-weight:800;color:#0f3b2e}
+.qbx .qb-map{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#0f3b2e,#061a14);aspect-ratio:1.25}
+.qbx .qb-map svg{width:100%;height:100%;display:block}
+.qbx .qb-arc{fill:none;stroke:#f1dc9f;stroke-width:2;stroke-dasharray:6 6;animation:qbDash 1.2s linear infinite}
+@keyframes qbDash{to{stroke-dashoffset:-24}}
+.qbx .qb-cities{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.qbx .qb-cities::-webkit-scrollbar{display:none}
+.qbx .qb-cities button{flex:none;border:1px solid #e2d3a8;background:#fffaf0;border-radius:99px;padding:8px 14px;font:800 13.5px Tajawal,sans-serif;color:#0f3b2e;cursor:pointer}
+.qbx .qb-cities button.on{background:#0f3b2e;color:#f1dc9f;border-color:#0f3b2e}
+.qbx .qb-cal{display:flex;gap:14px;align-items:center}
+.qbx .qb-cal svg{flex:none;width:86px;height:56px}
+.qbx .qb-cal path{fill:none;stroke:#e2d3a8;stroke-width:3}
+.qbx .qb-cal circle{fill:#c9a24a;offset-path:path('M43 28 C 63 4, 83 4, 83 28 C 83 52, 63 52, 43 28 C 23 4, 3 4, 3 28 C 3 52, 23 52, 43 28');animation:qb8 2.6s linear infinite}
+@keyframes qb8{from{offset-distance:0%}to{offset-distance:100%}}
+.qbx .qb-cal p{margin:0;font-size:14px;line-height:1.8;color:#3d4a44}
+.qbx .qb-fact{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid #f0e8d4}.qbx .qb-fact:first-of-type{border:0}
+.qbx .qb-fact i{font-style:normal;font-size:26px;flex:none}.qbx .qb-fact p{margin:0;font-size:14.5px;line-height:1.8;color:#2c3a34}.qbx .qb-fact b{color:#0f3b2e}
+.qbx details{border-top:1px solid #f0e8d4;padding:10px 0}.qbx details:first-of-type{border:0}.qbx summary{font-weight:800;color:#0f3b2e;cursor:pointer}.qbx details p{margin:6px 0 0;line-height:1.8;color:#3d4a44}
+html.tqw-dark .qbx{color:#e3ebe6}html.tqw-dark .qbx .qb-grid div,html.tqw-dark .qbx .qb-sec{background:#14231e;border-color:#263b32}html.tqw-dark .qbx .qb-grid b,html.tqw-dark .qbx .qb-sec h2,html.tqw-dark .qbx summary,html.tqw-dark .qbx .qb-fact b{color:#bfe3d1}
+html.tqw-dark .qbx .qb-cities button:not(.on){background:#1a2c26;border-color:#2c4339;color:#bfe3d1}html.tqw-dark .qbx .qb-cal p,html.tqw-dark .qbx .qb-fact p,html.tqw-dark .qbx details p{color:#c9d6cf}html.tqw-dark .qbx .qb-fact,html.tqw-dark .qbx details{border-color:#263b32}
+</style>
+
+<div class="qb-hd"><h1>اتجاه <span>القبلة</span></h1><div class="qb-loc"><i></i><span id="qL">الرياض</span></div>
+ <div class="qb-cmp" id="qC"><div class="glow"></div><div class="qb-me"></div>
+  <div class="qb-dial" id="qD"><svg viewBox="-110 -110 220 220" id="qS"></svg></div>
+  <div class="qb-face"><b id="qA">٢٤٤<sup>°</sup></b><span id="qT">زاوية القبلة</span><em id="qH"></em></div>
+ </div>
+ <div class="qb-msg" id="qM">شغّل البوصلة ووجّه جوالك</div>
+ <div class="qb-btns"><button type="button" class="p" id="qGo">🧭 شغّل البوصلة</button><button type="button" class="s" id="qGeo">📍 موقعي الحالي</button></div>
+</div>
+
+<div class="qb-grid"><div><b id="gD">٠</b><span>كم عن مكة</span></div><div><b id="gB">٠°</b><span>من الشمال</span></div><div><b id="gT">٠</b><span>ساعة بالسيارة</span></div></div>
+
+<div class="qb-sec"><h2>🗺 مسارك إلى الكعبة</h2><div class="qb-map"><svg viewBox="0 0 400 320" id="qMap"></svg></div><p style="margin:10px 0 0;font-size:13px;color:#7a857f">اختر مدينتك:</p><div class="qb-cities" id="qCt"></div></div>
+
+<div class="qb-sec"><h2>🎯 عشان تكون البوصلة دقيقة</h2><div class="qb-cal"><svg viewBox="0 0 86 56"><path d="M43 28 C 63 4, 83 4, 83 28 C 83 52, 63 52, 43 28 C 23 4, 3 4, 3 28 C 3 52, 23 52, 43 28"/><circle r="5"/></svg><p>حرّك جوالك بشكل رقم ٨ كم مرة، وحطه مستوي على كفك، وابعده عن المعادن والمغناطيس وغطاء الجوال المغناطيسي.</p></div></div>
+
+<div class="qb-sec"><h2>✨ هل تعرف؟</h2>
+<div class="qb-fact"><i>☀️</i><p><b>الشمس فوق الكعبة مرتين في السنة:</b> تقريبًا يوم ٢٨ مايو الساعة ١٢:١٨ ظهرًا، ويوم ١٦ يوليو الساعة ١٢:٢٧ ظهرًا بتوقيت مكة. في هذي اللحظة، ظل أي شي قائم يكون عكس اتجاه القبلة بالضبط.</p></div>
+<div class="qb-fact"><i>🌍</i><p><b>ليش الاتجاه مو خط مستقيم على الخريطة؟</b> لأن الأرض كروية، فأقصر طريق للكعبة يكون على قوس دائري، وهذا اللي نحسبه لك بالدرجات.</p></div>
+<div class="qb-fact"><i>🕋</i><p><b>الكعبة المشرفة</b> عند خط عرض ٢١٫٤٢٢٥ وخط طول ٣٩٫٨٢٦٢، ومنها نحسب الاتجاه والمسافة من أي مكان في العالم.</p></div></div>
+
+<div class="qb-sec"><h2>أسئلة شائعة</h2>
+<details><summary>كيف أعرف اتجاه القبلة من الجوال؟</summary><p>اضغط "شغّل البوصلة" واسمح بالوصول للحساسات، بعدها لفّ نفسك لين يصير السهم الذهبي فوق على الكعبة ويتحول للأخضر.</p></details>
+<details><summary>البوصلة ما تشتغل، وش أسوي؟</summary><p>بعض الأجهزة والمتصفحات ما فيها بوصلة. استخدم الزاوية المكتوبة (مثلًا ٢٤٤ درجة من الشمال) مع أي بوصلة، أو افتح الصفحة في سفاري أو كروم بدل متصفح التطبيقات.</p></details>
+<details><summary>هل الاتجاه دقيق؟</summary><p>الحساب نفسه دقيق جدًا، لكن دقة بوصلة الجوال تتأثر بالمعادن والمغناطيس، فلا تنسَ تعاير الجوال بحركة رقم ٨.</p></details></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},ar=function(n){return String(n).replace(/\d/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]})};
+var C=[['الرياض',24.7136,46.6753],['جدة',21.4858,39.1925],['مكة المكرمة',21.4225,39.8262],['المدينة المنورة',24.4672,39.6024],['الدمام',26.4207,50.0888],['الخبر',26.2172,50.1971],['الأحساء',25.3833,49.5864],['الطائف',21.2703,40.4158],['بريدة',26.326,43.975],['حائل',27.5114,41.7208],['تبوك',28.3835,36.5662],['أبها',18.2164,42.5053],['خميس مشيط',18.306,42.729],['جازان',16.8892,42.5511],['نجران',17.4924,44.1277],['الباحة',20.0129,41.4677],['ينبع',24.0895,38.0618],['سكاكا',29.9697,40.2064],['عرعر',30.9753,41.0381],['حفر الباطن',28.4328,45.9708],['الخرج',24.1556,47.3346],['الجبيل',27.0046,49.646]];
+var KA=21.4225,KO=39.8262,lat,lng,nm,Q=0,H=null,shown=0,ok=false,live=false;
+try{var o=JSON.parse(localStorage.getItem('tqw_qibla'));if(o){lat=o[1];lng=o[2];nm=o[0]}}catch(e){}if(lat==null){lat=C[0][1];lng=C[0][2];nm=C[0][0]}
+var r=Math.PI/180;
+function brg(a,b){var f1=a*r,f2=KA*r,dl=(KO-b)*r,y=Math.sin(dl)*Math.cos(f2),x=Math.cos(f1)*Math.sin(f2)-Math.sin(f1)*Math.cos(f2)*Math.cos(dl);return (Math.atan2(y,x)/r+360)%360}
+function dist(a,b){var dA=(KA-a)*r,dB=(KO-b)*r,h=Math.sin(dA/2)*Math.sin(dA/2)+Math.cos(a*r)*Math.cos(KA*r)*Math.sin(dB/2)*Math.sin(dB/2);return 6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
+/* dial */
+var S=$('qS'),ns='http://www.w3.org/2000/svg',h='';
+h+='<circle r="104" fill="none" stroke="rgba(241,220,159,.18)" stroke-width="1"/><circle r="96" fill="none" stroke="rgba(241,220,159,.35)" stroke-width="1.2"/>';
+for(var d=0;d<360;d+=5){var big=d%30===0,len=big?10:5,a=(d-90)*r,x1=Math.cos(a)*96,y1=Math.sin(a)*96,x2=Math.cos(a)*(96-len),y2=Math.sin(a)*(96-len);h+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+(big?'#f1dc9f':'rgba(241,220,159,.45)')+'" stroke-width="'+(big?1.6:.8)+'"/>';
+ if(big&&d%90!==0){var tx=Math.cos(a)*76,ty=Math.sin(a)*76;h+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" fill="rgba(241,220,159,.6)" font-size="8" font-weight="700" text-anchor="middle" dominant-baseline="central" font-family="Tajawal,sans-serif">'+ar(d)+'</text>'}}
+var CD=[['ش',0,'#ff8a7a'],['شر',90,'#f1dc9f'],['ج',180,'#f1dc9f'],['غ',270,'#f1dc9f']];CD.forEach(function(c){var a=(c[1]-90)*r;h+='<text x="'+(Math.cos(a)*76).toFixed(1)+'" y="'+(Math.sin(a)*76).toFixed(1)+'" fill="'+c[2]+'" font-size="13" font-weight="800" text-anchor="middle" dominant-baseline="central" font-family="Tajawal,sans-serif">'+c[0]+'</text>'});
+h+='<g id="qK"><line x1="0" y1="-62" x2="0" y2="-96" stroke="url(#qKg)" stroke-width="4" stroke-linecap="round"/><g transform="translate(0,-104)"><circle r="13" fill="#0b2c23" stroke="#f1dc9f" stroke-width="1.5"/><rect x="-6" y="-6" width="12" height="12" rx="1.5" fill="#111"/><rect x="-6" y="-3" width="12" height="2.4" fill="#d4af37"/></g></g>';
+h='<defs><linearGradient id="qKg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c9a24a" stop-opacity="0"/><stop offset="1" stop-color="#fff3c9"/></linearGradient></defs>'+h;
+S.innerHTML=h;
+/* map */
+var CT=$('qCt');CT.innerHTML=C.map(function(c,i){return '<button type="button" data-i="'+i+'">'+c[0]+'</button>'}).join('');
+function px(la,lo){return [ (lo-34)/(56-34)*360+20, (33-la)/(33-15)*270+25 ]}
+function map(){var m='';for(var gx=0;gx<400;gx+=20)for(var gy=0;gy<320;gy+=20)m+='<circle cx="'+gx+'" cy="'+gy+'" r=".9" fill="rgba(241,220,159,.12)"/>';
+ C.forEach(function(c){var p=px(c[1],c[2]);m+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2" fill="rgba(241,220,159,.35)"/>'});
+ var a=px(lat,lng),k=px(KA,KO),inb=a[0]>-40&&a[0]<440&&a[1]>-40&&a[1]<360;if(!inb){a=[Math.max(10,Math.min(390,a[0])),Math.max(10,Math.min(310,a[1]))]}
+ var mx=(a[0]+k[0])/2,my=(a[1]+k[1])/2-Math.min(60,Math.hypot(a[0]-k[0],a[1]-k[1])*.25);
+ m+='<path class="qb-arc" d="M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+' Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+k[0].toFixed(1)+' '+k[1].toFixed(1)+'"/>';
+ m+='<g transform="translate('+k[0].toFixed(1)+','+k[1].toFixed(1)+')"><circle r="16" fill="rgba(241,220,159,.12)"><animate attributeName="r" values="10;20;10" dur="2.4s" repeatCount="indefinite"/></circle><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#111" stroke="#f1dc9f"/><rect x="-7" y="-3.5" width="14" height="2.6" fill="#d4af37"/></g><text x="'+k[0].toFixed(1)+'" y="'+(k[1]+26).toFixed(1)+'" fill="#f1dc9f" font-size="13" font-weight="800" text-anchor="middle" font-family="Tajawal,sans-serif">مكة المكرمة</text>';
+ if(Math.hypot(a[0]-k[0],a[1]-k[1])>8){m+='<circle cx="'+a[0].toFixed(1)+'" cy="'+a[1].toFixed(1)+'" r="7" fill="#5be3a6"/><circle cx="'+a[0].toFixed(1)+'" cy="'+a[1].toFixed(1)+'" r="7" fill="none" stroke="#5be3a6"><animate attributeName="r" values="7;18" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.6s" repeatCount="indefinite"/></circle><text x="'+a[0].toFixed(1)+'" y="'+(a[1]-14).toFixed(1)+'" fill="#fff" font-size="13" font-weight="800" text-anchor="middle" font-family="Tajawal,sans-serif">'+nm+'</text>'}
+ $('qMap').innerHTML=m;[].forEach.call(CT.children,function(b){b.classList.toggle('on',C[+b.dataset.i][0]===nm)})}
+CT.onclick=function(e){var b=e.target.closest('button');if(!b)return;var c=C[+b.dataset.i];set(c[1],c[2],c[0])};
+function countUp(el,to,suf){var st=performance.now(),from=0;function f(t){var p=Math.min(1,(t-st)/900),e=1-Math.pow(1-p,3);el.innerHTML=ar(Math.round(from+(to-from)*e))+(suf||'');if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function set(a,b,n){lat=a;lng=b;nm=n;try{localStorage.setItem('tqw_qibla',JSON.stringify([n,a,b]))}catch(e){}Q=brg(lat,lng);var D=dist(lat,lng);
+ $('qL').textContent=nm;$('qK').setAttribute('transform','rotate('+Q.toFixed(1)+')');$('qA').innerHTML=ar(Math.round(Q))+'<sup>\u00b0</sup>';
+ countUp($('gD'),Math.round(D),' <small style="font-size:12px">كم</small>');countUp($('gB'),Math.round(Q),'\u00b0');$('gT').textContent=D<5?'٠':ar(Math.max(1,Math.round(D/95)));
+ if(!live)$('qM').innerHTML=nm==='مكة المكرمة'&&D<3?'أنت في مكة \ud83d\udd4b الكعبة قريبة منك':'القبلة على <b style="color:#f1dc9f">'+ar(Math.round(Q))+'\u00b0</b> من الشمال';map()}
+/* heading loop */
+var cur=0,tgt=0;function loop(){var d=((tgt-cur+540)%360)-180;cur=(cur+d*.18+360)%360;$('qD').style.transform='rotate('+(-cur).toFixed(2)+'deg)';
+ if(live){var off=((Q-cur+540)%360)-180,a=Math.abs(off),now=a<4;$('qH').textContent='اتجاهك '+ar(Math.round(cur))+'\u00b0';
+  if(now!==ok){ok=now;$('qC').classList.toggle('ok',ok);$('qM').classList.toggle('ok',ok);if(ok&&navigator.vibrate)navigator.vibrate([40,40,80])}
+  $('qM').innerHTML=ok?'\u2713 أنت متجه للقبلة \ud83d\udd4b':(off>0?'لف\u0651 يمين <span class="qb-arr">\u21bb</span> ':'لف\u0651 يسار <span class="qb-arr">\u21ba</span> ')+ar(Math.round(a))+'\u00b0'}
+ requestAnimationFrame(loop)}requestAnimationFrame(loop);
+function onO(e){var hd=e.webkitCompassHeading!=null?e.webkitCompassHeading:((e.absolute||e.type==='deviceorientationabsolute')&&e.alpha!=null?360-e.alpha:null);if(hd==null)return;live=true;H=hd;tgt=(hd+360)%360}
+$('qGo').onclick=function(){var b=this;function st(){window.addEventListener('deviceorientationabsolute',onO,true);window.addEventListener('deviceorientation',onO,true);b.textContent='\ud83e\udded البوصلة شغ\u0651الة';setTimeout(function(){if(H==null){$('qM').innerHTML='جهازك ما فيه بوصلة\u060c استخدم الزاوية <b style="color:#f1dc9f">'+ar(Math.round(Q))+'\u00b0</b>';b.textContent='\ud83e\udded شغ\u0651ل البوصلة'}},3000)}
+ if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(function(p){st();if(p!=='granted')$('qM').textContent='اسمح بالوصول للبوصلة من إعدادات المتصفح'}).catch(st)}else st()};
+$('qGeo').onclick=function(){var b=this;if(!navigator.geolocation){b.textContent='الموقع غير متاح';return}b.textContent='\u23f3 جاري التحديد\u2026';navigator.geolocation.getCurrentPosition(function(p){var la=p.coords.latitude,lo=p.coords.longitude,best=null,bd=1e9;C.forEach(function(c){var dd=Math.hypot(c[1]-la,c[2]-lo);if(dd<bd){bd=dd;best=c}});set(la,lo,bd<.5?best[0]:'موقعك الحالي');b.textContent='\ud83d\udccd تم تحديد موقعك'},function(){b.textContent='\ud83d\udccd ما قدرنا نحدد موقعك'},{enableHighAccuracy:true,timeout:12000})};
+set(lat,lng,nm);
+})();
+</script>
+</div>
