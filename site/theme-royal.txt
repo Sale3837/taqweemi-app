@@ -263,7 +263,7 @@ function build(){if($('tqrW'))return true;var anchor=document.querySelector('.tq
  return true}
 function render(){if(!$('tqrW'))return;var now=Date.now(),k=new Date(now+3*3600e3),h=k.getUTCHours(),hs='';try{hs=HF.format(new Date())}catch(e){}
  $('tqrGr').textContent=k.getUTCDay()===5&&h<12?'جمعة مباركة':(h>=4&&h<12?'صباحك طيب':'مساؤك طيب');
- var DW=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];$('tqrDt').textContent=DW[k.getUTCDay()]+' · '+hs+' · '+city()[0];
+ var DW=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];$('tqrDt').textContent=DW[k.getUTCDay()]+'، '+hs+' — '+city()[0];
  var w=wird();$('tqrP').style.strokeDashoffset=(263.9*(1-w.p/100)).toFixed(1);$('tqrPc').textContent=ar(w.p)+'٪';$('tqrSk').textContent='🔥 '+ar(w.s)+(w.s===1?' يوم':w.s>=3&&w.s<=10?' أيام متتالية':' يومًا متتاليًا');
  $('tqrCt').textContent=w.p>=100?'ما شاء الله، أتممت وردك':w.p>0?'أكمل وردي الآن':'ابدأ وردي الآن';
  var t=PT(now),t1=PT(now+864e5),nx=-1;for(var i=0;i<PI.length;i++){if(i!==1&&t[PI[i][1] ]>now){nx=i;break}}

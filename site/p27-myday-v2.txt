@@ -343,7 +343,7 @@ function acc(){var s=$('mxSh'),r=pct(),sk=streak();s.innerHTML='<div><div class=
  $('mxDk').onclick=function(){var b=document.querySelector('.tqw-mode');if(b)b.click()}}
 
 (function(){var k=new Date(Date.now()+3*3600e3),h=k.getUTCHours(),hs='';try{hs=HF.format(new Date())}catch(e){}
- $('mdGr').textContent=(k.getUTCDay()===5&&h<12?'جمعة مباركة':h>=4&&h<12?'صباحك طيب \u2600\ufe0f':'مساؤك طيب \ud83c\udf19')+' \u00b7 '+hs;
+ $('mdGr').textContent=(k.getUTCDay()===5&&h<12?'جمعة مباركة':h>=4&&h<12?'صباحك طيب \u2600\ufe0f':'مساؤك طيب \ud83c\udf19')+' \u2014 '+hs;
  var q=HQ[dn(day())%HQ.length];$('mdHq').textContent='\u00ab '+q[0]+' \u00bb';$('mdHs').textContent=q[1];
  for(var d in S.d)if(dn(day())-dn(d)>60){delete S.d[d];delete S.h[d]}
 })();
