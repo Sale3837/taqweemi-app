@@ -1,6 +1,6 @@
 <div class="tqw mdy mdx">
 <style>
-.mdx [hidden]{display:none!important}
+.mdx [hidden],.mx-win[hidden],.mx-sh[hidden],.mx-cf[hidden],.mx-toast[hidden]{display:none!important}
 .mdx{direction:rtl;font-family:Tajawal,system-ui,sans-serif;max-width:640px;margin:0 auto;padding:4px 2px 8px;color:#16302a;-webkit-tap-highlight-color:transparent;line-height:1.6}
 .mdx *{box-sizing:border-box}
 .mdx a{text-decoration:none;color:inherit}
