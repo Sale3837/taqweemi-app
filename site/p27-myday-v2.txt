@@ -75,6 +75,7 @@
 .mx-vt button.on{background:#fffdf8;color:#0f3b2e;box-shadow:0 6px 14px -8px rgba(15,59,46,.5),0 0 0 1px #e3d0a0 inset}
 html.tqw-dark .mx-vt{background:#16261f}html.tqw-dark .mx-vt button{color:#a9b8b0}html.tqw-dark .mx-vt button.on{background:#12211c;color:#f1dc9f}
 .mx-skw{margin-top:-4px}
+.mdx #mxAd{padding:0!important;margin:0!important}
 .mx-sec{display:flex;align-items:center;justify-content:space-between;margin:18px 4px 4px}
 .mx-sec h2{margin:0;font-size:19px;font-weight:800;color:#0f3b2e}
 .mx-gh{display:flex;align-items:center;gap:8px;margin:16px 6px 8px;font-size:15px;font-weight:800;color:#5f4a1c}
