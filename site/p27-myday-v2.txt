@@ -5,6 +5,7 @@
 .mdx *{box-sizing:border-box}
 .mdx a{text-decoration:none;color:inherit}
 .mdx button{font-family:inherit}
+.mdx .mx-card{padding:0!important;}
 .mx-card{position:relative;background:#fffdf8;border:1px solid #e6d7b3;border-radius:28px;box-shadow:0 24px 46px -36px rgba(15,59,46,.6);margin-top:14px;overflow:hidden;animation:mxIn .5s both}
 .mx-hero{border:1.5px solid #dcc590;margin-top:6px}
 .mx-band{position:relative;padding:16px 18px 14px;background:linear-gradient(270deg,#f6eedb 0%,#eef1e8 45%,#5f9c86 70%,#1d6650 86%,#0f3b2e 100%)}
@@ -13,12 +14,12 @@
 .mx-hb{display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;padding:16px 16px 16px;background:radial-gradient(120% 80% at 90% 0%,#fbf3df 0%,rgba(251,243,223,0) 60%)}
 .mx-ring{position:relative;width:138px;height:138px}
 .mx-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.mx-ring .t{fill:none;stroke:#efe4c8;stroke-width:9}
-.mx-ring .o{fill:none;stroke:#e9d9ae;stroke-width:1}
-.mx-ring .p{fill:none;stroke:url(#mxG);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
-.mx-ring .c{position:absolute;inset:15px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#fff,#f8f1e1);box-shadow:inset 0 0 0 1px #eadcb8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px}
+.mx-ring .mx-rt{fill:none;stroke:#efe4c8;stroke-width:9}
+.mx-ring .mx-ro{fill:none;stroke:#e9d9ae;stroke-width:1}
+.mx-ring .mx-rp{fill:none;stroke:url(#mxG);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.mx-ring .mx-rc{position:absolute;inset:15px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#fff,#f8f1e1);box-shadow:inset 0 0 0 1px #eadcb8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px}
 .mx-ring b{font-size:31px;font-weight:800;color:#0f3b2e;line-height:1;font-variant-numeric:tabular-nums}
-.mx-ring b.st{font-size:19px;line-height:1.25}
+.mx-ring b.mx-s2{font-size:19px;line-height:1.25}
 .mx-ring small{font-size:12.5px;font-weight:700;color:#5d6b64;margin-top:4px;line-height:1.3}
 .mx-np small{display:block;font-size:13.5px;font-weight:700;color:#5d6b64}
 .mx-np b{display:block;font-size:clamp(22px,6.2vw,28px);font-weight:800;color:#0f3b2e;line-height:1.2;margin:1px 0 6px}
@@ -37,7 +38,7 @@
 .mx-nx small{display:block;font-size:12.5px;font-weight:700;color:#cfe0d8}
 .mx-nx b{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2}
 .mx-nx span{display:block;font-size:13px;font-weight:700;color:#f1dc9f}
-.mx-nx .cd{direction:ltr;font-size:28px;font-weight:800;color:#f1dc9f;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.mx-nx .mx-ncd{direction:ltr;font-size:28px;font-weight:800;color:#f1dc9f;font-variant-numeric:tabular-nums;letter-spacing:.5px}
 .mx-pr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:12px 12px 14px}
 .mx-p{position:relative;border:1px solid #ece2c8;background:#fffdf8;border-radius:18px;padding:10px 2px 8px;text-align:center;cursor:pointer;color:#16302a;transition:transform .15s,background .3s}
 .mx-p:active{transform:scale(.95)}
@@ -74,15 +75,15 @@
 .mx-acc summary::-webkit-details-marker{display:none}
 .mx-acc summary:after{content:"";width:9px;height:9px;border:solid #8a6d2a;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s;margin-left:4px}
 .mx-acc[open] summary:after{transform:rotate(-135deg)}
-.mx-acc .in{padding:0 16px 16px}
+.mx-acc .mx-in{padding:0 16px 16px}
 .mx-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .mx-wk div{text-align:center}
-.mx-wk .br{height:70px;border-radius:10px;background:#f3eedf;position:relative;overflow:hidden}
-.mx-wk .br i{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,#0f5a40,#2fa57a);border-radius:10px;transition:height .8s}
-.mx-wk .br i.f{background:linear-gradient(0deg,#b38a2e,#f1dc9f)}
+.mx-wk .mx-br{height:70px;border-radius:10px;background:#f3eedf;position:relative;overflow:hidden}
+.mx-wk .mx-br i{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,#0f5a40,#2fa57a);border-radius:10px;transition:height .8s}
+.mx-wk .mx-br i.mx-f{background:linear-gradient(0deg,#b38a2e,#f1dc9f)}
 .mx-wk small{display:block;font-size:11px;font-weight:800;color:#6b746f;margin-top:4px}
 .mx-wk em{display:block;font-style:normal;font-size:10.5px;color:#8a6d2a;font-weight:700}
-.mx-wk .td small{color:#0f3b2e}
+.mx-wk .mx-td small{color:#0f3b2e}
 .mx-q{margin-top:14px;border-radius:24px;padding:16px;text-align:center;background:linear-gradient(160deg,#fffaf0,#f6ead0);border:1px solid #eadfbf}
 .mx-q p{margin:0;font-family:Amiri,'Times New Roman',serif;font-size:20px;line-height:1.85;color:#0f3b2e;font-weight:700}
 .mx-q small{display:block;color:#8a6d2a;font-weight:700;font-size:12.5px}
@@ -101,12 +102,12 @@
 .mx-win b{display:block;font-size:44px}
 .mx-win h3{margin:6px 0 4px;font-size:21px;color:#0f3b2e}
 .mx-win p{margin:0 0 14px;color:#5b6b63;font-size:14.5px}
-.mx-win .r{display:flex;gap:8px}
-.mx-win .r button{flex:1;border:0;border-radius:16px;padding:12px;font:800 15px Tajawal,sans-serif;cursor:pointer}
+.mx-win .mx-r{display:flex;gap:8px}
+.mx-win .mx-r button{flex:1;border:0;border-radius:16px;padding:12px;font:800 15px Tajawal,sans-serif;cursor:pointer}
 .mx-bn{display:none}
 .mx-sh{position:fixed;inset:0;z-index:99996;background:rgba(10,30,24,.45);display:flex;align-items:flex-end;justify-content:center;font-family:Tajawal,sans-serif;direction:rtl}
 .mx-sh>div{width:100%;max-width:520px;background:#fffdf8;border-radius:28px 28px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));animation:mxUp .35s cubic-bezier(.2,.9,.3,1) both}
-.mx-sh .gp{width:44px;height:5px;border-radius:5px;background:#e3d6b6;margin:0 auto 14px}
+.mx-sh .mx-gp{width:44px;height:5px;border-radius:5px;background:#e3d6b6;margin:0 auto 14px}
 .mx-sh h3{margin:0 0 12px;font-size:20px;font-weight:800;color:#0f3b2e}
 .mx-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .mx-st div{text-align:center;padding:12px 4px;border-radius:18px;background:#faf5e8;border:1px solid #eee2c4}
@@ -118,7 +119,7 @@
 @keyframes mxPop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes mxUp{from{transform:translateY(100%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.mdx *{animation:none!important;transition:none!important}}
-@media(max-width:380px){.mx-ring{width:118px;height:118px}.mx-ring b{font-size:26px}.mx-ring b.st{font-size:16px}.mx-p b{font-size:12px}.mx-nx b{font-size:22px}.mx-nx .cd{font-size:23px}}
+@media(max-width:380px){.mx-ring{width:118px;height:118px}.mx-ring b{font-size:26px}.mx-ring b.mx-s2{font-size:16px}.mx-p b{font-size:12px}.mx-nx b{font-size:22px}.mx-nx .mx-ncd{font-size:23px}}
 /* app chrome on this page only */
 body.mx-app{background:#f7f3ea!important}
 body.mx-app .page,body.mx-app .page_body,body.mx-app .centered,body.mx-app .post-outer,body.mx-app .post{background:transparent!important}
@@ -144,8 +145,8 @@ html.tqw-dark .mx-card,html.tqw-dark .mx-acc,html.tqw-dark .mx-it,html.tqw-dark 
 html.tqw-dark .mx-hb{background:none}
 html.tqw-dark .mx-band{background:linear-gradient(270deg,#1a2b24 0%,#164a3a 60%,#0f3b2e 100%)}
 html.tqw-dark .mx-band h1,html.tqw-dark .mx-h h2,html.tqw-dark .mx-tx b,html.tqw-dark .mx-np b,html.tqw-dark .mx-ring b,html.tqw-dark .mx-acc summary,html.tqw-dark .mx-q p,html.tqw-dark .mx-sh h3,html.tqw-dark .mx-st b,html.tqw-dark .mx-faq h3{color:#f1dc9f}
-html.tqw-dark .mx-ring .c{background:#0f1c18;box-shadow:inset 0 0 0 1px #2b4136}
-html.tqw-dark .mx-ring .t{stroke:#22352d}
+html.tqw-dark .mx-ring .mx-rc{background:#0f1c18;box-shadow:inset 0 0 0 1px #2b4136}
+html.tqw-dark .mx-ring .mx-rt{stroke:#22352d}
 html.tqw-dark .mx-tx small,html.tqw-dark .mx-np small,html.tqw-dark .mx-ring small,html.tqw-dark .mx-faq p{color:#a9b8b0}
 html.tqw-dark .mx-cd,html.tqw-dark .mx-chip,html.tqw-dark .mx-sel select{background:#1f3a2f;border-color:#2b4136;color:#f1dc9f}
 html.tqw-dark .mx-tb{background:#16261f}
@@ -155,7 +156,7 @@ html.tqw-dark .mx-it.on,html.tqw-dark .mx-p.on{background:#0f3326;border-color:#
 html.tqw-dark .mx-p.nx{background:#2a2a18;border-color:#6b5420}
 html.tqw-dark .mx-more{background:#16261f;border-color:#2b4136;color:#f1dc9f}
 html.tqw-dark .mx-q{background:#16261f;border-color:#2b4136}
-html.tqw-dark .mx-wk .br{background:#1a2d26}
+html.tqw-dark .mx-wk .mx-br{background:#1a2d26}
 html.tqw-dark .mx-ck{background:#0b1512}
 html.tqw-dark .mx-msg{color:#7fd1ad}
 html.tqw-dark .mx-st div{background:#18291f;border-color:#2b4136}
@@ -166,7 +167,7 @@ html.tqw-dark body.mx-app .tqw-nav .lg span{color:#f1dc9f!important}
 <section class="mx-card mx-hero">
  <div class="mx-band"><small id="mdGr">السلام عليكم</small><h1>وردي اليومي</h1></div>
  <div class="mx-hb">
-  <div class="mx-ring"><svg viewBox="0 0 100 100"><defs><linearGradient id="mxG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a8a68"/><stop offset="1" stop-color="#0b3127"/></linearGradient></defs><circle class="o" cx="50" cy="50" r="48.5"/><circle class="t" cx="50" cy="50" r="42"/><circle class="p" id="mdArc" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div class="c"><b id="mdPc">ابدأ</b><small id="mdCt">يومك الآن</small></div></div>
+  <div class="mx-ring"><svg viewBox="0 0 100 100"><defs><linearGradient id="mxG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a8a68"/><stop offset="1" stop-color="#0b3127"/></linearGradient></defs><circle class="mx-ro" cx="50" cy="50" r="48.5"/><circle class="mx-rt" cx="50" cy="50" r="42"/><circle class="mx-rp" id="mdArc" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div class="mx-rc"><b id="mdPc">ابدأ</b><small id="mdCt">يومك الآن</small></div></div>
   <div class="mx-np"><small>الصلاة القادمة</small><b id="mdNn">--</b><span class="mx-cd" id="mdNx">--:--:--</span><div><span class="mx-chip" id="mdSkC" hidden>🔥 <span id="mdSk">٠</span></span></div></div>
   <div class="mx-msg" id="mdMsg">ابدأ أول إنجاز لك اليوم 🌿</div>
   <button type="button" class="mx-cta" id="mdGo"><span id="mdGoT">أكمل وردي</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -175,7 +176,7 @@ html.tqw-dark body.mx-app .tqw-nav .lg span{color:#f1dc9f!important}
 
 <section class="mx-card" id="mxPrC">
  <div class="mx-h"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1 2-5 3.5-5 7h10c0-3.5-4-5-5-7zM5 21V12h14v9M3 21h18M10 21v-4a2 2 0 0 1 4 0v4"/></svg>صلواتي</h2><label class="mx-sel"><select id="mdCity" aria-label="المدينة"></select></label></div>
- <div class="mx-nx"><div><small>الصلاة القادمة</small><b id="mxNb">--</b><span id="mxNt">--</span></div><div class="cd" id="mxNc">--:--</div></div>
+ <div class="mx-nx"><div><small>الصلاة القادمة</small><b id="mxNb">--</b><span id="mxNt">--</span></div><div class="mx-ncd" id="mxNc">--:--</div></div>
  <div class="mx-pr" id="mdPr"></div>
 </section>
 
@@ -186,15 +187,15 @@ html.tqw-dark body.mx-app .tqw-nav .lg span{color:#f1dc9f!important}
  <button type="button" class="mx-more" id="mxMore" hidden></button>
 </section>
 
-<details class="mx-acc" id="mxWkD"><summary>📅 أسبوعي</summary><div class="in"><div class="mx-wk" id="mdWk"></div></div></details>
+<details class="mx-acc" id="mxWkD"><summary>📅 أسبوعي</summary><div class="mx-in"><div class="mx-wk" id="mdWk"></div></div></details>
 
 <div class="mx-q"><p id="mdHq"></p><small id="mdHs"></small></div>
 
 <button type="button" class="mx-share" id="mdShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>شارك الأجر</button>
 
-<details class="mx-acc"><summary>⚙️ تخصيص قائمتي</summary><div class="in mx-cz" id="mdCz"></div></details>
+<details class="mx-acc"><summary>⚙️ تخصيص قائمتي</summary><div class="mx-in mx-cz" id="mdCz"></div></details>
 
-<details class="mx-acc mx-faq"><summary>عن صفحة وردي اليومي</summary><div class="in">
+<details class="mx-acc mx-faq"><summary>عن صفحة وردي اليومي</summary><div class="mx-in">
  <p>صفحة واحدة ترتّب يومك الإيماني: صلواتك الخمس مع مواقيتها لمدينتك، أذكار الصباح والمساء، ورد القرآن، التسبيح، أذكار النوم ودعاء اليوم. علّم على ما أنجزته وشاهد نسبة إنجازك تكتمل، وحافظ على سلسلة أيامك المتتالية.</p>
  <h3>هل تُحفظ بياناتي؟</h3><p>نعم، تُحفظ على جهازك فقط داخل المتصفح، ولا تُرسل لأي جهة. وتبدأ قائمة جديدة تلقائيًا كل يوم.</p>
  <h3>لماذا بعض العناصر تتعلّم تلقائيًا؟</h3><p>إذا قرأت وردك من صفحة المصحف، أو سبّحت ١٠٠ مرة في السبحة الإلكترونية، أو قرأت أذكار النوم وبعد الصلاة من صفحاتها في تقويمي، يُعلَّم عليها هنا تلقائيًا.</p>
@@ -203,7 +204,7 @@ html.tqw-dark body.mx-app .tqw-nav .lg span{color:#f1dc9f!important}
 
 <div class="mx-toast" id="mdToast"></div>
 <canvas class="mx-cf" id="mdCf" hidden></canvas>
-<div class="mx-win" id="mdWin" hidden><div><b>🎉</b><h3>ما شاء الله تبارك الله!</h3><p>أتممت وردك اليوم كاملًا. جعله الله في ميزان حسناتك 🤍</p><div class="r"><button type="button" style="background:linear-gradient(160deg,#165442,#0a2a21);color:#f1dc9f" id="mdWinS">شارك الأجر</button><button type="button" style="background:#e9e1cb;color:#0f3b2e" id="mdWinX">الحمد لله</button></div></div></div>
+<div class="mx-win" id="mdWin" hidden><div><b>🎉</b><h3>ما شاء الله تبارك الله!</h3><p>أتممت وردك اليوم كاملًا. جعله الله في ميزان حسناتك 🤍</p><div class="mx-r"><button type="button" style="background:linear-gradient(160deg,#165442,#0a2a21);color:#f1dc9f" id="mdWinS">شارك الأجر</button><button type="button" style="background:#e9e1cb;color:#0f3b2e" id="mdWinX">الحمد لله</button></div></div></div>
 <nav class="mx-bn" id="mxBn" aria-label="التنقل"></nav>
 <div class="mx-sh" id="mxSh" hidden></div>
 
@@ -305,13 +306,13 @@ function render(){
  [].forEach.call(document.querySelectorAll('.mx-tb button'),function(b){var g=b.getAttribute('data-g'),c=group(g,T,A).filter(function(k){return !isOn(k,T,A)}).length;b.innerHTML=({now:'الآن',day:'خلال اليوم',night:'قبل النوم'})[g]+(c?'<em>'+ar(c)+'</em>':'');b.classList.toggle('on',g===TAB)});
  var r=pct();S.h[td]=r.p;var sk=streak();if(sk>S.best)S.best=sk;sv(S);
  $('mdArc').style.strokeDashoffset=(263.9*(1-r.p/100)).toFixed(1);
- var pc=$('mdPc');if(r.n===0){pc.textContent='ابدأ';pc.className='st';$('mdCt').textContent='أول إنجاز'}else{pc.textContent=ar(r.p)+'\u066a';pc.className='';$('mdCt').textContent=ar(r.n)+' من '+ar(r.t)}
+ var pc=$('mdPc');if(r.n===0){pc.textContent='ابدأ';pc.className='mx-s2';$('mdCt').textContent='أول إنجاز'}else{pc.textContent=ar(r.p)+'\u066a';pc.className='';$('mdCt').textContent=ar(r.n)+' من '+ar(r.t)}
  $('mxAdC').textContent=r.n?ar(r.n)+' / '+ar(r.t):'يومك جديد';
  $('mdMsg').textContent=r.p>=100?'ما شاء الله! يوم مبارك كامل \ud83c\udf1f':r.p>=75?'قربت تكمل\u060c لا توقف الحين \ud83d\udcaa':r.p>=50?'نصف الطريق\u060c الله يثبتك \ud83e\udd0d':r.p>0?'بداية طيبة\u060c كم\u0651ل \u2728':'ابدأ أول إنجاز لك اليوم \ud83c\udf3f';
  $('mdGoT').textContent=r.p>=100?'أتممت وردك\u060c الحمد لله \u2713':r.p>0?'أكمل وردي':'ابدأ وردي';
  if(sk>0){$('mdSkC').hidden=false;$('mdSk').textContent=ar(sk)+(sk===1?' يوم متتالي':sk<=10?' أيام متتالية':' يوم\u064bا متتالي\u064bا')}else $('mdSkC').hidden=true;
  tick();
- var wk='',hasH=false;for(var j=6;j>=0;j--){var t=now-j*864e5,d=day(t),v=S.h[d]||0,dd=new Date(t+3*3600e3);if(v&&j)hasH=true;wk+='<div class="'+(j===0?'td':'')+'"><div class="br"><i class="'+(v>=100?'f':'')+'" style="height:'+v+'%"></i></div><small>'+(j===0?'اليوم':DAY[dd.getUTCDay()].replace('ال',''))+'</small><em>'+(v?ar(v)+'\u066a':'\u00b7')+'</em></div>'}
+ var wk='',hasH=false;for(var j=6;j>=0;j--){var t=now-j*864e5,d=day(t),v=S.h[d]||0,dd=new Date(t+3*3600e3);if(v&&j)hasH=true;wk+='<div class="'+(j===0?'mx-td':'')+'"><div class="mx-br"><i class="'+(v>=100?'mx-f':'')+'" style="height:'+v+'%"></i></div><small>'+(j===0?'اليوم':DAY[dd.getUTCDay()].replace('ال',''))+'</small><em>'+(v?ar(v)+'\u066a':'\u00b7')+'</em></div>'}
  $('mdWk').innerHTML=wk;
  if(lastP>=0&&lastP<100&&r.p===100)celebrate();
  lastP=r.p;
@@ -336,7 +337,7 @@ function chrome(){document.body.classList.add('mx-app');
  var inn=document.querySelector('.tqw-nav .in');if(inn&&!inn.querySelector('.mx-tl')){var a=document.createElement('a');a.className='mx-tl';a.href='/#tools';a.textContent='الأدوات';var ln=inn.querySelector('.ln');if(ln)inn.insertBefore(a,ln.nextSibling);else inn.appendChild(a)}
  var bn=$('mxBn');if(bn&&!bn.innerHTML){bn.innerHTML='<a href="/">'+IC.home+'الرئيسية</a><a href="/2026/12/my-day.html" class="on">'+IC.wird+'وردي</a><a href="/2026/12/prayer-times.html">'+IC.mosque+'الصلاة</a><a href="/#tools">'+IC.tools+'الأدوات</a><button type="button" id="mxAcc">'+IC.user+'حسابي</button>';document.body.appendChild(bn);$('mxAcc').onclick=acc}
  var shd=$('mxSh');if(shd&&shd.parentNode!==document.body)document.body.appendChild(shd);var tt=$('mdToast');if(tt&&tt.parentNode!==document.body){document.body.appendChild(tt);document.body.appendChild($('mdWin'));document.body.appendChild($('mdCf'))}}
-function acc(){var s=$('mxSh'),r=pct(),sk=streak();s.innerHTML='<div><div class="gp"></div><h3>حسابي</h3><div class="mx-st"><div><b>'+(r.n?ar(r.p)+'\u066a':'\u2014')+'</b><span>ورد اليوم</span></div><div><b>'+(sk?ar(sk):'\u2014')+'</b><span>أيام متتالية</span></div><div><b>'+(S.best?ar(S.best):'\u2014')+'</b><span>أفضل سلسلة</span></div></div><div class="mx-row"><span>\ud83d\udccd المدينة: '+LOC[0]+'</span><button type="button" id="mxCityB">تغيير</button></div><div class="mx-row"><span>\ud83c\udf19 الوضع الداكن</span><button type="button" id="mxDk">تبديل</button></div><p style="margin:12px 0 0;font-size:12.5px;color:#7d857f;font-weight:600">بياناتك محفوظة على جهازك فقط \ud83e\udd0d</p></div>';s.hidden=false;
+function acc(){var s=$('mxSh'),r=pct(),sk=streak();s.innerHTML='<div><div class="mx-gp"></div><h3>حسابي</h3><div class="mx-st"><div><b>'+(r.n?ar(r.p)+'\u066a':'\u2014')+'</b><span>ورد اليوم</span></div><div><b>'+(sk?ar(sk):'\u2014')+'</b><span>أيام متتالية</span></div><div><b>'+(S.best?ar(S.best):'\u2014')+'</b><span>أفضل سلسلة</span></div></div><div class="mx-row"><span>\ud83d\udccd المدينة: '+LOC[0]+'</span><button type="button" id="mxCityB">تغيير</button></div><div class="mx-row"><span>\ud83c\udf19 الوضع الداكن</span><button type="button" id="mxDk">تبديل</button></div><p style="margin:12px 0 0;font-size:12.5px;color:#7d857f;font-weight:600">بياناتك محفوظة على جهازك فقط \ud83e\udd0d</p></div>';s.hidden=false;
  s.onclick=function(e){if(e.target===s)s.hidden=true};
  $('mxCityB').onclick=function(){s.hidden=true;$('mxPrC').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){try{$('mdCity').focus()}catch(e){}},500)};
  $('mxDk').onclick=function(){var b=document.querySelector('.tqw-mode');if(b)b.click()}}
