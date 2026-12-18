@@ -1,0 +1,69 @@
+<!-- TQW-HUB -->
+<style>
+.thub{max-width:860px;margin:0 auto;padding:0 14px;font-family:Tajawal,system-ui,sans-serif;direction:rtl;color:#13231d}
+.thub *{box-sizing:border-box}
+.thub a{text-decoration:none;color:inherit}
+.thub .th-h{display:flex;align-items:baseline;justify-content:space-between;margin:22px 2px 10px}
+.thub .th-h h2{margin:0;font-size:20px;font-weight:800;color:#0f3b2e}
+.thub .th-h small{font-size:12.5px;font-weight:700;color:#8a6d2a}
+.thub .th-q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.thub .th-q a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border-radius:20px;background:#fff;border:1px solid #ece4cc;box-shadow:0 14px 26px -22px rgba(10,42,33,.7);text-align:center;transition:transform .15s}
+.thub .th-q a:active{transform:scale(.95)}
+.thub .th-q i{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:16px;font-style:normal;font-size:24px;background:linear-gradient(160deg,#165442,#0a2a21);box-shadow:inset 0 0 0 1px rgba(241,220,159,.35)}
+.thub .th-q b{font-size:13px;font-weight:800;color:#0f3b2e;line-height:1.3}
+.thub .th-q a.nw{position:relative}
+.thub .th-q a.nw:after{content:"\062c\062f\064a\062f";position:absolute;top:6px;left:6px;font-size:10px;font-weight:800;background:#c9a24a;color:#fff;border-radius:8px;padding:0 6px;line-height:17px}
+.thub .th-tb{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:#efe8d6;border-radius:18px;padding:5px;-webkit-overflow-scrolling:touch}
+.thub .th-tb::-webkit-scrollbar{display:none}
+.thub .th-tb button{flex:1 0 auto;border:0;background:none;border-radius:14px;padding:10px 13px;font:800 14px Tajawal,sans-serif;color:#5b6b63;cursor:pointer;white-space:nowrap;transition:all .25s}
+.thub .th-tb button.on{background:linear-gradient(160deg,#165442,#0a2a21);color:#f1dc9f;box-shadow:0 8px 18px -10px #0a2a21}
+.thub .th-ls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.thub .th-ls a{display:flex;align-items:center;gap:11px;padding:12px;border-radius:20px;background:#fff;border:1px solid #ece4cc;box-shadow:0 14px 26px -24px rgba(10,42,33,.7);animation:thin .35s both}
+.thub .th-ls span.e{flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(160deg,#fbf3dc,#f1e3b8)}
+.thub .th-ls b{display:block;font-size:15px;font-weight:800;color:#0f3b2e;line-height:1.35}
+.thub .th-ls small{display:block;font-size:12.5px;color:#6b746f;line-height:1.45;margin-top:1px}
+@keyframes thin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.thub .th-ls{grid-template-columns:1fr}.thub .th-q{gap:8px}.thub .th-q i{width:44px;height:44px;font-size:22px}.thub .th-q b{font-size:12px}}
+@media(min-width:900px){.thub .th-q{grid-template-columns:repeat(8,minmax(0,1fr))}.thub .th-ls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body.tqw-hub-on .tqh .qkw{display:none}
+.tqh .thub.th-in{text-align:right;margin-top:6px}
+.tqh .thub.th-in .th-h{margin:16px 2px 10px}
+.tqh .thub.th-in .th-h h2{color:#fff}
+.tqh .thub.th-in .th-h small{color:#f1dc9f}
+.tqh .thub.th-in .th-q a{background:rgba(255,255,255,.08);border-color:rgba(241,220,159,.3);box-shadow:none}
+.tqh .thub.th-in .th-q b{color:#fff}
+.tqh .thub.th-in .th-q i{background:rgba(241,220,159,.14)}
+html.tqw-dark .thub .th-h h2,html.tqw-dark .thub .th-ls b,html.tqw-dark .thub .th-q b{color:#f1dc9f}
+html.tqw-dark .thub .th-q a,html.tqw-dark .thub .th-ls a{background:#11211c;border-color:#24382f}
+html.tqw-dark .thub .th-ls small{color:#a9b8b0}
+html.tqw-dark .thub .th-tb{background:#16261f}
+html.tqw-dark .thub .th-tb button{color:#a9b8b0}
+html.tqw-dark .thub .th-tb button.on{color:#f1dc9f}
+</style>
+<script>//<![CDATA[
+(function(){var P=location.pathname;if(!((P==='/'||P==='/index.html')&&!/[?&](q|label|updated-max)=/.test(location.search)))return;
+function go(){if(document.querySelector('.thub'))return;var hero=document.querySelector('.tqh');if(!hero)return;
+var Q=[['/2026/12/my-day.html','✅','وردي اليومي',1],['/2026/12/quran.html','📖','المصحف'],['/2026/12/prayer-times.html','🕌','مواقيت الصلاة'],['/2026/12/adhkar.html','🤲','الأذكار'],['/2026/12/qibla.html','🕋','القبلة'],['/2026/12/tasbih.html','📿','السبحة'],['/2026/12/today-date.html','📅','تاريخ اليوم'],['/2026/12/blog-post.html#pay','💰','الراتب']];
+var G=[
+ ['القرآن','📖',[['/2026/12/quran.html','📖','المصحف الشريف','قراءة وتلاوة وتفسير وورد يومي'],['/2026/12/quran-khatma.html','🗓','حاسبة ختم القرآن','كم صفحة يوميًا لتختم في موعدك'],['/2026/12/friday-kahf.html','🕌','الجمعة وسورة الكهف','وقت قراءة الكهف وسنن الجمعة']]],
+ ['الصلاة','🕌',[['/2026/12/prayer-times.html','🕌','مواقيت الصلاة','مواقيت مدينتك وكم باقي على الأذان'],['/2026/12/qibla.html','🕋','اتجاه القبلة','بوصلة حديثة من موقعك'],['/2026/12/last-third-night.html','🌌','الثلث الأخير من الليل','وقت القيام ومنتصف الليل'],['/2026/12/ramadan-imsakiya-1448.html','🌙','إمساكية رمضان ١٤٤٨','السحور والإفطار لكل المدن']]],
+ ['الأذكار','🤲',[['/2026/12/my-day.html','✅','وردي اليومي','صلواتك وأذكارك ووردك في صفحة واحدة'],['/2026/12/adhkar.html','☀️','أذكار الصباح والمساء','مع عداد لكل ذكر'],['/2026/12/adhkar-sleep-prayer.html','🌙','أذكار الصلاة والنوم','مكتوبة كاملة مع عداد'],['/2026/12/tasbih.html','📿','السبحة الإلكترونية','عداد تسبيح مع فضل الأذكار'],['/2026/12/daily-dua.html','💬','دعاء اليوم','أدعية من القرآن الكريم']]],
+ ['التقويم','📅',[['/2026/12/today-date.html','📅','تاريخ اليوم','هجري وميلادي واسم الشهر'],['/2026/12/blog-post.html','🔄','تحويل التاريخ','هجري وميلادي حسب أم القرى'],['/2026/12/hijri-calendar-1448.html','🗓','التقويم الهجري ١٤٤٨','كامل مع الميلادي'],['/2026/12/ayyam-albeed.html','🌕','الأيام البيض','مواعيد صيام التطوع'],['/2026/12/blog-post.html#pay','💰','كم باقي على الراتب','الراتب وحساب المواطن والضمان'],['/2026/12/school-holidays.html','🏖','إجازات المدارس','كم باقي على الإجازة']]],
+ ['المناسبات','🎉',[['/2026/12/ramadan-countdown.html','🌙','كم باقي على رمضان','عداد مباشر بالأيام والساعات'],['/2026/12/blog-post.html#ramadan','🎊','رمضان والعيدين','عيد الفطر وعيد الأضحى'],['/2026/12/founding-day.html','🇸🇦','يوم التأسيس','ويوم العلم واليوم الوطني'],['/2026/12/asian-cup-2027.html','⚽','كأس آسيا ٢٠٢٧','عداد الافتتاح في السعودية']]],
+ ['حاسبات','🧮',[['/2026/12/age-calculator.html','🎂','حاسبة العمر','بالهجري والميلادي'],['/2026/12/zakat-calculator.html','💎','حاسبة الزكاة','النصاب ومقدار الزكاة'],['/2026/12/end-of-service.html','💼','نهاية الخدمة','حسب نظام العمل السعودي'],['/2026/12/pregnancy-calculator.html','🤰','حاسبة الحمل','موعد الولادة المتوقع']]]
+];
+var h='<div class="th-h"><h2>⚡ وصول سريع</h2><small>الأكثر استخدامًا</small></div><div class="th-q">'+Q.map(function(q){return '<a href="'+q[0]+'"'+(q[3]?' class="nw"':'')+'><i>'+q[1]+'</i><b>'+q[2]+'</b></a>'}).join('')+'</div>';
+var s=document.createElement('section');s.className='thub';s.innerHTML=h;
+s.className='thub th-in';var fr=hero.querySelector('.fr');if(fr)hero.insertBefore(s,fr);else hero.appendChild(s);
+var c=document.createElement('section');c.className='thub';c.innerHTML='<div class="th-h"><h2>🗂 خدمات تقويمي</h2><small>اختر القسم</small></div><div class="th-tb" role="tablist">'+G.map(function(g,i){return '<button type="button" role="tab" data-i="'+i+'"'+(i===0?' class="on"':'')+'>'+g[1]+' '+g[0]+'</button>'}).join('')+'</div><div class="th-ls" id="thLs"></div>';
+hero.parentNode.insertBefore(c,hero.nextSibling);
+var ls=c.querySelector('#thLs');function show(i){ls.innerHTML=G[i][2].map(function(x,j){return '<a href="'+x[0]+'" style="animation-delay:'+(j*40)+'ms"><span class="e">'+x[1]+'</span><span><b>'+x[2]+'</b><small>'+x[3]+'</small></span></a>'}).join('');try{localStorage.setItem('tqw_hubtab',i)}catch(e){}}
+var st=0;try{st=+localStorage.getItem('tqw_hubtab')||0}catch(e){}if(!G[st])st=0;
+[].forEach.call(c.querySelectorAll('.th-tb button'),function(b){b.classList.toggle('on',+b.getAttribute('data-i')===st);b.addEventListener('click',function(){[].forEach.call(c.querySelectorAll('.th-tb button'),function(x){x.classList.remove('on')});b.classList.add('on');show(+b.getAttribute('data-i'))})});
+show(st);document.body.classList.add('tqw-hub-on');
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+setTimeout(go,800);
+})();
+//]]></script>
+<!-- /TQW-HUB -->
