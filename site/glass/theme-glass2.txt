@@ -1,0 +1,18 @@
+<!-- TQW-GLASS2 -->
+<script>//<![CDATA[
+(function(){try{
+var M={'/2026/12/prayer-times.html':'prayer','/2026/12/quran.html':'quran','/2026/12/qibla.html':'qibla','/2026/12/adhkar.html':'adhkar','/2026/12/adhkar-sleep-prayer.html':'adhkar2','/2026/12/tasbih.html':'tasbih','/2026/12/daily-dua.html':'dua','/2026/12/my-day.html':'myday'};
+var B='https://cdn.jsdelivr.net/gh/Sale3837/taqweemi-app@0e8e7e3/site/glass/pages/',H=null;
+function open(k){if(H)return;H=document.createElement('div');H.id='tqPageHost';H.style.cssText='position:fixed;inset:0;z-index:2147483001;background:#0c201c';
+ var F=document.createElement('iframe');F.title=document.title;F.setAttribute('allow','geolocation; accelerometer; gyroscope; magnetometer; clipboard-write; web-share');F.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#0c201c';H.appendChild(F);
+ (document.body||document.documentElement).appendChild(H);document.documentElement.style.overflow='hidden';
+ fetch(B+k+'.html').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){F.srcdoc=t}).catch(close)}
+function close(){if(H){H.remove();H=null;document.documentElement.style.overflow=''}}
+if(location.search.indexOf('classic=1')>=0)return;
+var p=location.pathname,k=M[p];
+function chk(){var home=(p==='/'||p==='');if(home){if(location.hash==='#settings')open('settings');else if(H)close()}}
+if(k){if(document.body)open(k);else document.addEventListener('DOMContentLoaded',function(){open(k)})}
+else{chk();window.addEventListener('hashchange',chk)}
+}catch(e){}})();
+//]]></script>
+<!-- /TQW-GLASS2 -->
